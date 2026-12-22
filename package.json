@@ -1,0 +1,12 @@
+{
+  "name": "uninexus-workspace",
+  "private": true,
+  "packageManager": "npm@11.20.0",
+  "scripts": {
+    "dev": "npm --prefix fe run dev",
+    "build": "npm --prefix fe run build",
+    "start": "npm --prefix fe run start",
+    "lint": "npm --prefix fe run lint",
+    "typecheck": "npm --prefix fe run typecheck"
+  }
+}

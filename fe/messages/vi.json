@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "title": "UniNexus | Cổng học tập và kết nối sinh viên",
+    "description": "Không gian kết nối học tập, cộng đồng và cơ hội dành cho sinh viên."
+  },
+  "brand": {
+    "name": "UniNexus",
+    "logoLabel": "UniNexus - Cổng học tập và kết nối sinh viên"
+  },
+  "theme": {
+    "switchToDark": "Chuyển sang chế độ tối",
+    "switchToLight": "Chuyển sang chế độ sáng"
+  },
+  "navigation": {
+    "label": "Điều hướng chính",
+    "modules": "Phân hệ",
+    "safety": "An toàn nội bộ",
+    "points": "UniPoints",
+    "portal": "Đăng nhập SSO",
+    "portalMobile": "Đăng nhập"
+  },
+  "portal": {
+    "title": "Cổng sinh viên",
+    "metadataTitle": "Cổng sinh viên | UniNexus",
+    "metadataDescription": "Không gian học tập và kết nối dành cho cộng đồng sinh viên.",
+    "backToLanding": "Trang giới thiệu",
+    "navigationLabel": "Điều hướng cổng sinh viên",
+    "mobileNavigationLabel": "Điều hướng nhanh",
+    "createAction": "Tạo mới",
+    "quickMenuTitle": "Đi nhanh đến phân hệ",
+    "quickMenuLabel": "Các phân hệ UniNexus",
+    "overviewEyebrow": "Không gian học tập và kết nối",
+    "overviewTitle": "Tổng quan",
+    "overviewDescription": "Chọn một phân hệ để khám phá các tiện ích dành cho việc học tập và kết nối trong cộng đồng sinh viên.",
+    "modulesTitle": "Khám phá các phân hệ",
+    "modulesDescription": "Mỗi phân hệ tập trung vào một nhu cầu trong hành trình sinh viên.",
+    "contextTitle": "Bắt đầu khám phá",
+    "contextDescription": "Chọn một phân hệ để xem nội dung và tiện ích liên quan.",
+    "navigation": {
+      "overview": "Tổng quan",
+      "feed": "Bảng tin",
+      "library": "Tài liệu",
+      "projects": "Dự án"
+    }
+  },
+  "states": {
+    "loadingLabel": "Đang tải nội dung",
+    "loadingFeedLabel": "Đang tải bài viết",
+    "loadingResourcesLabel": "Đang tải học liệu",
+    "emptyLabel": "Không tìm thấy kết quả",
+    "emptyTitle": "Không tìm thấy tài liệu hoặc bài viết phù hợp",
+    "emptyDescription": "Thử rút gọn từ khóa tìm kiếm, đặt lại bộ lọc học phần hoặc đăng câu hỏi mới để cộng đồng hỗ trợ bạn.",
+    "emptyAction": "Xóa bộ lọc",
+    "emptySecondaryAction": "Đăng bài hỏi ngay"
+  },
+  "home": {
+    "eyebrow": "Dành riêng cho sinh viên ĐHQGHN",
+    "title": "Học tập, ghép nhóm và kết nối trong một không gian tin cậy",
+    "mobileEyebrow": "Sinh viên ĐHQGHN",
+    "mobileTitle": "Học tập, ghép nhóm và kết nối trong một nơi",
+    "description": "Chia sẻ tài liệu chuẩn mã môn học, tìm đồng đội làm đồ án theo kỹ năng, trao đổi giáo trình an toàn và học cùng Trợ lý AI bám sát slide bài giảng.",
+    "mobileDescription": "Tài liệu chuẩn mã môn, Chợ giáo trình nội bộ, Trợ lý AI bám sát slide và bảng Kanban đồ án.",
+    "action": "Bắt đầu với email @vnu.edu.vn",
+    "secondaryAction": "Khám phá tính năng",
+    "mobileAction": "Bắt đầu với email @vnu.edu.vn",
+    "imageAlt": "Sinh viên học nhóm tại thư viện đại học.",
+    "imageCaption": "Sinh viên học nhóm tại thư viện đại học.",
+    "highlightsLabel": "Điểm nổi bật của UniNexus",
+    "highlights": [
+      {
+        "title": "4.800+",
+        "description": "Sinh viên xác thực",
+        "mobileDescription": "Sinh viên"
+      },
+      {
+        "title": "1.250+",
+        "description": "Tài liệu môn học",
+        "mobileDescription": "Tài liệu"
+      },
+      {
+        "title": "100%",
+        "description": "Email nội bộ",
+        "mobileDescription": "Email trường"
+      }
+    ],
+    "sectionTitle": "Tích hợp trọn vẹn đời sống sinh viên",
+    "sectionDescription": "Mọi công cụ học tập, trao đổi và kết nối đều được thiết kế riêng cho môi trường đại học.",
+    "pillars": [
+      {
+        "id": "learning",
+        "title": "Bảng tin Học tập & Trợ lý AI",
+        "description": "Lọc bài viết theo mã môn (INT2214, MAT1093) và hỏi đáp trực tiếp trên slide PDF kèm trích dẫn trang."
+      },
+      {
+        "id": "textbook",
+        "title": "Chợ giáo trình nội bộ",
+        "description": "Trao đổi giáo trình, máy tính, đồ ký túc xá và giao nhận trực tiếp tại cổng trường hoặc KTX."
+      },
+      {
+        "id": "projects",
+        "title": "Ghép nhóm & Quản lý Dự án",
+        "description": "Tìm bạn cùng làm đồ án theo vai trò kỹ thuật và theo dõi tiến độ trên bảng Kanban gọn nhẹ."
+      },
+      {
+        "id": "unipoints",
+        "title": "Review quanh trường & UniPoints",
+        "description": "Đánh giá thực tế Wi-Fi, ổ cắm các quán học bài và tích điểm UniPoints đổi voucher in ấn, cà phê."
+      }
+    ],
+    "safetyLabel": "Nguyên tắc tham gia an toàn",
+    "safety": [
+      {
+        "id": "email-verification",
+        "title": "Xác thực email trường",
+        "description": "Chỉ sinh viên có email @vnu.edu.vn mới được đăng bài và giao dịch."
+      },
+      {
+        "id": "message-privacy",
+        "title": "Nhắn tin không lộ SĐT",
+        "description": "Trao đổi trực tiếp qua hộp thư nội bộ trước khi hẹn gặp mặt."
+      },
+      {
+        "id": "campus-meetups",
+        "title": "Điểm hẹn khuôn viên",
+        "description": "Gợi ý các điểm giao nhận an toàn tại Thư viện và KTX."
+      }
+    ]
+  },
+  "footer": {
+    "description": "UniNexus Student Portal • Dành cho cộng đồng sinh viên",
+    "version": "v2.0 • 2026"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Trang hoặc tài liệu không tồn tại",
+    "description": "Liên kết có thể đã bị xóa hoặc bạn chưa có quyền truy cập vào nội dung này.",
+    "action": "Quay lại trang chủ"
+  },
+  "error": {
+    "title": "Không thể tải dữ liệu",
+    "description": "Kết nối máy chủ bị gián đoạn hoặc nội dung đã quá thời gian chờ. Vui lòng thử lại.",
+    "action": "Thử lại ngay"
+  }
+}
