@@ -1,0 +1,92 @@
+<% var hasBackLink = typeof backLink !== "undefined" && backLink; %>
+<% var hasAction = typeof action !== "undefined" && action; %>
+<% var hasPageTitle = typeof pageTitle !== "undefined" && pageTitle; %>
+<% var hasMobileTitle = typeof mobilePageTitle !== "undefined" && mobilePageTitle; %>
+<% var hasSearch = typeof searchPlaceholder !== "undefined" && searchPlaceholder; %>
+<% var hasContextToggle = typeof contextToggleLabel !== "undefined" && contextToggleLabel; %>
+
+<header class="sticky top-0 z-20 hidden items-center justify-between gap-gutter-md border-b border-outline-variant bg-surface-container-lowest px-gutter-xl py-gutter-sm lg:flex">
+  <% if (hasBackLink) { %>
+    <div class="flex min-w-0 items-center gap-gutter-md">
+      <a href="<%= backLink.href %>" class="inline-flex shrink-0 items-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-on-surface motion-state-change hover:bg-surface-container">
+        <%- icon("arrow-left", "h-[18px] w-[18px]") %><%= backLink.label %>
+      </a>
+      <% if (hasPageTitle) { %>
+        <h1 class="truncate font-headline text-title-lg text-on-surface"><%= pageTitle %></h1>
+      <% } %>
+    </div>
+  <% } else { %>
+    <form role="search" data-search-form data-unavailable="<%= t.portal.searchUnavailable %>" class="flex max-w-lg flex-1 items-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low px-3 py-2">
+      <%- icon("search", "h-5 w-5 shrink-0 text-on-surface-variant") %>
+      <input type="search" aria-label="<%= t.portal.searchLabel %>" placeholder="<%= hasSearch ? searchPlaceholder : '' %>" class="min-w-0 flex-1 border-0 bg-transparent p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none">
+      <kbd class="hidden shrink-0 rounded-sm border border-outline-variant px-1.5 font-mono text-mono-sm text-on-surface-variant xl:inline"><%= t.portal.searchShortcut %></kbd>
+    </form>
+  <% } %>
+
+  <div class="flex shrink-0 items-center gap-gutter-sm">
+    <a href="/portal/messages" title="<%= t.portal.messagesLabel %>" aria-label="<%= t.portal.messagesLabel %> (<%= t.portal.messagesUnread %>)" <%- activeNav === "messages" ? 'aria-current="page"' : '' %> class="relative inline-flex h-10 w-10 items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant motion-state-change hover:bg-surface-container hover:text-on-surface">
+      <%- icon("chat", "h-5 w-5") %>
+      <span class="absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 font-label text-label-sm tabular-nums text-on-primary"><%= counts.messages %></span>
+    </a>
+    <a href="/portal/notifications" title="<%= t.portal.notificationsLabel %>" aria-label="<%= t.portal.notificationsLabel %> (<%= t.portal.notificationsUnread %>)" <%- activeNav === "notifications" ? 'aria-current="page"' : '' %> class="relative inline-flex h-10 w-10 items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant motion-state-change hover:bg-surface-container hover:text-on-surface">
+      <%- icon("bell", "h-5 w-5") %>
+      <span class="absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-error px-1 font-label text-label-sm tabular-nums text-on-error"><%= counts.notifications %></span>
+    </a>
+    <%- include("theme-toggle") %>
+    <% if (hasContextToggle) { %>
+      <button type="button" data-context-toggle aria-pressed="true" class="inline-flex min-h-10 items-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-on-surface motion-state-change hover:bg-surface-container">
+        <%- icon("panel-left", "h-[18px] w-[18px]") %>
+        <span><%= contextToggleLabel %></span>
+      </button>
+    <% } %>
+    <% if (hasAction) { %>
+      <% var actionVariant = action.variant === "secondary" ? "rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container" : "rounded-full bg-primary text-on-primary hover:bg-primary-container"; %>
+      <% if (action.kind === "link") { %>
+        <a href="<%= action.href %>" class="inline-flex min-h-10 items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 font-label text-label-lg motion-state-change <%= actionVariant %>">
+          <%- icon(action.icon, "h-[18px] w-[18px]") %>
+          <span><%= action.label %></span>
+        </a>
+      <% } else if (action.toggle) { %>
+        <button type="button" data-toggle-pressed aria-pressed="<%= action.pressed ? 'true' : 'false' %>" data-label-on="<%= action.labelOn %>" data-label-off="<%= action.labelOff %>" class="inline-flex min-h-10 items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 font-label text-label-lg motion-state-change <%= actionVariant %>">
+          <%- icon(action.icon, "h-[18px] w-[18px]") %>
+          <span data-toggle-label><%= action.pressed ? action.labelOn : action.labelOff %></span>
+        </button>
+      <% } else { %>
+        <button type="button" data-notice="<%= action.notice || t.portal.unavailable.replace('{action}', action.label) %>" aria-pressed="<%= action.pressed ? 'true' : 'false' %>" class="inline-flex min-h-10 items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 font-label text-label-lg motion-state-change <%= actionVariant %>">
+          <%- icon(action.icon, "h-[18px] w-[18px]") %>
+          <span><%= action.label %></span>
+        </button>
+      <% } %>
+    <% } %>
+  </div>
+</header>
+
+<header class="sticky top-0 z-20 flex items-center justify-between gap-gutter-sm border-b border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm lg:hidden">
+  <% if (hasBackLink) { %>
+    <div class="flex min-w-0 items-center gap-gutter-sm">
+      <a href="<%= backLink.href %>" aria-label="<%= backLink.label %>" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-on-surface">
+        <%- icon("arrow-left", "h-5 w-5") %>
+      </a>
+      <h1 class="truncate font-headline text-title-lg text-on-surface"><%= hasMobileTitle ? mobilePageTitle : pageTitle %></h1>
+    </div>
+    <div class="flex shrink-0 items-center gap-gutter-xs">
+      <%- typeof mobileHeaderActionHtml !== "undefined" ? mobileHeaderActionHtml : "" %>
+      <%- include("theme-toggle") %>
+    </div>
+  <% } else { %>
+    <a href="/portal/feed" class="flex items-center gap-gutter-sm rounded-md">
+      <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary text-on-primary"><%- icon("school", "h-[18px] w-[18px]") %></span>
+      <span class="font-headline text-title-lg text-on-surface"><%= t.brand.name %></span>
+    </a>
+    <div class="flex items-center gap-gutter-xs">
+      <%- include("theme-toggle") %>
+      <button type="button" data-notice="<%= t.portal.searchUnavailable %>" aria-label="<%= t.portal.searchLabel %>" class="inline-flex h-10 w-10 items-center justify-center rounded-md text-on-surface-variant motion-state-change hover:bg-surface-container">
+        <%- icon("search", "h-[22px] w-[22px]") %>
+      </button>
+      <a href="/portal/notifications" aria-label="<%= t.portal.notificationsLabel %> (<%= t.portal.notificationsUnread %>)" class="relative inline-flex h-10 w-10 items-center justify-center rounded-md text-on-surface-variant motion-state-change hover:bg-surface-container">
+        <%- icon("bell", "h-[22px] w-[22px]") %>
+        <span class="absolute right-1.5 top-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-error px-1 font-label text-label-sm tabular-nums text-on-error"><%= counts.notifications %></span>
+      </a>
+    </div>
+  <% } %>
+</header>

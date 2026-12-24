@@ -1,0 +1,32 @@
+<div class="flex flex-col gap-gutter-md">
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.marketDetail.safetyTitle %></h2>
+    <p class="mt-gutter-sm font-body text-body-md text-on-surface-variant"><%= t.marketDetail.safetyText %></p>
+    <ul class="m-0 mt-gutter-sm flex list-none flex-col gap-gutter-sm p-0">
+      <% t.market.context.safeTips.forEach(function (tip) { %>
+        <li class="flex items-start gap-gutter-sm font-body text-label-md text-on-surface-variant">
+          <span class="mt-0.5 shrink-0 text-secondary"><%- icon("check", "h-4 w-4") %></span>
+          <span><%= tip %></span>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.marketDetail.sellerMetaLabel %></h2>
+    <div class="mt-gutter-sm flex items-center gap-gutter-sm">
+      <% if (listing.seller.avatar) { %>
+        <img src="<%= listing.seller.avatar %>" alt="" width="40" height="40" class="h-10 w-10 shrink-0 rounded-full border border-outline-variant object-cover">
+      <% } else { %>
+        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-headline text-label-md text-on-primary"><%= listing.seller.initials %></span>
+      <% } %>
+      <div class="min-w-0">
+        <p class="flex items-center gap-1 truncate font-label text-label-lg text-on-surface">
+          <%= listing.seller.name %>
+          <% if (listing.seller.verified) { %><%- icon("verified", "h-4 w-4 shrink-0 text-secondary") %><% } %>
+        </p>
+        <p class="truncate font-body text-label-md text-on-surface-variant"><%= detail.sellerMeta %></p>
+      </div>
+    </div>
+  </section>
+</div>

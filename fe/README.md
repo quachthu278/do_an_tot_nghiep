@@ -1,46 +1,42 @@
-# UniNexus Frontend
+# UniNexus Frontend (SSR)
 
-Frontend foundation for UniNexus, built with Next.js App Router, React, strict TypeScript, and Tailwind CSS.
+Frontend Server-Side Rendering cho UniNexus: Express 5 + EJS + Tailwind CSS v4 + Vanilla JS tối thiểu.
+Đây là frontend duy nhất của dự án. Bản Next.js cũ được lưu trong git (commit `1dcbfbc`) và không còn trong thư mục làm việc.
 
-## Requirements
-
-- Node.js 20.9 or later
-- npm
-
-## Getting started
+## Chạy dự án
 
 ```bash
 cd fe
 npm install
-npm run dev
+npm run dev      # Tailwind watch + node --watch server.js
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-After dependencies are installed, you can also run `npm run dev` from the repository root; the root script forwards the command to `fe/`.
-
-## Quality checks
+Hoặc chạy bản build:
 
 ```bash
-npm run typecheck
-npm run lint
-npm run build
+cd fe
+npm run css:build
+npm start
 ```
 
-## Project structure
+Mở `http://127.0.0.1:3000`. Đổi cổng bằng biến môi trường `PORT` (mặc định 3000).
 
-```text
-app/                  App Router routes, layout, global styles, and app icon
-components/           Shared brand and application-shell components
-features/              Feature-specific UI, organized by domain
-messages/              User-facing copy by locale
-public/brand/          UniNexus brand assets
-public/images/         Local image assets organized by feature
-engineering-standards.md  Frontend engineering rules
-stitch_uninexus_.../   Existing Stitch screen references; kept unchanged
-```
+Từ thư mục gốc dự án có thể chạy `npm run dev`, `npm run build`, `npm start`.
 
-The initial home route is a visual foundation only. It does not connect to a backend or claim to display live student data.
-Reusable status states are defined in `components/ui/status-states.tsx` and connected to the App Router loading, error, and not-found boundaries. Use `EmptyState` when a feature's real result set is empty.
+## Cấu trúc
 
-Brand images and place photography are included under `public/`. Spline Sans, Source Sans 3, and Source Code Pro are installed as local font packages so production builds do not need to fetch Google Fonts.
+- `server.js` – khởi tạo Express, EJS, static assets, locals dùng chung, xử lý 404/500.
+- `src/routes/public.js` – `/`, `/login`, `/login/forgot-password`, `/verify`.
+- `src/routes/portal.js` – `/portal/...` (feed, market, mentor, profile, settings, create, messages, ai speaking).
+- `src/views/pages/*.ejs` – trang SSR; `src/views/partials/*.ejs` – head, header, sidebar, topbar, context panel.
+- `src/data/mock.json` – dữ liệu mock; `src/data/store.js` – state demo trong bộ nhớ.
+- `src/locales/vi.json` – toàn bộ chữ hiển thị trên giao diện.
+- `src/lib/icons.js` – icon SVG nội tuyến.
+- `public/js/app.js` – JS client tối thiểu: Dark/Light mode, lọc nhanh, tab, switch, toast, gửi form bằng fetch, thu âm micro cho mục AI.
+- `src/styles/app.css` + `public/css/app.css` – Tailwind v4 và token màu light/dark.
+
+## Lưu ý
+
+- Không có backend, xác thực hay cơ sở dữ liệu thật. Form gửi lên server và trả thông báo "chưa được kết nối".
+- Bình luận và tin nhắn mới được lưu trong bộ nhớ của tiến trình server (mất khi khởi động lại).
+- Thu âm micro dùng `MediaRecorder` của trình duyệt; cần chạy trên `localhost`/HTTPS và cấp quyền micro. Kết quả chấm điểm chỉ là mô phỏng từ server.

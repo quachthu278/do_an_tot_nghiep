@@ -1,0 +1,101 @@
+<%- include("../partials/portal-top") %>
+<%
+  var contextHtml = include("../partials/context-ai-speaking");
+  var rec = t.aiSpeaking.record;
+  var otherUnavailable = function (action) { return t.portal.unavailable.replace("{action}", action); };
+%>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex flex-col gap-gutter-sm">
+    <div class="flex flex-wrap items-center gap-gutter-sm">
+      <span class="inline-flex items-center gap-1 rounded-full bg-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-on-secondary-container"><%- icon("sparkles", "h-3.5 w-3.5") %><%= t.aiSpeaking.badge %></span>
+      <span class="font-label text-label-md text-on-surface-variant"><%= t.aiSpeaking.target %></span>
+    </div>
+    <div>
+      <h1 class="font-headline text-headline-md text-on-surface lg:text-headline-lg"><%= t.aiSpeaking.title %></h1>
+      <p class="mt-1 text-pretty font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.aiSpeaking.subtitle %></p>
+    </div>
+  </header>
+
+  <div role="group" aria-label="<%= t.aiSpeaking.tabsLabel %>" class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+    <button type="button" data-notice="<%= otherUnavailable(t.aiSpeaking.tabs.question) %>" class="shrink-0 rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md text-on-surface-variant motion-state-change hover:bg-surface-container"><%= t.aiSpeaking.tabs.question %></button>
+    <button type="button" aria-pressed="true" class="shrink-0 rounded-full bg-primary px-gutter-md py-1.5 font-label text-label-md text-on-primary"><%= t.aiSpeaking.tabs.speaking %></button>
+    <button type="button" data-notice="<%= otherUnavailable(t.aiSpeaking.tabs.writing) %>" class="shrink-0 rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md text-on-surface-variant motion-state-change hover:bg-surface-container"><%= t.aiSpeaking.tabs.writing %></button>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="<%= t.aiSpeaking.topicsLabel %>">
+    <% t.aiSpeaking.topics.forEach(function (topic, index) { %>
+      <button type="button" aria-pressed="<%= index === 0 ? 'true' : 'false' %>" class="rounded-full px-gutter-md py-1 font-label text-label-md motion-state-change <%= index === 0 ? 'bg-secondary-container text-on-secondary-container' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>"><%= topic %></button>
+    <% }); %>
+    <span class="ml-auto font-mono text-mono-sm tabular-nums text-on-surface-variant"><%= t.aiSpeaking.duration %></span>
+  </div>
+
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+    <p class="text-balance font-headline text-title-lg text-on-surface lg:text-headline-md"><%= t.aiSpeaking.promptTitle %></p>
+    <p class="mt-gutter-xs text-pretty font-body text-body-md text-on-surface-variant"><%= t.aiSpeaking.promptHint %></p>
+  </section>
+
+  <section class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <p class="flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant"><span class="text-primary"><%- icon("volume", "h-4 w-4") %></span><%= t.aiSpeaking.examinerLabel %></p>
+    </div>
+    <p class="text-pretty font-body text-body-md italic text-on-surface lg:text-body-lg"><%= t.aiSpeaking.examinerQuestion %></p>
+  </section>
+
+  <section class="flex flex-col gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+    <div class="flex flex-col gap-gutter-xs">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.aiSpeaking.transcriptTitle %></h2>
+      <p data-rec-transcript class="text-pretty font-body text-body-md text-on-surface-variant"><%= t.aiSpeaking.transcriptPlaceholder %></p>
+    </div>
+
+    <form
+      class="flex flex-col gap-gutter-md"
+      method="post"
+      action="/portal/ai/speaking/evaluate"
+      data-js-form
+      data-recorder
+      data-msg-unsupported="<%= rec.unsupported %>"
+      data-msg-denied="<%= rec.denied %>"
+      data-msg-failed="<%= rec.failed %>"
+      data-msg-empty="<%= rec.empty %>"
+      data-msg-recording="<%= rec.recording %>"
+      data-msg-ready="<%= rec.ready %>"
+      data-msg-idle="<%= rec.idle %>"
+    >
+      <input type="hidden" name="duration" value="00:00" data-rec-duration>
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+        <p role="status" aria-live="polite" class="flex items-center gap-1.5 font-label text-label-md text-on-surface-variant" data-rec-status-label>
+          <span data-rec-dot hidden class="inline-block h-2.5 w-2.5 rounded-full bg-error rec-dot"></span>
+          <span data-rec-status aria-label="<%= rec.statusLabel %>"><%= rec.idle %></span>
+        </p>
+        <span class="font-mono text-mono-sm tabular-nums text-on-surface" data-rec-timer>00:00</span>
+      </div>
+
+      <audio data-rec-audio hidden controls class="w-full"></audio>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <button type="button" data-rec-start class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container">
+          <%- icon("mic", "h-[18px] w-[18px]") %><span><%= rec.start %></span>
+        </button>
+        <button type="button" data-rec-stop hidden class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-error px-gutter-lg py-2.5 font-label text-label-lg text-on-error motion-state-change hover:opacity-90">
+          <%- icon("stop", "h-[18px] w-[18px]") %><span><%= rec.stop %></span>
+        </button>
+        <button type="button" data-rec-play hidden class="inline-flex items-center justify-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-lg py-2.5 font-label text-label-lg text-on-surface motion-state-change hover:bg-surface-container">
+          <%- icon("play", "h-[18px] w-[18px]") %><span><%= rec.play %></span>
+        </button>
+        <button type="button" data-rec-reset hidden class="inline-flex items-center justify-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-lg py-2.5 font-label text-label-lg text-on-surface motion-state-change hover:bg-surface-container">
+          <%- icon("refresh", "h-[18px] w-[18px]") %><span><%= rec.reset %></span>
+        </button>
+        <button type="submit" data-rec-submit hidden class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-secondary-container px-gutter-lg py-2.5 font-label text-label-lg text-on-secondary-container motion-state-change hover:opacity-90">
+          <%- icon("sparkles", "h-[18px] w-[18px]") %><span><%= rec.submit %></span>
+        </button>
+      </div>
+
+      <p class="font-body text-label-md text-on-surface-variant"><%= rec.hint %></p>
+      <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs text-center font-body text-label-md text-on-surface-variant"></p>
+    </form>
+  </section>
+
+  <div class="lg:hidden"><%- contextHtml %></div>
+</div>
+<%- include("../partials/portal-bottom", { contextHtml: contextHtml }) %>

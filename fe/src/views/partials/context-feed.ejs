@@ -1,0 +1,60 @@
+<div class="flex flex-col gap-gutter-md">
+  <section class="rounded-lg border-2 border-primary bg-surface-container-lowest p-gutter-md">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <h2 class="flex items-center gap-1.5 font-headline text-title-md text-on-surface">
+        <span class="text-primary"><%- icon("clock", "h-[18px] w-[18px]") %></span>
+        <%= t.feed.context.deadlinesTitle %>
+      </h2>
+      <span class="rounded-full bg-error-container px-2 py-0.5 font-label text-label-sm text-on-error-container"><%= t.feed.context.priority %></span>
+    </div>
+    <ul class="m-0 mt-gutter-sm flex list-none flex-col gap-gutter-sm p-0">
+      <% deadlines.forEach(function (deadline) { %>
+        <li class="rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+          <p class="font-label text-label-md text-on-surface"><%= deadline.title %></p>
+          <p class="mt-0.5 font-mono text-mono-sm tabular-nums <%= deadline.urgent ? 'text-warning' : 'text-on-surface-variant' %>"><%= deadline.time %></p>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.feed.context.coursesTitle %></h2>
+      <span class="font-label text-label-md text-primary"><%= t.feed.context.customize %></span>
+    </div>
+    <ul class="m-0 mt-gutter-sm flex list-none flex-wrap gap-1.5 p-0">
+      <% courses.forEach(function (course) { %>
+        <li class="rounded-full bg-surface-container px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant"><%= course %></li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.feed.context.clubsTitle %></h2>
+      <span class="font-label text-label-md text-primary"><%= t.feed.context.explore %></span>
+    </div>
+    <ul class="m-0 mt-gutter-sm flex list-none flex-col gap-gutter-sm p-0">
+      <% clubs.forEach(function (item) { %>
+        <li>
+          <p class="font-label text-label-md text-on-surface"><%= item.title %></p>
+          <p class="mt-0.5 font-body text-label-sm text-secondary"><%= item.meta %></p>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.feed.context.marketTitle %></h2>
+      <a href="/portal/market" class="font-label text-label-md text-primary hover:underline"><%= t.feed.context.viewMarket %></a>
+    </div>
+    <div class="mt-gutter-sm">
+      <p class="font-label text-label-md text-on-surface"><%= marketHighlight.title %></p>
+      <div class="mt-0.5 flex items-center justify-between gap-gutter-sm">
+        <p class="font-body text-label-sm text-on-surface-variant"><%= marketHighlight.meta %></p>
+        <p class="font-label text-label-md tabular-nums text-secondary"><%= marketHighlight.price %></p>
+      </div>
+    </div>
+  </section>
+</div>

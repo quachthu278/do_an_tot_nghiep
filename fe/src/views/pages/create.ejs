@@ -1,0 +1,106 @@
+<%- include("../partials/head", { title: title, description: description }) %>
+<%
+  var typeOptions = [
+    { id: "post", icon: "edit", label: t.create.types.post, description: t.create.types.post.description },
+    { id: "market", icon: "storefront", label: t.create.types.market, description: t.create.types.market.description },
+    { id: "group", icon: "groups", label: t.create.types.group, description: t.create.types.group.description }
+  ];
+%>
+<div class="min-h-screen bg-surface text-on-surface">
+  <header class="sticky top-0 z-20 border-b border-outline-variant bg-surface-container-lowest">
+    <div class="mx-auto flex h-16 max-w-4xl items-center justify-between gap-gutter-md px-gutter-md lg:px-gutter-xl">
+      <div class="flex min-w-0 items-center gap-gutter-sm">
+        <a href="/portal/feed" aria-label="<%= t.create.backToPortal %>" class="inline-flex shrink-0 items-center gap-gutter-sm rounded-md px-gutter-xs py-2 font-label text-label-md text-on-surface motion-state-change hover:text-primary">
+          <%- icon("arrow-left", "h-5 w-5") %>
+          <span class="hidden sm:inline"><%= t.create.backToPortal %></span>
+        </a>
+        <h1 class="hidden truncate font-headline text-title-lg text-on-surface lg:block"><%= t.create.title %></h1>
+        <h1 class="truncate font-headline text-title-lg text-on-surface lg:hidden"><%= t.create.title %></h1>
+      </div>
+      <%- include("../partials/theme-toggle") %>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-4xl px-gutter-md py-gutter-md lg:px-gutter-xl lg:py-gutter-xl">
+    <% if (notice) { %>
+      <p role="status" class="mb-gutter-md rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface-variant"><%= notice %></p>
+    <% } %>
+
+    <form class="flex flex-col gap-gutter-md lg:gap-gutter-lg" method="post" action="/portal/create" data-js-form>
+      <input type="hidden" name="type" value="post" data-create-type-input>
+
+      <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+        <h2 class="font-headline text-title-lg text-on-surface"><%= t.create.stepType %></h2>
+        <div class="mt-gutter-sm grid grid-cols-1 gap-gutter-sm sm:grid-cols-3" role="group" aria-label="<%= t.create.stepType %>" data-create-types>
+          <% typeOptions.forEach(function (option, index) { var active = index === 0; %>
+            <button type="button" data-create-type="<%= option.id %>" aria-pressed="<%= active ? 'true' : 'false' %>" class="flex items-start gap-gutter-sm rounded-md border-2 p-gutter-sm text-left motion-state-change <%= active ? 'border-primary bg-surface-container-low' : 'border-outline-variant bg-surface-container-lowest hover:bg-surface-container' %>">
+              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md <%= active ? 'bg-primary text-on-primary' : 'bg-surface-container text-primary' %>" data-create-type-icon>
+                <%- icon(option.icon, "h-5 w-5") %>
+              </span>
+              <span class="min-w-0">
+                <span class="block font-label text-label-lg text-on-surface"><span class="lg:hidden"><%= option.label.short %></span><span class="hidden lg:inline"><%= option.label.title %></span></span>
+                <span class="mt-0.5 block font-body text-label-md text-on-surface-variant"><%= option.description %></span>
+              </span>
+            </button>
+          <% }); %>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+        <h2 class="font-headline text-title-lg text-on-surface"><%= t.create.stepDetail %></h2>
+
+        <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+          <div class="flex flex-col gap-1.5">
+            <label for="create-course" class="font-label text-label-md text-on-surface"><%= t.create.fields.course %></label>
+            <select id="create-course" name="course" class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+              <% t.create.courses.forEach(function (course) { %><option value="<%= course %>"><%= course %></option><% }); %>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="create-category" class="font-label text-label-md text-on-surface"><%= t.create.fields.category %></label>
+            <select id="create-category" name="category" class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+              <% t.create.categories.forEach(function (category) { %><option value="<%= category %>"><%= category %></option><% }); %>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="create-title" class="font-label text-label-md text-on-surface"><%= t.create.fields.title %></label>
+          <input id="create-title" name="title" type="text" required placeholder="<%= t.create.fields.titlePlaceholder %>" class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:bg-surface-container-lowest focus:outline-none focus:ring-1 focus:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="create-body" class="font-label text-label-md text-on-surface"><%= t.create.fields.body %></label>
+          <textarea id="create-body" name="body" rows="5" required placeholder="<%= t.create.fields.bodyPlaceholder %>" class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:bg-surface-container-lowest focus:outline-none focus:ring-1 focus:ring-primary"></textarea>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="create-file" class="flex cursor-pointer flex-col items-center gap-2 rounded-lg border border-dashed border-outline-variant bg-surface-container-low px-gutter-md py-6 text-center motion-state-change hover:border-primary">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface-container text-primary"><%- icon("cloud-upload", "h-6 w-6") %></span>
+            <span class="hidden font-label text-label-lg text-on-surface lg:block"><%= t.create.upload.title %></span>
+            <span class="font-label text-label-lg text-on-surface lg:hidden"><%= t.create.upload.titleMobile %></span>
+            <span class="hidden font-body text-label-sm text-on-surface-variant lg:block"><%= t.create.upload.hint %></span>
+            <span class="font-body text-label-sm text-on-surface-variant lg:hidden"><%= t.create.upload.hintMobile %></span>
+            <input id="create-file" name="attachment" type="file" accept=".pdf,.docx,image/png,image/jpeg" class="sr-only" data-create-file>
+          </label>
+          <p data-create-file-name class="truncate font-mono text-mono-sm text-on-surface-variant"></p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md sm:flex-row sm:items-center sm:justify-between">
+          <button type="button" data-notice="<%= t.create.draftSaved %>" class="inline-flex items-center justify-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-lg py-2.5 font-label text-label-lg text-on-surface motion-state-change hover:bg-surface-container"><%= t.create.saveDraft %></button>
+          <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container">
+            <%- icon("arrow-forward", "h-[18px] w-[18px]") %>
+            <span class="hidden lg:inline"><%= t.create.submit %></span>
+            <span class="lg:hidden"><%= t.create.mobileSubmit %></span>
+          </button>
+        </div>
+        <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs text-center font-body text-label-md text-on-surface-variant"></p>
+      </section>
+    </form>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/js/app.js" defer></script>
+</div>
+</body>
+</html>

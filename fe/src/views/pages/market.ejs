@@ -1,0 +1,89 @@
+<%- include("../partials/portal-top") %>
+<%
+  var contextHtml = include("../partials/context-market", { savedListings: savedListings });
+  var filterOptions = [
+    { id: "all", label: t.market.filters.all },
+    { id: "sale", label: t.market.filters.sale },
+    { id: "loan", label: t.market.filters.loan },
+    { id: "exchange", label: t.market.filters.exchange },
+    { id: "service", label: t.market.filters.service }
+  ];
+  var unavailable = function (action) { return t.portal.unavailable.replace("{action}", action); };
+%>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex items-start justify-between gap-gutter-sm">
+    <div>
+      <h1 class="font-headline text-headline-md text-on-surface lg:hidden"><%= t.market.mobileTitle %></h1>
+      <h1 class="hidden font-headline text-headline-lg text-on-surface lg:block"><%= t.market.title %></h1>
+      <p class="font-body text-label-md text-on-surface-variant lg:hidden"><%= t.market.mobileSubtitle %></p>
+      <p class="hidden font-body text-body-md text-on-surface-variant lg:block"><%= t.market.subtitle %></p>
+    </div>
+    <a href="/portal/create" class="inline-flex shrink-0 items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container lg:hidden">
+      <%- icon("plus", "h-4 w-4") %><%= t.market.mobileCreateAction %>
+    </a>
+  </header>
+
+  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+    <div role="group" aria-label="<%= t.market.filters.label %>" class="flex flex-1 items-center gap-gutter-sm overflow-x-auto pb-1" data-filter-group="market">
+      <% filterOptions.forEach(function (filter, index) { %>
+        <button type="button" aria-pressed="<%= index === 0 ? 'true' : 'false' %>" data-filter-value="<%= filter.id %>" class="shrink-0 rounded-full px-gutter-md py-1.5 font-label text-label-md motion-state-change <%= index === 0 ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>"><%= filter.label %></button>
+      <% }); %>
+    </div>
+    <span class="shrink-0 font-label text-label-md tabular-nums text-on-surface-variant"><%= t.market.openCount.replace("{count}", String(listings.length)) %></span>
+  </div>
+
+  <div class="grid grid-cols-1 gap-gutter-md" data-filter-list="market">
+    <% listings.forEach(function (listing) { var isSaved = listing.saved; %>
+      <article data-filter-item data-category="<%= listing.kind %>" class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md sm:flex-row">
+        <a href="/portal/market/<%= listing.id %>" class="flex h-36 w-full shrink-0 items-center justify-center overflow-hidden rounded-md border border-outline-variant bg-surface-container sm:h-24 sm:w-28">
+          <% if (listing.image) { %>
+            <img src="<%= listing.image.src %>" alt="<%= listing.image.alt %>" width="1376" height="768" class="h-full w-full object-cover">
+          <% } else { %>
+            <span class="text-primary"><%- icon("storefront", "h-8 w-8") %></span>
+          <% } %>
+        </a>
+        <div class="flex min-w-0 flex-1 flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="rounded-full bg-secondary-container px-2 py-0.5 font-label text-label-sm text-on-secondary-container"><%= listing.tag %></span>
+                <span class="font-label text-label-sm text-on-surface-variant"><%= listing.status %></span>
+              </div>
+              <h2 class="mt-1 font-headline text-title-md text-on-surface lg:text-title-lg">
+                <a href="/portal/market/<%= listing.id %>" class="motion-state-change hover:text-primary"><%= listing.title %></a>
+              </h2>
+              <p class="mt-1 text-pretty font-body text-body-md text-on-surface-variant"><%= listing.description %></p>
+            </div>
+            <p class="shrink-0 font-headline text-title-lg tabular-nums text-primary"><%= listing.price %></p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-t border-outline-variant pt-gutter-sm">
+            <span class="flex min-w-0 items-center gap-gutter-sm">
+              <% if (listing.seller.avatar) { %>
+                <img src="<%= listing.seller.avatar %>" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full border border-outline-variant object-cover">
+              <% } else { %>
+                <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary font-headline text-label-sm text-on-primary"><%= listing.seller.initials %></span>
+              <% } %>
+              <span class="flex items-center gap-1 truncate font-label text-label-md text-on-surface">
+                <%= listing.seller.name %>
+                <% if (listing.seller.verified) { %><%- icon("verified", "h-[15px] w-[15px] shrink-0 text-secondary") %><% } %>
+              </span>
+            </span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-notice="<%= unavailable(t.market.actions[listing.action]) %>" class="inline-flex items-center justify-center rounded-full bg-primary px-gutter-md py-1.5 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container">
+                <%= t.market.actions[listing.action] %>
+              </button>
+              <button type="button" data-toggle-pressed aria-pressed="<%= isSaved ? 'true' : 'false' %>" aria-label="<%= isSaved ? t.market.unsaveLabel : t.market.saveLabel %>" data-label-on="<%= t.feed.saved %>" data-label-off="<%= t.market.saveLabel %>" data-active-class="text-primary" data-idle-class="text-on-surface-variant" class="inline-flex items-center gap-1 rounded-md border border-outline-variant px-gutter-sm py-1.5 font-label text-label-md motion-state-change <%= isSaved ? 'text-primary' : 'text-on-surface-variant' %>">
+                <%- icon("bookmark", "h-4 w-4") %><span data-toggle-label><%= isSaved ? t.feed.saved : t.market.saveLabel %></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    <% }); %>
+    <p data-filter-empty="market" hidden class="rounded-lg border border-dashed border-outline-variant bg-surface-container-lowest p-gutter-lg text-center font-body text-body-md text-on-surface-variant"><%= t.market.empty %></p>
+  </div>
+
+  <div class="lg:hidden"><%- contextHtml %></div>
+</div>
+<%- include("../partials/portal-bottom", { contextHtml: contextHtml }) %>

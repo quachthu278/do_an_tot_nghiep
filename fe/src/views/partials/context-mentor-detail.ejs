@@ -1,0 +1,14 @@
+<div class="flex flex-col gap-gutter-md">
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.mentor.context.applicationTitle %></h2>
+    <div class="mt-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+      <p class="font-label text-label-md text-on-surface"><%= team.title %></p>
+      <p class="mt-0.5 font-body text-label-md text-on-surface-variant"><%= team.membersInfo %> • <%= team.deadline %></p>
+    </div>
+  </section>
+
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.mentor.context.skillsTitle %></h2>
+    <p class="mt-gutter-sm font-body text-body-md text-on-surface-variant"><%= team.meetingNote %></p>
+  </section>
+</div>

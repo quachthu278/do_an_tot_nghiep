@@ -1,0 +1,137 @@
+<%- include("../partials/head", { title: title, description: description }) %>
+<div class="flex min-h-screen flex-col bg-surface text-on-surface">
+  <header class="border-b border-outline-variant bg-surface-container-lowest">
+    <div class="hidden h-16 items-center justify-between px-gutter-xl lg:flex">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-md bg-primary text-on-primary"><%- icon("school", "h-5 w-5") %></span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg leading-none text-on-surface"><%= t.brand.name %></span>
+          <span class="font-label text-label-sm text-on-surface-variant"><%= t.verify.brandLabel %></span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="/login" class="inline-flex items-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-on-surface motion-state-change hover:bg-surface-container">
+          <%- icon("arrow-left", "h-[18px] w-[18px]") %><%= t.verify.back %>
+        </a>
+        <%- include("../partials/theme-toggle") %>
+      </div>
+    </div>
+    <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm lg:hidden">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="/login" aria-label="<%= t.verify.back %>" class="inline-flex h-9 w-9 items-center justify-center rounded-md text-on-surface"><%- icon("arrow-left", "h-5 w-5") %></a>
+        <h1 class="font-headline text-title-lg text-on-surface"><%= t.verify.mobileTitle %></h1>
+      </div>
+      <%- include("../partials/theme-toggle") %>
+    </div>
+  </header>
+
+  <main class="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-gutter-lg px-gutter-md py-gutter-md lg:px-gutter-xl lg:py-section">
+    <div class="flex items-center justify-between gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-lowest p-gutter-sm lg:hidden">
+      <span class="font-label text-label-md text-primary"><%= t.verify.stepMobile %></span>
+      <span class="font-label text-label-md text-secondary"><%= t.verify.autoTimeShort %></span>
+    </div>
+
+    <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div class="flex flex-col gap-gutter-lg">
+        <ol aria-label="<%= t.verify.stepsLabel %>" class="m-0 hidden list-none grid-cols-3 gap-gutter-sm p-0 lg:grid">
+          <% t.verify.steps.forEach(function (step, index) { var state = index === 0 ? "done" : index === 1 ? "active" : "todo"; %>
+            <li class="flex items-center gap-gutter-sm rounded-md border px-gutter-sm py-2 <%= state === 'active' ? 'border-primary bg-surface-container-lowest' : 'border-outline-variant bg-surface-container-lowest' %>">
+              <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-label text-label-sm <%= state === 'done' ? 'bg-secondary-container text-on-secondary-container' : state === 'active' ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant' %>">
+                <% if (state === "done") { %><%- icon("verified", "h-3.5 w-3.5") %><% } else { %><%= index + 1 %><% } %>
+              </span>
+              <span class="font-label text-label-md <%= state === 'todo' ? 'text-on-surface-variant' : 'text-on-surface' %>"><%= step %></span>
+            </li>
+          <% }); %>
+        </ol>
+
+        <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="text-balance font-headline text-headline-lg text-on-surface"><%= t.verify.title %></h1>
+            <p class="text-pretty font-body text-body-md text-on-surface-variant"><%= t.verify.description %></p>
+          </div>
+
+          <% if (notice) { %>
+            <p role="status" class="mt-gutter-md rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface-variant"><%= notice %></p>
+          <% } %>
+
+          <form class="mt-gutter-lg flex flex-col gap-gutter-md" method="post" action="/verify" data-js-form>
+            <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+              <div class="flex flex-col gap-1.5">
+                <label for="verify-school" class="font-label text-label-md text-on-surface"><%= t.verify.fields.school %></label>
+                <input id="verify-school" name="school" type="text" value="<%= values.school %>" readonly class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface-variant">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="verify-student-id" class="font-label text-label-md text-on-surface"><%= t.verify.fields.studentId %></label>
+                <input id="verify-student-id" name="studentId" type="text" value="<%= values.studentId %>" readonly class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-mono text-mono-sm text-on-surface-variant">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="verify-program" class="font-label text-label-md text-on-surface"><%= t.verify.fields.program %></label>
+                <input id="verify-program" name="program" type="text" value="<%= values.program %>" readonly class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface-variant">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="verify-email" class="font-label text-label-md text-on-surface"><%= t.verify.fields.email %></label>
+                <input id="verify-email" name="email" type="email" value="<%= values.email %>" readonly class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface-variant">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface"><%= t.verify.fields.cardImage %></span>
+              <label for="verify-card-input" class="flex cursor-pointer flex-col items-center gap-2 rounded-lg border border-dashed border-outline-variant bg-surface-container-low px-gutter-md py-6 text-center motion-state-change hover:border-primary">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-secondary-container text-secondary"><%- icon("camera", "h-6 w-6") %></span>
+                <span class="font-label text-label-lg text-on-surface"><%= t.verify.upload.desktopTitle %></span>
+                <span class="font-body text-label-sm text-on-surface-variant"><%= t.verify.upload.desktopHint %></span>
+                <span class="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-1.5 font-label text-label-sm text-on-surface"><%= t.verify.upload.choose %></span>
+                <input id="verify-card-input" name="cardImage" type="file" accept="image/png,image/jpeg" class="sr-only">
+              </label>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm sm:flex-row sm:items-center sm:justify-between">
+              <p class="font-body text-label-md text-on-surface-variant"><%= t.verify.autoTime %></p>
+              <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container"><%= t.verify.submit %></button>
+            </div>
+            <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs text-center font-body text-label-md text-on-surface-variant"></p>
+          </form>
+        </section>
+      </div>
+
+      <aside class="flex flex-col gap-gutter-md">
+        <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-label text-label-md text-on-surface-variant"><%= t.verify.preview.title %></h2>
+            <span class="inline-flex items-center gap-1 rounded-full bg-secondary-container px-2 py-0.5 font-label text-label-sm text-on-secondary-container">
+              <%- icon("verified", "h-3.5 w-3.5") %><%= t.verify.preview.badge %>
+            </span>
+          </div>
+          <div class="mt-gutter-md flex items-center gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md">
+            <img src="<%= currentUser.avatar %>" alt="" width="56" height="56" class="h-14 w-14 shrink-0 rounded-full border border-outline-variant object-cover">
+            <div class="min-w-0">
+              <p class="flex items-center gap-1 font-headline text-title-md text-on-surface">
+                <%= currentUser.name %><%- icon("verified", "h-4 w-4 shrink-0 text-secondary") %>
+              </p>
+              <p class="font-mono text-mono-sm text-on-surface-variant"><%= t.verify.preview.studentIdLabel %> <%= values.studentId %></p>
+              <p class="font-body text-label-md text-on-surface-variant"><%= t.verify.preview.programPrefix %> <%= currentUser.mobileProgram %></p>
+            </div>
+          </div>
+          <h3 class="mt-gutter-md font-label text-label-lg text-on-surface"><%= t.verify.preview.rightsTitle %></h3>
+          <ul class="m-0 mt-gutter-sm flex list-none flex-col gap-1.5 p-0">
+            <% t.verify.preview.rights.forEach(function (right) { %>
+              <li class="flex items-start gap-1.5 font-body text-body-md text-on-surface-variant">
+                <span class="mt-0.5 shrink-0 text-success"><%- icon("check-circle", "h-4 w-4") %></span>
+                <span><%= right %></span>
+              </li>
+            <% }); %>
+          </ul>
+        </section>
+
+        <p class="flex items-start gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md font-body text-label-md text-on-surface-variant">
+          <span class="mt-0.5 shrink-0 text-primary"><%- icon("lock", "h-5 w-5") %></span>
+          <span><%= t.verify.preview.privacy %></span>
+        </p>
+      </aside>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/js/app.js" defer></script>
+</div>
+</body>
+</html>
