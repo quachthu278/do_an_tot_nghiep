@@ -1,0 +1,88 @@
+<%- include("../partials/portal-top") %>
+<%
+  var contextHtml = include("../partials/context-mentor", { application: application, skills: skills });
+  var filterOptions = [
+    { id: "all", label: t.mentor.filters.all },
+    { id: "team", label: t.mentor.filters.team },
+    { id: "mentor", label: t.mentor.filters.mentor }
+  ];
+  var unavailable = function (action) { return t.portal.unavailable.replace("{action}", action); };
+%>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex items-start justify-between gap-gutter-sm">
+    <div>
+      <h1 class="font-headline text-headline-md text-on-surface lg:text-headline-lg"><%= t.mentor.title %></h1>
+      <p class="font-body text-label-md text-on-surface-variant lg:hidden"><%= t.mentor.mobileSubtitle %></p>
+      <p class="hidden font-body text-body-md text-on-surface-variant lg:block"><%= t.mentor.subtitle %></p>
+    </div>
+    <a href="/portal/create" class="inline-flex shrink-0 items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container lg:hidden">
+      <%- icon("plus", "h-4 w-4") %><%= t.mentor.mobileCreateAction %>
+    </a>
+  </header>
+
+  <div role="group" aria-label="<%= t.mentor.filters.label %>" class="flex items-center gap-gutter-sm overflow-x-auto pb-1" data-filter-group="mentor">
+    <% filterOptions.forEach(function (filter, index) { %>
+      <button type="button" aria-pressed="<%= index === 0 ? 'true' : 'false' %>" data-filter-value="<%= filter.id %>" class="shrink-0 rounded-full px-gutter-md py-1.5 font-label text-label-md motion-state-change <%= index === 0 ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>"><%= filter.label %></button>
+    <% }); %>
+    <span class="shrink-0 rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md text-on-surface-variant"><%= t.mentor.filters.course %></span>
+  </div>
+
+  <div class="grid grid-cols-1 gap-gutter-md" data-filter-list="mentor">
+    <% listings.forEach(function (listing) { var isTeam = listing.kind === "team"; %>
+      <article data-filter-item data-category="<%= listing.kind %>" class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex min-w-0 items-center gap-gutter-sm">
+            <img src="<%= listing.avatar %>" alt="" width="40" height="40" class="h-10 w-10 shrink-0 rounded-full border border-outline-variant object-cover">
+            <div class="min-w-0">
+              <p class="flex items-center gap-1 truncate font-headline text-title-md text-on-surface">
+                <%= listing.name %>
+                <% if (listing.verified) { %><%- icon("verified", "h-4 w-4 shrink-0 text-secondary") %><% } %>
+              </p>
+              <p class="truncate font-body text-label-md text-on-surface-variant"><%= listing.meta %></p>
+            </div>
+          </div>
+          <div class="flex shrink-0 flex-col items-end gap-1">
+            <% if (listing.course) { %>
+              <span class="rounded-full bg-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-on-secondary-container"><%= listing.course %></span>
+            <% } %>
+            <% if (!isTeam) { %>
+              <span class="rounded-full bg-surface-container px-2.5 py-0.5 font-label text-label-sm text-primary"><%= t.mentor.mentorBadge %></span>
+            <% } %>
+          </div>
+        </header>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container"><%= listing.highlight %></span>
+          <span class="font-label text-label-sm tabular-nums text-primary"><%= listing.footnote %></span>
+        </div>
+
+        <h2 class="text-balance font-headline text-title-md text-on-surface lg:text-title-lg">
+          <% if (isTeam) { %>
+            <a href="/portal/mentor/<%= listing.id %>" class="motion-state-change hover:text-primary"><%= listing.title %></a>
+          <% } else { %>
+            <%= listing.title %>
+          <% } %>
+        </h2>
+        <p class="text-pretty font-body text-body-md text-on-surface-variant"><%= listing.description %></p>
+
+        <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0">
+          <% listing.tags.forEach(function (tag) { %>
+            <li class="rounded-full bg-surface-container px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant"><%= tag %></li>
+          <% }); %>
+        </ul>
+
+        <footer class="flex items-center justify-end gap-gutter-sm border-t border-outline-variant pt-gutter-sm">
+          <% if (isTeam) { %>
+            <a href="/portal/mentor/<%= listing.id %>" class="inline-flex items-center justify-center rounded-full bg-primary px-gutter-lg py-2 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container"><%= t.mentor.actions.apply %></a>
+          <% } else { %>
+            <button type="button" data-notice="<%= unavailable(t.mentor.actions.invite) %>" class="inline-flex items-center justify-center rounded-full bg-primary px-gutter-lg py-2 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container"><%= t.mentor.actions.invite %></button>
+          <% } %>
+        </footer>
+      </article>
+    <% }); %>
+    <p data-filter-empty="mentor" hidden class="rounded-lg border border-dashed border-outline-variant bg-surface-container-lowest p-gutter-lg text-center font-body text-body-md text-on-surface-variant"><%= t.states.emptyTitle %></p>
+  </div>
+
+  <div class="lg:hidden"><%- contextHtml %></div>
+</div>
+<%- include("../partials/portal-bottom", { contextHtml: contextHtml }) %>

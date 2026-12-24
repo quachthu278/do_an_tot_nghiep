@@ -1,0 +1,12 @@
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="<%= t.theme.switchToDark %>"
+  aria-pressed="false"
+  data-label-light="<%= t.theme.switchToDark %>"
+  data-label-dark="<%= t.theme.switchToLight %>"
+  class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant motion-state-change hover:bg-surface-container"
+>
+  <span class="theme-icon-moon"><%- icon("moon", "h-5 w-5") %></span>
+  <span class="theme-icon-sun"><%- icon("sun", "h-5 w-5") %></span>
+</button>

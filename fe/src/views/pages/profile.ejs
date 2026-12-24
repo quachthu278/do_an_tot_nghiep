@@ -1,0 +1,116 @@
+<%- include("../partials/portal-top") %>
+<%
+  var contextHtml = include("../partials/context-profile", { privacy: privacy });
+  var tabList = [
+    { id: "badges", label: t.profile.tabs.badges },
+    { id: "activity", label: t.profile.tabs.activity },
+    { id: "projects", label: t.profile.tabs.projects }
+  ];
+  var unavailable = function (action) { return t.portal.unavailable.replace("{action}", action); };
+%>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex items-start justify-between gap-gutter-sm">
+    <div>
+      <h1 class="font-headline text-headline-md text-on-surface lg:hidden"><%= t.profile.mobileTitle %></h1>
+      <h1 class="hidden font-headline text-headline-lg text-on-surface lg:block"><%= t.profile.title %></h1>
+      <p class="font-body text-label-md text-on-surface-variant lg:hidden"><%= t.profile.mobileSubtitle %></p>
+      <p class="hidden font-body text-body-md text-on-surface-variant lg:block"><%= t.profile.subtitle %></p>
+    </div>
+    <button type="button" data-notice="<%= t.profile.editUnavailable %>" class="inline-flex shrink-0 items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container lg:hidden">
+      <%- icon("edit", "h-4 w-4") %><%= t.profile.mobileEditAction %>
+    </button>
+  </header>
+
+  <section class="flex flex-col gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+    <div class="flex items-start gap-gutter-md">
+      <img src="<%= currentUser.avatar %>" alt="" width="64" height="64" class="h-16 w-16 shrink-0 rounded-full border border-outline-variant object-cover lg:h-20 lg:w-20">
+      <div class="min-w-0 flex-1">
+        <p class="flex items-center gap-1 font-headline text-title-lg text-on-surface lg:text-headline-md">
+          <%= currentUser.name %><%- icon("verified", "h-5 w-5 shrink-0 text-secondary") %>
+        </p>
+        <p class="font-mono text-mono-sm text-on-surface-variant"><%= currentUser.mobileProgram %></p>
+        <p class="mt-1 hidden text-pretty font-body text-body-md text-on-surface-variant lg:block"><%= currentUser.bio %></p>
+      </div>
+      <div class="hidden shrink-0 flex-col items-end gap-0.5 rounded-md bg-surface-container-low px-gutter-md py-gutter-sm lg:flex">
+        <span class="font-headline text-headline-md tabular-nums text-primary"><%= currentUser.points %></span>
+        <span class="font-label text-label-sm text-on-surface-variant"><%= t.profile.pointsLabel %></span>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+      <span class="flex min-w-0 items-center gap-gutter-sm">
+        <span class="shrink-0 text-secondary"><%- icon("mail", "h-[18px] w-[18px]") %></span>
+        <span class="min-w-0">
+          <span class="block font-label text-label-sm text-on-surface-variant"><%= t.profile.verifiedEmail %></span>
+          <span class="block truncate font-mono text-mono-sm text-on-surface"><%= email %></span>
+        </span>
+      </span>
+      <span class="inline-flex items-center gap-1 rounded-full bg-secondary-container px-gutter-sm py-1 font-label text-label-sm tabular-nums text-on-secondary-container lg:hidden">
+        <%- icon("award", "h-[15px] w-[15px]") %><%= t.profile.pointsMobile %>
+      </span>
+    </div>
+
+    <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0">
+      <% currentUser.skills.forEach(function (skill) { %>
+        <li class="rounded-full bg-surface-container px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant"><%= skill %></li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+    <div role="tablist" aria-label="<%= t.profile.tabs.label %>" class="flex items-center gap-gutter-md overflow-x-auto border-b border-outline-variant pb-gutter-sm" data-tabs="profile">
+      <% tabList.forEach(function (tab, index) { %>
+        <button type="button" role="tab" id="profile-tab-<%= tab.id %>" aria-controls="profile-panel-<%= tab.id %>" aria-selected="<%= index === 0 ? 'true' : 'false' %>" data-tab="<%= tab.id %>" class="shrink-0 rounded-sm pb-1 font-label text-label-lg motion-state-change <%= index === 0 ? 'border-b-2 border-primary text-primary' : 'text-on-surface-variant hover:text-on-surface' %>"><%= tab.label %></button>
+      <% }); %>
+    </div>
+
+    <div id="profile-panel-badges" role="tabpanel" aria-labelledby="profile-tab-badges" data-tab-panel="badges" class="pt-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 class="font-headline text-title-lg text-on-surface"><%= t.profile.badges.title %></h2>
+        <span class="font-label text-label-md text-on-surface-variant"><%= t.profile.badges.count %></span>
+      </div>
+      <ul class="m-0 mt-gutter-sm flex list-none flex-col gap-gutter-sm p-0">
+        <% badges.forEach(function (badge) { %>
+          <li class="flex items-start gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+            <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary-container text-secondary"><%- icon("award", "h-5 w-5") %></span>
+            <div class="min-w-0">
+              <p class="font-label text-label-lg text-on-surface"><%= badge.title %></p>
+              <p class="font-body text-label-md text-on-surface-variant"><%= badge.detail %></p>
+            </div>
+          </li>
+        <% }); %>
+      </ul>
+    </div>
+
+    <div id="profile-panel-activity" role="tabpanel" aria-labelledby="profile-tab-activity" data-tab-panel="activity" hidden class="pt-gutter-md">
+      <ul class="m-0 flex list-none flex-col gap-gutter-sm p-0">
+        <% activities.forEach(function (activity) { %>
+          <li class="flex items-center justify-between gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+            <span class="min-w-0 font-label text-label-md text-on-surface"><%= activity.title %></span>
+            <span class="shrink-0 rounded-full bg-secondary-container px-2.5 py-0.5 font-mono text-mono-sm tabular-nums text-on-secondary-container"><%= activity.points %></span>
+          </li>
+        <% }); %>
+      </ul>
+    </div>
+
+    <div id="profile-panel-projects" role="tabpanel" aria-labelledby="profile-tab-projects" data-tab-panel="projects" hidden class="pt-gutter-md">
+      <ul class="m-0 flex list-none flex-col gap-gutter-sm p-0">
+        <% projects.forEach(function (project) { %>
+          <li class="rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+            <p class="font-label text-label-lg text-on-surface"><%= project.title %></p>
+            <p class="mt-0.5 font-body text-label-md text-on-surface-variant"><%= project.role %></p>
+          </li>
+        <% }); %>
+      </ul>
+    </div>
+  </section>
+
+  <div class="flex flex-col gap-gutter-sm lg:hidden">
+    <button type="button" data-notice="<%= unavailable(t.profile.privacy.downloadMobile) %>" class="inline-flex items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-label text-label-lg text-on-surface"><%= t.profile.privacy.downloadMobile %></button>
+    <button type="button" data-notice="<%= unavailable(t.profile.privacy.deleteMobile) %>" class="inline-flex items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-label text-label-lg text-error"><%= t.profile.privacy.deleteMobile %></button>
+    <a href="/portal/settings" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-label text-label-lg text-primary"><%- icon("lock", "h-[18px] w-[18px]") %><%= t.profile.settingsLink %></a>
+  </div>
+
+  <div class="lg:hidden"><%- contextHtml %></div>
+</div>
+<%- include("../partials/portal-bottom", { contextHtml: contextHtml }) %>

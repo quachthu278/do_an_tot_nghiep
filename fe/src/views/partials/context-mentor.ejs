@@ -1,0 +1,22 @@
+<div class="flex flex-col gap-gutter-md">
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.mentor.context.applicationTitle %></h2>
+      <span class="rounded-full bg-secondary-container px-2 py-0.5 font-label text-label-sm text-on-secondary-container"><%= t.mentor.context.pending %></span>
+    </div>
+    <div class="mt-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+      <p class="font-label text-label-md text-on-surface"><%= application.title %></p>
+      <p class="mt-0.5 font-body text-label-md text-on-surface-variant"><%= application.detail %></p>
+    </div>
+  </section>
+
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.mentor.context.skillsTitle %></h2>
+    <ul class="m-0 mt-gutter-sm flex list-none flex-wrap gap-1.5 p-0">
+      <% skills.forEach(function (skill) { %>
+        <li class="rounded-full bg-surface-container px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant"><%= skill %></li>
+      <% }); %>
+    </ul>
+    <p class="mt-gutter-sm font-body text-label-md text-on-surface-variant"><%= t.mentor.context.skillsNote %></p>
+  </section>
+</div>

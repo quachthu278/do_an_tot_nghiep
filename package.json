@@ -6,7 +6,6 @@
     "dev": "npm --prefix fe run dev",
     "build": "npm --prefix fe run build",
     "start": "npm --prefix fe run start",
-    "lint": "npm --prefix fe run lint",
-    "typecheck": "npm --prefix fe run typecheck"
+    "check": "npm --prefix fe run check"
   }
 }

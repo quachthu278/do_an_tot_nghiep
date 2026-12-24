@@ -1,0 +1,48 @@
+<%- include("../partials/portal-top") %>
+<%
+  var contextHtml = include("../partials/context-mentor-detail", { team: team });
+%>
+<div class="flex flex-col gap-gutter-md">
+  <article class="flex flex-col gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+    <header class="flex flex-col gap-gutter-xs">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container"><%= team.membersInfo %></span>
+        <span class="rounded-full bg-error-container px-2.5 py-0.5 font-label text-label-sm text-on-error-container"><%= team.deadline %></span>
+      </div>
+      <h2 class="text-balance font-headline text-headline-md text-on-surface lg:text-headline-lg"><%= team.title %></h2>
+      <p class="text-pretty font-body text-body-md text-on-surface-variant"><%= team.description %></p>
+    </header>
+
+    <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0">
+      <% team.tags.forEach(function (tag) { %>
+        <li class="rounded-full bg-surface-container px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant"><%= tag %></li>
+      <% }); %>
+    </ul>
+
+    <section class="flex flex-col gap-gutter-sm">
+      <h3 class="font-headline text-title-lg text-on-surface"><%= t.mentorDetail.membersTitle.replace("{count}", String(team.members.length)) %></h3>
+      <ul class="m-0 flex list-none flex-col gap-gutter-sm p-0">
+        <% team.members.forEach(function (member) { %>
+          <li class="flex items-center justify-between gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+            <span class="flex min-w-0 items-center gap-gutter-sm">
+              <img src="<%= member.avatar %>" alt="" width="36" height="36" class="h-9 w-9 shrink-0 rounded-full border border-outline-variant object-cover">
+              <span class="truncate font-label text-label-lg text-on-surface"><%= member.name %></span>
+            </span>
+            <span class="shrink-0 rounded-full bg-surface-container px-2.5 py-0.5 font-label text-label-sm text-on-surface-variant"><%= member.role %></span>
+          </li>
+        <% }); %>
+      </ul>
+      <p class="font-body text-label-md text-on-surface-variant"><%= team.meetingNote %></p>
+    </section>
+
+    <footer class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md sm:flex-row sm:items-center sm:justify-between">
+      <p class="font-label text-label-md text-secondary"><%= team.membersInfoMobile %> • <%= team.deadline %></p>
+      <button type="button" data-notice="<%= t.mentorDetail.applyNotice %>" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container">
+        <%- icon("user-plus", "h-[18px] w-[18px]") %><%= t.mentorDetail.applyAction %>
+      </button>
+    </footer>
+  </article>
+
+  <div class="lg:hidden"><%- contextHtml %></div>
+</div>
+<%- include("../partials/portal-bottom", { contextHtml: contextHtml }) %>

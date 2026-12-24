@@ -1,0 +1,55 @@
+<aside class="sticky top-0 hidden h-screen w-60 shrink-0 flex-col justify-between border-r border-outline-variant bg-surface-container-lowest lg:flex">
+  <div class="flex flex-col gap-gutter-md p-gutter-md">
+    <a href="/portal/feed" aria-label="<%= t.brand.logoLabel %>" class="flex items-center gap-gutter-sm rounded-md px-gutter-xs py-gutter-xs">
+      <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary text-on-primary"><%- icon("school", "h-5 w-5") %></span>
+      <span class="flex flex-col">
+        <span class="font-headline text-title-lg leading-none text-on-surface"><%= t.brand.name %></span>
+        <span class="font-label text-label-sm text-on-surface-variant"><%= t.portal.subtitle %></span>
+      </span>
+    </a>
+
+    <nav aria-label="<%= t.portal.navigationLabel %>" class="flex flex-col gap-gutter-xs">
+      <span class="px-gutter-sm pt-gutter-xs font-label text-label-sm text-on-surface-variant"><%= t.portal.sections.primary %></span>
+      <% nav.primaryNav.forEach(function (item) { var active = activeNav === item.id; %>
+        <a href="<%= item.href %>" <%- active ? 'aria-current="page"' : '' %> class="flex items-center gap-gutter-sm rounded-md px-gutter-sm py-2.5 font-label text-label-lg motion-state-change focus-visible:outline-none <%= active ? 'bg-primary text-on-primary' : 'text-on-surface hover:bg-surface-container' %>">
+          <%- icon(item.icon, "h-5 w-5 shrink-0") %>
+          <span class="truncate"><%= item.label %></span>
+        </a>
+      <% }); %>
+
+      <div class="my-gutter-xs border-t border-outline-variant"></div>
+      <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant"><%= t.portal.sections.contact %></span>
+      <% nav.contactNav.forEach(function (item) { var active = activeNav === item.id; var count = counts[item.badge]; %>
+        <a href="<%= item.href %>" <%- active ? 'aria-current="page"' : '' %> class="flex items-center justify-between gap-gutter-sm rounded-md px-gutter-sm py-2.5 font-label motion-state-change <%= active ? 'bg-primary text-label-lg text-on-primary' : 'text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface' %>">
+          <span class="flex min-w-0 items-center gap-gutter-sm">
+            <%- icon(item.icon, "h-5 w-5 shrink-0") %>
+            <span class="truncate"><%= item.label %></span>
+          </span>
+          <span class="rounded-full px-2 py-0.5 font-label text-label-sm tabular-nums <%= item.badge === 'messages' ? 'border border-outline-variant bg-surface-container-lowest text-primary' : 'bg-error text-on-error' %>"><%= count %></span>
+        </a>
+      <% }); %>
+
+      <div class="my-gutter-xs border-t border-outline-variant"></div>
+      <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant"><%= t.portal.sections.extended %></span>
+      <% nav.secondaryNav.forEach(function (item) { var active = activeNav === item.id; %>
+        <a href="<%= item.href %>" <%- active ? 'aria-current="page"' : '' %> class="flex items-center gap-gutter-sm rounded-md px-gutter-sm py-2.5 font-label text-label-lg motion-state-change focus-visible:outline-none <%= active ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface' %>">
+          <%- icon(item.icon, "h-5 w-5 shrink-0") %>
+          <span class="truncate"><%= item.label %></span>
+        </a>
+      <% }); %>
+    </nav>
+  </div>
+
+  <div class="border-t border-outline-variant p-gutter-md">
+    <a href="/portal/profile" class="flex items-center gap-gutter-sm rounded-md p-gutter-xs motion-state-change hover:bg-surface-container">
+      <img src="<%= currentUser.avatar %>" alt="" width="36" height="36" class="h-9 w-9 shrink-0 rounded-full border border-outline-variant object-cover">
+      <span class="flex min-w-0 flex-1 flex-col">
+        <span class="flex items-center gap-1">
+          <span class="truncate font-label text-label-lg text-on-surface"><%= currentUser.name %></span>
+          <%- icon("verified", "h-[15px] w-[15px] shrink-0 text-secondary") %>
+        </span>
+        <span class="truncate font-body text-label-md text-on-surface-variant"><%= currentUser.meta %></span>
+      </span>
+    </a>
+  </div>
+</aside>
