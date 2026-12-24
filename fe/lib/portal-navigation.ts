@@ -1,34 +1,59 @@
 import type { IconName } from "@/components/ui/icon";
 
-export type PortalDestinationId =
-  | "overview"
-  | "feed"
-  | "library"
-  | "projects";
+export type PortalDestinationId = "feed" | "market" | "mentor" | "profile";
 
-export const PORTAL_NAVIGATION = [
+export const PORTAL_PRIMARY_NAVIGATION = [
   {
-    id: "overview",
-    href: "#overview",
+    id: "feed",
+    href: "/portal/feed",
     icon: "home",
   },
   {
-    id: "feed",
-    href: "#learning",
-    icon: "sparkles",
+    id: "market",
+    href: "/portal/market",
+    icon: "storefront",
   },
   {
-    id: "library",
-    href: "#textbook",
-    icon: "book-open",
-  },
-  {
-    id: "projects",
-    href: "#projects",
-    icon: "groups",
+    id: "mentor",
+    href: "/portal/mentor",
+    icon: "user-plus",
   },
 ] as const satisfies readonly {
   id: PortalDestinationId;
+  href: string;
+  icon: IconName;
+}[];
+
+export const PORTAL_CONTACT_NAVIGATION = [
+  {
+    id: "messages",
+    href: "/portal/messages",
+    icon: "chat",
+  },
+  {
+    id: "notifications",
+    href: "/portal/notifications",
+    icon: "bell",
+  },
+] as const satisfies readonly {
+  id: "messages" | "notifications";
+  href: string;
+  icon: IconName;
+}[];
+
+export const PORTAL_SECONDARY_NAVIGATION = [
+  {
+    id: "create",
+    href: "/portal/create",
+    icon: "edit-square",
+  },
+  {
+    id: "verify",
+    href: "/verify",
+    icon: "shield-check",
+  },
+] as const satisfies readonly {
+  id: string;
   href: string;
   icon: IconName;
 }[];

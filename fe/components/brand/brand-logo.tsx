@@ -1,20 +1,22 @@
+import Image from "next/image";
 import Link from "next/link";
 import messages from "@/messages/vi.json";
-import { Icon } from "@/components/ui/icon";
 
 export function BrandLogo() {
   return (
     <Link
       href="/"
       aria-label={messages.brand.logoLabel}
-      className="inline-flex min-h-8 items-center gap-gutter-sm rounded-md text-on-surface md:min-h-9"
+      className="inline-flex min-h-12 items-center rounded-md"
     >
-      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary text-on-primary md:h-9 md:w-9">
-        <Icon name="school" className="h-[18px] w-[18px] md:h-5 md:w-5" />
-      </span>
-      <span className="font-headline text-title-lg">
-        {messages.brand.name}
-      </span>
+      <Image
+        src="/brand/logo.jpg"
+        alt=""
+        width={1024}
+        height={320}
+        sizes="154px"
+        className="h-12 w-auto object-contain"
+      />
     </Link>
   );
 }

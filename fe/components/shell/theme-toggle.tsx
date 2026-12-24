@@ -23,7 +23,7 @@ function getServerThemeSnapshot(): Theme {
   return "light";
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ className = "" }: Readonly<{ className?: string }>) {
   const theme = useSyncExternalStore(
     subscribeToTheme,
     getThemeSnapshot,
@@ -47,7 +47,7 @@ export function ThemeToggle() {
       }
       aria-pressed={theme === "dark"}
       onClick={toggleTheme}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-md text-on-surface-variant motion-state-change md:h-10 md:w-10 md:border md:border-outline-variant md:bg-surface-container-low md:hover:bg-surface-container"
+      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant motion-state-change hover:bg-surface-container ${className}`}
     >
       <Icon
         name={theme === "dark" ? "sun" : "moon"}

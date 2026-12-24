@@ -6,11 +6,11 @@ import { ThemeToggle } from "@/components/shell/theme-toggle";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-outline-variant bg-surface-container-lowest">
-      <div className="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm md:px-gutter-xl">
+      <div className="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm md:px-gutter-xl">
         <BrandLogo />
         <nav
           aria-label={messages.navigation.label}
-          className="hidden items-center gap-gutter-lg md:flex"
+          className="order-3 flex w-full items-center gap-gutter-md overflow-x-auto md:order-none md:w-auto md:gap-gutter-lg"
         >
           <Link
             href="#features"
@@ -34,11 +34,10 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center gap-gutter-sm">
           <ThemeToggle />
           <Link
-            href="/portal"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-gutter-md py-1.5 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container hover:text-on-primary-container md:px-gutter-lg md:py-2 md:text-label-lg"
+            href="/login"
+            className="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container md:py-2.5 md:text-label-lg"
           >
-            <span className="md:hidden">{messages.navigation.portalMobile}</span>
-            <span className="hidden md:inline">{messages.navigation.portal}</span>
+            {messages.navigation.portal}
           </Link>
         </div>
       </div>

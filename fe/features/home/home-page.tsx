@@ -18,41 +18,30 @@ export function HomePage() {
           <div className="flex flex-col gap-gutter-sm lg:gap-gutter-md">
             <span className="inline-flex items-center gap-1 self-start rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container lg:gap-1.5 lg:px-3 lg:py-1 lg:text-label-md">
               <Icon name="verified" className="h-3.5 w-3.5 lg:h-4 lg:w-4" />
-              <span className="lg:hidden">{messages.home.mobileEyebrow}</span>
-              <span className="hidden lg:inline">{messages.home.eyebrow}</span>
+              <span>{messages.home.eyebrow}</span>
             </span>
             <h1
               id="home-title"
               className="font-display text-display-md-mobile text-balance lg:text-display-md"
             >
-              <span className="lg:hidden">{messages.home.mobileTitle}</span>
-              <span className="hidden lg:inline">{messages.home.title}</span>
+              {messages.home.title}
             </h1>
             <p className="font-body text-body-md text-on-surface-variant text-pretty lg:text-body-lg">
-              <span className="lg:hidden">{messages.home.mobileDescription}</span>
-              <span className="hidden lg:inline">{messages.home.description}</span>
+              {messages.home.description}
             </p>
-            <div className="pt-gutter-xs">
+            <div className="flex flex-col gap-gutter-sm pt-gutter-xs sm:flex-row sm:flex-wrap sm:items-center">
               <Link
-                href="/portal"
-                className="inline-flex w-full items-center justify-center rounded-md bg-primary px-gutter-xl py-2.5 text-center font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container hover:text-on-primary-container lg:hidden"
+                href="/login"
+                className="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 text-center font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container lg:py-3"
               >
-                {messages.home.mobileAction}
+                {messages.home.action}
               </Link>
-              <div className="hidden flex-wrap items-center gap-gutter-sm lg:flex">
-                <Link
-                  href="/portal"
-                  className="inline-flex items-center justify-center rounded-md bg-primary px-gutter-xl py-3 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container hover:text-on-primary-container"
-                >
-                  {messages.home.action}
-                </Link>
-                <Link
-                  href="#features"
-                  className="inline-flex items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-xl py-3 font-label text-label-lg text-on-surface motion-state-change hover:bg-surface-container"
-                >
-                  {messages.home.secondaryAction}
-                </Link>
-              </div>
+              <Link
+                href="#features"
+                className="inline-flex items-center justify-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-lg py-2.5 text-center font-label text-label-lg text-on-surface motion-state-change hover:bg-surface-container lg:py-3"
+              >
+                {messages.home.secondaryAction}
+              </Link>
             </div>
           </div>
 
@@ -87,8 +76,7 @@ export function HomePage() {
                     {highlight.title}
                   </p>
                   <p className="mt-1 font-body text-label-sm text-on-surface-variant lg:text-label-md">
-                    <span className="lg:hidden">{highlight.mobileDescription}</span>
-                    <span className="hidden lg:inline">{highlight.description}</span>
+                    {highlight.description}
                   </p>
                 </li>
               ))}

@@ -21,8 +21,8 @@ function StateActionLink({
   secondary?: boolean;
 }>) {
   const className = secondary
-    ? "inline-flex min-h-10 items-center justify-center rounded-md border border-outline-variant bg-surface-container px-gutter-md py-2 font-label text-label-lg text-on-surface motion-state-change hover:bg-surface-container-high"
-    : "inline-flex min-h-10 items-center justify-center rounded-md bg-primary px-gutter-md py-2 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container";
+    ? "inline-flex min-h-10 items-center justify-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-lg py-2.5 font-label text-label-lg text-on-surface motion-state-change hover:bg-surface-container"
+    : "inline-flex min-h-10 items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container";
 
   if (action.type === "link") {
     return (
@@ -144,7 +144,7 @@ export function ConnectionErrorState({
       <button
         type="button"
         onClick={onRetry}
-        className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md bg-error px-gutter-md py-2 font-label text-label-lg text-on-error motion-state-change hover:bg-error/90 sm:w-fit"
+        className="inline-flex min-h-10 items-center justify-center gap-gutter-sm rounded-full bg-error px-gutter-lg py-2.5 font-label text-label-lg text-on-error motion-state-change hover:bg-error/90 sm:w-fit"
       >
         <Icon name="refresh" className="h-[18px] w-[18px]" />
         {messages.error.action}
@@ -171,7 +171,7 @@ export function NotFoundState() {
       </div>
       <Link
         href="/portal"
-        className="inline-flex min-h-10 w-fit items-center justify-center gap-1.5 rounded-md bg-primary px-gutter-md py-2 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container"
+        className="inline-flex min-h-10 w-fit items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container"
       >
         <Icon name="home" className="h-4 w-4" />
         {messages.notFound.action}

@@ -1,5 +1,5 @@
-import { PortalOverview } from "@/features/portal/portal-overview";
+import { redirect } from "next/navigation";
 
 export default function PortalPage() {
-  return <PortalOverview />;
+  redirect("/portal/feed");
 }
