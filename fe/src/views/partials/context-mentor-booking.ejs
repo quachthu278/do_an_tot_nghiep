@@ -1,0 +1,36 @@
+<div class="flex flex-col gap-gutter-md">
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.mentorBooking.summaryTitle %></h2>
+    <dl class="m-0 mt-gutter-sm flex flex-col gap-gutter-sm">
+      <% var summaryRows = [
+        { label: t.mentorBooking.summary.mentor, value: booking.summary.mentor },
+        { label: t.mentorBooking.summary.date, value: booking.summary.date },
+        { label: t.mentorBooking.summary.slot, value: booking.summary.slot },
+        { label: t.mentorBooking.summary.mode, value: booking.summary.mode },
+        { label: t.mentorBooking.summary.fee, value: booking.summary.fee }
+      ]; %>
+      <% summaryRows.forEach(function (row) { %>
+        <div class="flex items-center justify-between gap-gutter-sm border-t border-outline-variant pt-gutter-sm first:border-t-0 first:pt-0">
+          <dt class="font-body text-label-md text-on-surface-variant"><%= row.label %></dt>
+          <dd class="m-0 font-label text-label-md text-on-surface"><%= row.value %></dd>
+        </div>
+      <% }); %>
+    </dl>
+    <button type="submit" form="mentor-booking-form" class="mt-gutter-md inline-flex w-full items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2.5 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container"><%= t.mentorBooking.submit %></button>
+  </section>
+
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-md text-on-surface"><%= t.mentorBooking.upcomingTitle %></h2>
+    <ul class="m-0 mt-gutter-sm flex list-none flex-col gap-gutter-sm p-0">
+      <% booking.upcoming.forEach(function (item) { %>
+        <li class="flex items-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+          <img src="<%= item.avatar %>" alt="" width="36" height="36" class="h-9 w-9 shrink-0 rounded-full border border-outline-variant object-cover">
+          <span class="min-w-0">
+            <span class="block truncate font-label text-label-md text-on-surface"><%= item.name %></span>
+            <span class="block truncate font-body text-label-sm text-on-surface-variant"><%= item.meta %></span>
+          </span>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+</div>

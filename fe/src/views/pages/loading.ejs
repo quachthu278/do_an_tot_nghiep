@@ -1,0 +1,44 @@
+<%- include("../partials/head", { title: title, description: description }) %>
+<div class="flex min-h-screen items-center justify-center bg-surface px-gutter-md py-gutter-xl text-on-surface">
+  <main role="status" aria-live="polite" aria-label="<%= t.loading.label %>" class="flex w-full max-w-3xl flex-col gap-gutter-md">
+    <div class="flex flex-col items-center gap-gutter-sm text-center">
+      <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary text-on-primary"><%- icon("school", "h-6 w-6") %></span>
+      <h1 class="font-headline text-headline-md text-on-surface lg:text-headline-lg"><%= t.loading.title %></h1>
+      <p class="font-body text-body-md text-on-surface-variant"><%= t.loading.subtitle %></p>
+    </div>
+
+    <div class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="h-10 w-10 animate-pulse rounded-full bg-surface-container-highest"></span>
+        <span class="flex flex-1 flex-col gap-1.5">
+          <span class="h-3 w-36 animate-pulse rounded-full bg-surface-container-highest"></span>
+          <span class="h-2.5 w-24 animate-pulse rounded-full bg-surface-container"></span>
+        </span>
+        <span class="h-6 w-16 animate-pulse rounded-full bg-surface-container"></span>
+      </div>
+      <span class="h-4 w-3/4 animate-pulse rounded-full bg-surface-container-highest"></span>
+      <span class="h-3.5 w-full animate-pulse rounded-full bg-surface-container"></span>
+      <span class="h-3.5 w-11/12 animate-pulse rounded-full bg-surface-container"></span>
+      <span class="h-3.5 w-2/3 animate-pulse rounded-full bg-surface-container"></span>
+      <div class="flex gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+        <span class="h-9 w-28 animate-pulse rounded-full bg-surface-container-highest"></span>
+        <span class="h-9 w-24 animate-pulse rounded-full bg-surface-container"></span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-gutter-sm sm:grid-cols-2">
+      <div class="flex flex-col gap-gutter-xs rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+        <span class="h-3 w-24 animate-pulse rounded-full bg-surface-container-highest"></span>
+        <span class="h-3.5 w-full animate-pulse rounded-full bg-surface-container"></span>
+        <span class="h-3.5 w-4/5 animate-pulse rounded-full bg-surface-container"></span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+        <span class="h-3 w-24 animate-pulse rounded-full bg-surface-container-highest"></span>
+        <span class="h-3.5 w-full animate-pulse rounded-full bg-surface-container"></span>
+        <span class="h-3.5 w-3/5 animate-pulse rounded-full bg-surface-container"></span>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

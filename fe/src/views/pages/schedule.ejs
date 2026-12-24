@@ -1,0 +1,142 @@
+<%- include("../partials/portal-top") %>
+<%
+  var contextHtml = include("../partials/context-schedule", { summary: schedule.summary });
+  var toneClasses = {
+    warning: "bg-error-container text-on-error-container",
+    secondary: "bg-secondary-container text-on-secondary-container",
+    muted: "bg-surface-container text-on-surface-variant",
+    success: "bg-secondary-container text-secondary"
+  };
+%>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex flex-col gap-gutter-xs">
+    <h1 class="font-headline text-headline-md text-on-surface lg:text-headline-lg"><%= t.schedule.title %></h1>
+    <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.schedule.subtitle %></p>
+  </header>
+
+  <div class="flex flex-wrap items-center justify-between gap-gutter-sm lg:hidden">
+    <div class="flex flex-col">
+      <span class="font-headline text-title-md text-on-surface"><%= schedule.monthLabel %></span>
+      <span class="font-label text-label-sm text-on-surface-variant"><%= schedule.termMobile %></span>
+    </div>
+    <button type="button" data-notice="<%= t.schedule.reminderUnavailable %>" class="inline-flex items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container">
+      <%- icon("clock", "h-4 w-4") %><%= t.schedule.addReminderMobile %>
+    </button>
+  </div>
+
+  <div class="grid grid-cols-5 gap-gutter-xs rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-sm lg:hidden">
+    <% schedule.days.forEach(function (day, index) { %>
+      <div class="flex flex-col items-center gap-0.5 rounded-md py-1.5 <%= index === 3 ? 'bg-primary text-on-primary' : 'text-on-surface-variant' %>">
+        <span class="font-label text-label-sm"><%= day.short %></span>
+        <span class="font-mono text-mono-sm tabular-nums"><%= day.shortDate %></span>
+      </div>
+    <% }); %>
+  </div>
+
+  <section class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:hidden">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-title-md text-on-surface"><%= schedule.mobileToday.title %></h2>
+      <span class="rounded-full bg-surface-container px-2.5 py-0.5 font-label text-label-sm text-on-surface-variant"><%= schedule.mobileToday.count %></span>
+    </div>
+    <% schedule.mobileToday.items.forEach(function (item) { %>
+      <article class="flex flex-col gap-1 rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+        <span class="font-mono text-mono-sm tabular-nums text-primary"><%= item.time %></span>
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-label text-label-lg text-on-surface"><%= item.title %></p>
+            <p class="mt-0.5 font-body text-label-md text-on-surface-variant"><%= item.place %></p>
+          </div>
+          <% if (item.tag) { %><span class="shrink-0 rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container"><%= t.schedule.tags[item.tag] %></span><% } %>
+        </div>
+      </article>
+    <% }); %>
+  </section>
+
+  <div class="hidden items-center justify-between gap-gutter-sm lg:flex">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.schedule.deadlineList %></h2>
+    <div class="flex items-center gap-gutter-sm">
+      <button type="button" data-notice="<%= t.schedule.reminderUnavailable %>" class="inline-flex items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container">
+        <%- icon("clock", "h-4 w-4") %><%= t.schedule.addReminder %>
+      </button>
+    </div>
+  </div>
+
+  <div role="group" aria-label="<%= t.schedule.deadlineList %>" class="hidden items-center gap-gutter-sm overflow-x-auto pb-1 lg:flex" data-filter-group="schedule">
+    <% schedule.courseFilters.forEach(function (filter, index) { %>
+      <button type="button" aria-pressed="<%= index === 0 ? 'true' : 'false' %>" data-filter-value="<%= filter.id %>" class="shrink-0 rounded-full px-gutter-md py-1.5 font-label text-label-md motion-state-change <%= index === 0 ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>"><%= filter.label %></button>
+    <% }); %>
+  </div>
+
+  <section class="hidden flex-col gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:flex lg:p-gutter-lg">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div>
+        <p class="font-label text-label-sm text-secondary"><%= t.schedule.weekRangeLabel %></p>
+        <h2 class="font-headline text-title-lg text-on-surface"><%= schedule.weekRange %></h2>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" data-notice="<%= t.schedule.downloadUnavailable %>" aria-label="<%= t.schedule.prevWeek %>" class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container"><%- icon("chevron-left", "h-[18px] w-[18px]") %></button>
+        <button type="button" data-notice="<%= t.schedule.downloadUnavailable %>" aria-label="<%= t.schedule.nextWeek %>" class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container"><%- icon("chevron-right", "h-[18px] w-[18px]") %></button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-5 gap-gutter-sm" data-filter-list="schedule">
+      <% schedule.days.forEach(function (day) { var category = day.events[0] ? day.events[0].category : "all"; %>
+        <div data-filter-item data-category="<%= category %>" class="flex flex-col gap-gutter-xs">
+          <div class="rounded-md bg-surface-container-low px-gutter-sm py-2">
+            <p class="font-label text-label-md text-on-surface"><%= day.label %></p>
+            <p class="font-mono text-mono-sm tabular-nums text-on-surface-variant"><%= day.date %></p>
+          </div>
+          <% if (day.events.length === 0) { %>
+            <p class="rounded-md border border-dashed border-outline-variant p-gutter-sm text-center font-body text-label-sm text-on-surface-variant">—</p>
+          <% } %>
+          <% day.events.forEach(function (event) { %>
+            <article class="flex flex-col gap-1 rounded-md border border-outline-variant bg-surface-container-lowest p-gutter-sm">
+              <span class="font-mono text-mono-sm tabular-nums text-primary"><%= event.time %></span>
+              <p class="font-label text-label-md text-on-surface"><%= event.title %></p>
+              <p class="font-body text-label-sm text-on-surface-variant"><%= event.place %></p>
+            </article>
+          <% }); %>
+        </div>
+      <% }); %>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:hidden">
+    <h2 class="font-headline text-title-md text-on-surface"><%= t.schedule.mobileDeadlinesTitle %></h2>
+    <ul class="m-0 flex list-none flex-col gap-gutter-sm p-0">
+      <% schedule.mobileDeadlines.forEach(function (item) { %>
+        <li class="flex items-center justify-between gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+          <span class="min-w-0">
+            <span class="block truncate font-label text-label-md text-on-surface"><%= item.title %></span>
+            <span class="block font-mono text-mono-sm tabular-nums <%= item.urgent ? 'text-warning' : 'text-on-surface-variant' %>"><%= item.due %></span>
+          </span>
+          <% if (item.urgent) { %><span class="shrink-0 rounded-full bg-error-container px-2.5 py-0.5 font-label text-label-sm text-on-error-container"><%= t.schedule.urgent %></span><% } %>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <section class="hidden flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:flex lg:p-gutter-lg">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.schedule.deadlinesTitle %></h2>
+      <span class="rounded-full bg-surface-container px-2.5 py-0.5 font-label text-label-sm text-on-surface-variant"><%= t.schedule.deadlinesCount %></span>
+    </div>
+    <ul class="m-0 flex list-none flex-col gap-gutter-sm p-0">
+      <% schedule.deadlines.forEach(function (item) { %>
+        <li class="flex flex-wrap items-center justify-between gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm <%= item.done ? 'opacity-70' : '' %>">
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-lg text-on-surface"><%= item.title %></p>
+            <p class="mt-0.5 font-body text-label-md text-on-surface-variant"><%= item.detail %></p>
+          </div>
+          <div class="flex shrink-0 items-center gap-gutter-sm">
+            <span class="rounded-full px-2.5 py-0.5 font-label text-label-sm <%= toneClasses[item.tone] %>"><%= item.status %></span>
+            <span class="font-mono text-mono-sm tabular-nums text-on-surface"><%= item.due %></span>
+          </div>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <div class="lg:hidden"><%- contextHtml %></div>
+</div>
+<%- include("../partials/portal-bottom", { contextHtml: contextHtml }) %>

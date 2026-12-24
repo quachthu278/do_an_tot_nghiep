@@ -1,0 +1,28 @@
+<div class="flex flex-col gap-gutter-md">
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.aiStudy.context.documentsTitle.replace("{count}", String(documents.length)) %></h2>
+    <ul class="m-0 mt-gutter-sm flex list-none flex-col gap-gutter-sm p-0">
+      <% documents.forEach(function (doc) { var selected = doc.state === "selected"; %>
+        <li class="flex items-start gap-gutter-sm rounded-md border p-gutter-sm <%= selected ? 'border-primary bg-surface-container-low' : 'border-outline-variant bg-surface-container-lowest' %>">
+          <span class="mt-0.5 shrink-0 <%= selected ? 'text-success' : 'text-on-surface-variant' %>"><%- icon(selected ? "check-circle" : "file-text", "h-[18px] w-[18px]") %></span>
+          <div class="min-w-0">
+            <p class="truncate font-label text-label-md text-on-surface"><%= doc.name %></p>
+            <p class="mt-0.5 font-body text-label-sm text-on-surface-variant"><%= doc.meta %> • <%= selected ? t.aiStudy.context.selectedState : t.aiStudy.context.referenceState %></p>
+          </div>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.aiStudy.context.sessionsTitle %></h2>
+    <ul class="m-0 mt-gutter-sm flex list-none flex-col gap-gutter-sm p-0">
+      <% sessions.forEach(function (session) { %>
+        <li class="rounded-md px-gutter-xs py-1">
+          <p class="font-label text-label-md text-on-surface"><%= session.title %></p>
+          <p class="mt-0.5 font-body text-label-sm text-on-surface-variant"><%= session.meta %></p>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+</div>

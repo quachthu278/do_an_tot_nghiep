@@ -24,4 +24,15 @@
       <a href="/portal/settings" class="text-center font-label text-label-md text-primary hover:underline"><%= t.profile.settingsLink %></a>
     </div>
   </section>
+
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.profile.quickLinks.title %></h2>
+    <ul class="m-0 mt-gutter-sm flex list-none flex-col gap-gutter-xs p-0">
+      <li><a href="/portal/schedule" class="flex items-center gap-gutter-sm rounded-md px-gutter-xs py-1.5 font-label text-label-md text-on-surface motion-state-change hover:bg-surface-container"><span class="text-primary"><%- icon("calendar", "h-4 w-4") %></span><%= t.profile.quickLinks.schedule %></a></li>
+      <li><a href="/portal/library" class="flex items-center gap-gutter-sm rounded-md px-gutter-xs py-1.5 font-label text-label-md text-on-surface motion-state-change hover:bg-surface-container"><span class="text-primary"><%- icon("bookmark", "h-4 w-4") %></span><%= t.profile.quickLinks.library %></a></li>
+      <li><a href="/portal/market/history" class="flex items-center gap-gutter-sm rounded-md px-gutter-xs py-1.5 font-label text-label-md text-on-surface motion-state-change hover:bg-surface-container"><span class="text-primary"><%- icon("refresh", "h-4 w-4") %></span><%= t.profile.quickLinks.history %></a></li>
+      <li><a href="/portal/support" class="flex items-center gap-gutter-sm rounded-md px-gutter-xs py-1.5 font-label text-label-md text-on-surface motion-state-change hover:bg-surface-container"><span class="text-primary"><%- icon("chat", "h-4 w-4") %></span><%= t.profile.quickLinks.support %></a></li>
+      <li><a href="/portal/states" class="flex items-center gap-gutter-sm rounded-md px-gutter-xs py-1.5 font-label text-label-md text-on-surface motion-state-change hover:bg-surface-container"><span class="text-primary"><%- icon("info", "h-4 w-4") %></span><%= t.profile.quickLinks.states %></a></li>
+    </ul>
+  </section>
 </div>

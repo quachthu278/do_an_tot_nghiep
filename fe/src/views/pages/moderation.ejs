@@ -1,0 +1,156 @@
+<%- include("../partials/head", { title: title, description: description }) %>
+<%
+  var adminNav = [
+    { id: "moderation", icon: "fact-check", label: t.moderation.sidebar.moderation, active: true },
+    { id: "queue", icon: "flag", label: t.moderation.sidebar.queue, badge: "12" },
+    { id: "cards", icon: "verified", label: t.moderation.sidebar.cards, badge: "28" },
+    { id: "reports", icon: "flag", label: t.moderation.sidebar.reports },
+    { id: "stats", icon: "chart", label: t.moderation.sidebar.stats }
+  ];
+  var statTone = {
+    warning: "text-warning",
+    secondary: "text-secondary",
+    success: "text-success"
+  };
+%>
+<div class="min-h-screen bg-surface text-on-surface">
+  <div class="flex min-h-screen">
+    <aside class="sticky top-0 hidden h-screen w-60 shrink-0 flex-col justify-between border-r border-outline-variant bg-surface-container-lowest lg:flex">
+      <div class="flex flex-col gap-gutter-md p-gutter-md">
+        <a href="/portal/admin/moderation" class="flex items-center gap-gutter-sm rounded-md px-gutter-xs py-gutter-xs">
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-on-surface text-surface"><%- icon("admin-panel", "h-5 w-5") %></span>
+          <span class="flex flex-col">
+            <span class="font-headline text-title-lg leading-none text-on-surface"><%= t.brand.name %></span>
+            <span class="font-label text-label-sm text-on-surface-variant"><%= t.moderation.brand %></span>
+          </span>
+        </a>
+        <nav aria-label="<%= t.moderation.sidebarLabel %>" class="flex flex-col gap-gutter-xs">
+          <% adminNav.forEach(function (item) { %>
+            <% if (item.active) { %>
+              <span aria-current="page" class="flex items-center gap-gutter-sm rounded-md bg-primary px-gutter-sm py-2.5 font-label text-label-lg text-on-primary">
+                <%- icon(item.icon, "h-5 w-5 shrink-0") %><span class="truncate"><%= item.label %></span>
+                <span class="ml-auto rounded-full bg-on-primary/15 px-2 py-0.5 font-label text-label-sm tabular-nums">12</span>
+              </span>
+            <% } else { %>
+              <button type="button" data-notice="<%= t.portal.unavailable.replace('{action}', item.label) %>" class="flex items-center gap-gutter-sm rounded-md px-gutter-sm py-2.5 text-left font-label text-label-lg text-on-surface-variant motion-state-change hover:bg-surface-container hover:text-on-surface">
+                <%- icon(item.icon, "h-5 w-5 shrink-0") %><span class="truncate"><%= item.label %></span>
+                <% if (item.badge) { %><span class="ml-auto rounded-full bg-error px-2 py-0.5 font-label text-label-sm tabular-nums text-on-error"><%= item.badge %></span><% } %>
+              </button>
+            <% } %>
+          <% }); %>
+        </nav>
+      </div>
+      <div class="flex flex-col gap-gutter-sm border-t border-outline-variant p-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="<%= moderation.admin.avatar %>" alt="" width="36" height="36" class="h-9 w-9 shrink-0 rounded-full border border-outline-variant object-cover">
+          <span class="min-w-0">
+            <span class="block truncate font-label text-label-md text-on-surface"><%= moderation.admin.name %></span>
+            <span class="block truncate font-body text-label-sm text-on-surface-variant"><%= moderation.admin.role %></span>
+          </span>
+        </div>
+        <a href="/portal/feed" class="inline-flex items-center gap-gutter-sm rounded-md px-gutter-xs py-1.5 font-label text-label-md text-primary hover:underline"><%- icon("arrow-left", "h-4 w-4") %><%= t.moderation.backPortal %></a>
+      </div>
+    </aside>
+
+    <div class="flex min-w-0 flex-1 flex-col">
+      <header class="sticky top-0 z-20 hidden items-center justify-between gap-gutter-md border-b border-outline-variant bg-surface-container-lowest px-gutter-xl py-gutter-sm lg:flex">
+        <a href="/portal/search" class="flex max-w-lg flex-1 items-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low px-3 py-2 text-on-surface-variant">
+          <%- icon("search", "h-5 w-5 shrink-0") %><span class="truncate font-body text-body-md"><%= t.moderation.queueTitle %></span>
+        </a>
+        <div class="flex shrink-0 items-center gap-gutter-sm">
+          <a href="/portal/messages" aria-label="<%= t.portal.messagesLabel %>" class="relative inline-flex h-10 w-10 items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><%- icon("chat", "h-5 w-5") %><span class="absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 font-label text-label-sm tabular-nums text-on-primary"><%= counts.messages %></span></a>
+          <a href="/portal/notifications" aria-label="<%= t.portal.notificationsLabel %>" class="relative inline-flex h-10 w-10 items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><%- icon("bell", "h-5 w-5") %><span class="absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-error px-1 font-label text-label-sm tabular-nums text-on-error"><%= counts.notifications %></span></a>
+          <%- include("../partials/theme-toggle") %>
+          <button type="button" data-notice="<%= t.moderation.exportUnavailable %>" class="inline-flex min-h-10 items-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container">
+            <%- icon("download", "h-[18px] w-[18px]") %><%= t.moderation.exportLog %>
+          </button>
+        </div>
+      </header>
+
+      <header class="sticky top-0 z-20 flex flex-col gap-gutter-sm border-b border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm lg:hidden">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-md bg-on-surface text-surface"><%- icon("admin-panel", "h-[18px] w-[18px]") %></span>
+            <span class="font-headline text-title-lg text-on-surface"><%= t.moderation.mobileBrand %></span>
+          </span>
+          <div class="flex items-center gap-gutter-xs">
+            <%- include("../partials/theme-toggle") %>
+            <a href="/portal/search" aria-label="<%= t.portal.searchLabel %>" class="inline-flex h-10 w-10 items-center justify-center rounded-md text-on-surface-variant"><%- icon("search", "h-[22px] w-[22px]") %></a>
+            <a href="/portal/notifications" aria-label="<%= t.portal.notificationsLabel %>" class="relative inline-flex h-10 w-10 items-center justify-center rounded-md text-on-surface-variant"><%- icon("bell", "h-[22px] w-[22px]") %><span class="absolute right-1.5 top-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-error px-1 font-label text-label-sm tabular-nums text-on-error"><%= counts.notifications %></span></a>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex flex-col gap-gutter-md px-gutter-md pb-28 pt-gutter-md lg:px-page-margin lg:pb-gutter-xl lg:pt-gutter-xl">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-md text-on-surface lg:text-headline-lg"><span class="hidden lg:inline"><%= t.moderation.title %></span><span class="lg:hidden"><%= t.moderation.mobileTitle %></span></h1>
+            <p class="hidden font-body text-body-md text-on-surface-variant lg:block"><%= t.moderation.subtitle %></p>
+          </div>
+          <button type="button" data-notice="<%= t.moderation.exportUnavailable %>" class="inline-flex shrink-0 items-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-on-surface lg:hidden">
+            <%- icon("download", "h-4 w-4") %><%= t.moderation.exportLogMobile %>
+          </button>
+        </header>
+
+        <ul class="m-0 grid list-none grid-cols-1 gap-gutter-sm p-0 sm:grid-cols-3">
+          <% moderation.stats.forEach(function (stat) { %>
+            <li class="flex flex-col gap-0.5 rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+              <span class="font-label text-label-md text-on-surface-variant"><%= stat.label %></span>
+              <span class="font-headline text-headline-md tabular-nums <%= statTone[stat.tone] || 'text-on-surface' %>"><%= stat.value %></span>
+              <span class="font-body text-label-sm text-on-surface-variant"><%= stat.note %></span>
+            </li>
+          <% }); %>
+        </ul>
+
+        <section class="flex flex-col gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-lg text-on-surface"><%= t.moderation.queueTitle %></h2>
+            <span class="font-body text-label-sm text-on-surface-variant"><%= t.moderation.queueNote %></span>
+          </div>
+
+          <div role="group" aria-label="<%= t.moderation.queueTitle %>" class="flex items-center gap-gutter-sm overflow-x-auto pb-1" data-filter-group="moderation">
+            <% moderation.tabs.forEach(function (tab, index) { %>
+              <button type="button" aria-pressed="<%= index === 0 ? 'true' : 'false' %>" data-filter-value="<%= tab.id %>" class="shrink-0 rounded-full px-gutter-md py-1.5 font-label text-label-md motion-state-change <%= index === 0 ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>"><%= tab.label %></button>
+            <% }); %>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+            <span class="font-label text-label-md text-on-surface"><%= t.moderation.selected.replace("{count}", String(moderation.selectedCount)) %></span>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-notice="<%= t.moderation.actionUnavailable %>" class="inline-flex items-center gap-1.5 rounded-full bg-primary px-gutter-md py-1.5 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container lg:hidden"><%- icon("done-all", "h-4 w-4") %><%= t.moderation.mobileApprove %></button>
+              <button type="button" data-notice="<%= t.moderation.actionUnavailable %>" class="inline-flex items-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md text-on-surface motion-state-change hover:bg-surface-container lg:hidden"><%- icon("eye-off", "h-4 w-4") %><%= t.moderation.mobileHide %></button>
+              <button type="button" data-notice="<%= t.moderation.actionUnavailable %>" class="hidden items-center gap-1.5 rounded-full bg-primary px-gutter-md py-1.5 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container lg:inline-flex"><%- icon("done-all", "h-4 w-4") %><%= t.moderation.bulkApprove %></button>
+              <button type="button" data-notice="<%= t.moderation.actionUnavailable %>" class="hidden items-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md text-on-surface motion-state-change hover:bg-surface-container lg:inline-flex"><%- icon("eye-off", "h-4 w-4") %><%= t.moderation.bulkHide %></button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm" data-filter-list="moderation">
+            <% moderation.queue.forEach(function (item) { var isCard = item.kind === "card"; var cat = item.priority === "high" ? (isCard ? "high card" : "high") : (isCard ? "card" : "all"); %>
+              <article data-filter-item data-category="<%= cat %>" class="flex flex-col gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-md">
+                <div class="flex items-start gap-gutter-sm">
+                  <input type="checkbox" checked aria-label="<%= item.meta %>" class="mt-1 h-4 w-4 shrink-0 rounded-sm border-outline-variant accent-primary">
+                  <div class="min-w-0 flex-1">
+                    <p class="flex items-center gap-1.5 font-label text-label-sm <%= isCard ? 'text-secondary' : 'text-warning' %>"><%- icon(isCard ? "verified" : "flag", "h-4 w-4 shrink-0") %><span><%= item.category %></span></p>
+                    <p class="mt-1 font-mono text-mono-sm text-on-surface-variant"><span class="hidden lg:inline"><%= item.meta %></span><span class="lg:hidden">#<%= item.id %></span></p>
+                    <h3 class="mt-1 text-balance font-headline text-title-md text-on-surface lg:text-title-lg"><%= item.title %></h3>
+                    <p class="mt-0.5 font-body text-label-md text-on-surface-variant"><%= item.detail %></p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-end gap-gutter-sm">
+                  <button type="button" data-notice="<%= t.moderation.actionUnavailable %>" class="inline-flex items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-on-surface motion-state-change hover:bg-surface-container"><%= item.actions[0] %></button>
+                  <button type="button" data-notice="<%= t.moderation.actionUnavailable %>" class="inline-flex items-center justify-center rounded-full <%= isCard ? 'bg-primary text-on-primary hover:bg-primary-container' : 'bg-error text-on-error hover:opacity-90' %> px-gutter-md py-2 font-label text-label-md motion-state-change"><%= item.actions[1] %></button>
+                </div>
+              </article>
+            <% }); %>
+            <p data-filter-empty="moderation" hidden class="rounded-lg border border-dashed border-outline-variant bg-surface-container-lowest p-gutter-lg text-center font-body text-body-md text-on-surface-variant"><%= t.states.emptyTitle %></p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/js/app.js" defer></script>
+</div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<div class="flex flex-col gap-gutter-md">
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.marketHistory.summaryTitle %></h2>
+    <dl class="m-0 mt-gutter-sm flex flex-col gap-gutter-sm">
+      <% summary.forEach(function (item) { %>
+        <div class="flex items-center justify-between gap-gutter-sm border-t border-outline-variant pt-gutter-sm first:border-t-0 first:pt-0">
+          <dt class="font-body text-label-md text-on-surface-variant"><%= item.label %></dt>
+          <dd class="m-0 font-label text-label-md tabular-nums text-on-surface"><%= item.value %></dd>
+        </div>
+      <% }); %>
+    </dl>
+  </section>
+
+  <a href="/portal/market" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-primary motion-state-change hover:bg-surface-container">
+    <%- icon("storefront", "h-4 w-4") %><%= t.market.title %>
+  </a>
+</div>

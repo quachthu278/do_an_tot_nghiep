@@ -1,0 +1,24 @@
+<div class="flex flex-col gap-gutter-md">
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.unipoints.context.earnTitle %></h2>
+    <ul class="m-0 mt-gutter-sm flex list-none flex-col gap-gutter-sm p-0">
+      <% tips.forEach(function (tip) { %>
+        <li class="flex items-start gap-gutter-sm">
+          <span class="mt-0.5 shrink-0 text-secondary"><%- icon("sparkles", "h-4 w-4") %></span>
+          <span class="font-body text-body-md text-on-surface"><%= tip %></span>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <section class="flex flex-col gap-gutter-sm rounded-lg border border-secondary/40 bg-secondary-container/30 p-gutter-md">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.unipoints.context.vouchersTitle.replace("{count}", String(vouchers.length)) %></h2>
+    <% vouchers.forEach(function (voucher) { %>
+      <div class="rounded-md border border-outline-variant bg-surface-container-lowest p-gutter-sm">
+        <p class="font-label text-label-md text-on-surface"><%= voucher.title %></p>
+        <p class="mt-1 font-mono text-mono-sm text-primary"><%= voucher.code %></p>
+      </div>
+    <% }); %>
+    <a href="/portal/unipoints/rewards" class="mt-1 inline-flex items-center gap-gutter-sm self-start font-label text-label-md text-primary hover:underline"><%= t.unipoints.action %><%- icon("arrow-forward", "h-4 w-4") %></a>
+  </section>
+</div>

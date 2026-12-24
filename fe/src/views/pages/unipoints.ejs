@@ -1,0 +1,95 @@
+<%- include("../partials/portal-top") %>
+<%
+  var contextHtml = include("../partials/context-unipoints", { tips: points.tips, vouchers: points.vouchers });
+  var tabs = [
+    { id: "all", label: t.unipoints.tabs.all },
+    { id: "earn", label: t.unipoints.tabs.earn },
+    { id: "spend", label: t.unipoints.tabs.spend }
+  ];
+%>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex flex-col gap-gutter-xs">
+    <h1 class="font-headline text-headline-md text-on-surface lg:text-headline-lg"><span class="hidden lg:inline"><%= t.unipoints.title %></span><span class="lg:hidden"><%= t.unipoints.mobileTitle %></span></h1>
+    <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.unipoints.subtitle %></p>
+  </header>
+
+  <section class="flex flex-col gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+    <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="inline-flex w-fit items-center gap-1 rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container"><%- icon("award", "h-[13px] w-[13px]") %><%= points.tier %></span>
+        <p class="font-label text-label-sm text-on-surface-variant"><%= t.unipoints.balanceLabel %></p>
+        <p class="font-headline text-display-md-mobile tabular-nums text-primary lg:text-display-md"><%= points.balance %></p>
+      </div>
+      <ul class="m-0 flex list-none gap-gutter-sm p-0">
+        <% points.stats.forEach(function (stat) { %>
+          <li class="rounded-md border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm text-center">
+            <p class="font-headline text-title-lg tabular-nums text-on-surface"><%= stat.value %></p>
+            <p class="font-label text-label-sm text-on-surface-variant"><%= stat.label %></p>
+          </li>
+        <% }); %>
+      </ul>
+    </div>
+    <div>
+      <div class="h-2 w-full overflow-hidden rounded-full bg-surface-container">
+        <div class="h-full w-[82%] rounded-full bg-secondary"></div>
+      </div>
+      <p class="mt-gutter-xs font-body text-label-md text-on-surface-variant"><%= points.nextTier %></p>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-gutter-sm">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-on-surface"><span class="hidden lg:inline"><%= t.unipoints.offersTitle %></span><span class="lg:hidden"><%= t.unipoints.mobileOffersTitle %></span></h2>
+      <a href="/portal/unipoints/rewards" class="font-label text-label-md text-primary hover:underline"><%= t.unipoints.action %></a>
+    </div>
+
+    <div class="hidden grid-cols-2 gap-gutter-md lg:grid">
+      <% points.offers.forEach(function (offer) { %>
+        <article class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="rounded-full bg-surface-container px-2.5 py-0.5 font-label text-label-sm text-on-surface-variant"><%= offer.tag %></span>
+            <span class="font-mono text-mono-sm tabular-nums text-primary"><%= offer.cost %></span>
+          </div>
+          <h3 class="font-headline text-title-lg text-on-surface"><%= offer.title %></h3>
+          <p class="font-body text-body-md text-on-surface-variant"><%= offer.description %></p>
+          <button type="button" data-notice="<%= t.unipoints.redeemUnavailable %>" class="mt-auto inline-flex items-center justify-center self-start rounded-full bg-primary px-gutter-lg py-2 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container"><%= offer.cta %></button>
+        </article>
+      <% }); %>
+    </div>
+
+    <ul class="m-0 flex list-none flex-col gap-gutter-sm p-0 lg:hidden">
+      <% points.offers.forEach(function (offer) { %>
+        <li class="flex items-center justify-between gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+          <div class="min-w-0">
+            <p class="font-label text-label-lg text-on-surface"><%= offer.mobileShort %></p>
+            <p class="mt-0.5 font-mono text-mono-sm text-on-surface-variant"><%= offer.mobileMeta %></p>
+          </div>
+          <button type="button" data-notice="<%= t.unipoints.redeemUnavailable %>" class="shrink-0 rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container"><%= t.rewards.cta %></button>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <section class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.unipoints.historyTitle %></h2>
+    <div role="group" aria-label="<%= t.unipoints.tabsLabel %>" class="flex items-center gap-gutter-sm overflow-x-auto pb-1" data-filter-group="points">
+      <% tabs.forEach(function (tab, index) { %>
+        <button type="button" aria-pressed="<%= index === 0 ? 'true' : 'false' %>" data-filter-value="<%= tab.id %>" class="shrink-0 rounded-full px-gutter-md py-1.5 font-label text-label-md motion-state-change <%= index === 0 ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>"><%= tab.label %></button>
+      <% }); %>
+    </div>
+    <ul class="m-0 flex list-none flex-col gap-gutter-sm p-0" data-filter-list="points">
+      <% points.history.forEach(function (item) { %>
+        <li data-filter-item data-category="<%= item.kind %>" class="flex items-center justify-between gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-on-surface"><span class="hidden lg:inline"><%= item.title %></span><span class="lg:hidden"><%= item.mobileTitle %></span></p>
+            <p class="mt-0.5 font-mono text-mono-sm text-on-surface-variant"><%= item.meta %></p>
+          </div>
+          <span class="shrink-0 font-mono text-mono-sm tabular-nums <%= item.kind === 'earn' ? 'text-success' : 'text-error' %>"><%= item.delta %></span>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <div class="lg:hidden"><%- contextHtml %></div>
+</div>
+<%- include("../partials/portal-bottom", { contextHtml: contextHtml }) %>

@@ -1,0 +1,39 @@
+<%- include("../partials/portal-top") %>
+<%
+  var contextHtml = include("../partials/context-market-history", { summary: history.summary });
+%>
+<div class="flex flex-col gap-gutter-md">
+  <p class="hidden font-body text-body-md text-on-surface-variant lg:block"><%= t.marketHistory.subtitle %></p>
+
+  <div role="tablist" aria-label="<%= t.marketHistory.tabsLabel %>" class="flex items-center gap-gutter-sm overflow-x-auto pb-1" data-filter-group="marketHistory">
+    <% history.tabs.forEach(function (tab, index) { %>
+      <button type="button" role="tab" aria-selected="<%= index === 0 ? 'true' : 'false' %>" aria-pressed="<%= index === 0 ? 'true' : 'false' %>" data-filter-value="<%= tab.id %>" class="shrink-0 rounded-full px-gutter-md py-1.5 font-label text-label-md motion-state-change <%= index === 0 ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>"><%= tab.label %></button>
+    <% }); %>
+  </div>
+
+  <div class="flex flex-col gap-gutter-sm" data-filter-list="marketHistory">
+    <% history.items.forEach(function (item) { %>
+      <article data-filter-item data-category="<%= item.state %>" class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md sm:flex-row sm:items-center">
+        <img src="<%= item.image %>" alt="" width="72" height="72" class="h-16 w-16 shrink-0 rounded-md border border-outline-variant object-cover">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="rounded-full px-2.5 py-0.5 font-label text-label-sm <%= item.state === 'pending' ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container text-on-surface-variant' %>"><%= item.status %></span>
+            <span class="font-mono text-mono-sm tabular-nums <%= item.state === 'pending' ? 'text-primary' : 'text-on-surface-variant' %>"><%= item.time %></span>
+          </div>
+          <h2 class="mt-1 text-balance font-headline text-title-md text-on-surface lg:text-title-lg"><%= item.title %></h2>
+          <p class="mt-0.5 font-body text-label-md text-on-surface-variant"><%= item.detail %></p>
+        </div>
+        <div class="flex shrink-0 items-center justify-between gap-gutter-md sm:flex-col sm:items-end">
+          <span class="font-mono text-mono-sm tabular-nums text-on-surface"><%= item.price %></span>
+          <% if (item.href) { %>
+            <a href="<%= item.href %>" class="inline-flex items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-primary motion-state-change hover:bg-surface-container"><%= item.actionLabel %></a>
+          <% } %>
+        </div>
+      </article>
+    <% }); %>
+    <p data-filter-empty="marketHistory" hidden class="rounded-lg border border-dashed border-outline-variant bg-surface-container-lowest p-gutter-lg text-center font-body text-body-md text-on-surface-variant"><%= t.marketHistory.empty %></p>
+  </div>
+
+  <div class="lg:hidden"><%- contextHtml %></div>
+</div>
+<%- include("../partials/portal-bottom", { contextHtml: contextHtml }) %>

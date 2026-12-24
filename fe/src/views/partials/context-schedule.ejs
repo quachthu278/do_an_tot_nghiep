@@ -1,0 +1,31 @@
+<div class="flex flex-col gap-gutter-md">
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.schedule.context.summaryTitle %></h2>
+    <ul class="m-0 mt-gutter-sm grid list-none grid-cols-3 gap-gutter-sm p-0">
+      <% summary.forEach(function (item) { %>
+        <li class="rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm text-center">
+          <p class="font-headline text-headline-md tabular-nums text-primary"><%= item.value %></p>
+          <p class="mt-0.5 font-label text-label-sm text-on-surface-variant"><%= item.label %></p>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-md text-on-surface"><%= t.schedule.context.syncTitle %></h2>
+    <p class="mt-gutter-xs font-body text-body-md text-on-surface-variant"><%= t.schedule.context.syncDescription %></p>
+    <ul class="m-0 mt-gutter-sm flex list-none flex-col gap-gutter-sm p-0">
+      <li class="flex items-center justify-between gap-gutter-sm border-t border-outline-variant pt-gutter-sm first:border-t-0 first:pt-0">
+        <span class="font-label text-label-md text-on-surface"><%= t.schedule.context.googleCalendar %></span>
+        <button type="button" role="switch" data-switch aria-checked="true" aria-label="<%= t.schedule.context.googleCalendar %>" class="switch switch-sm"><span class="switch-thumb"></span></button>
+      </li>
+      <li class="flex items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-md text-on-surface"><%= t.schedule.context.emailReminder %></span>
+        <button type="button" role="switch" data-switch aria-checked="true" aria-label="<%= t.schedule.context.emailReminder %>" class="switch switch-sm"><span class="switch-thumb"></span></button>
+      </li>
+    </ul>
+    <button type="button" data-notice="<%= t.schedule.downloadUnavailable %>" class="mt-gutter-md inline-flex w-full items-center justify-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-primary motion-state-change hover:bg-surface-container">
+      <%- icon("download", "h-[18px] w-[18px]") %><%= t.schedule.context.downloadIcs %>
+    </button>
+  </section>
+</div>

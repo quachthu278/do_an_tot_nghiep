@@ -16,11 +16,7 @@
     </div>
   </header>
 
-  <div role="group" aria-label="<%= t.aiSpeaking.tabsLabel %>" class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
-    <button type="button" data-notice="<%= otherUnavailable(t.aiSpeaking.tabs.question) %>" class="shrink-0 rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md text-on-surface-variant motion-state-change hover:bg-surface-container"><%= t.aiSpeaking.tabs.question %></button>
-    <button type="button" aria-pressed="true" class="shrink-0 rounded-full bg-primary px-gutter-md py-1.5 font-label text-label-md text-on-primary"><%= t.aiSpeaking.tabs.speaking %></button>
-    <button type="button" data-notice="<%= otherUnavailable(t.aiSpeaking.tabs.writing) %>" class="shrink-0 rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md text-on-surface-variant motion-state-change hover:bg-surface-container"><%= t.aiSpeaking.tabs.writing %></button>
-  </div>
+  <%- include("../partials/ai-tabs", { activeAiTab: "speaking" }) %>
 
   <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="<%= t.aiSpeaking.topicsLabel %>">
     <% t.aiSpeaking.topics.forEach(function (topic, index) { %>

@@ -1,0 +1,63 @@
+<%- include("../partials/portal-top") %>
+<%
+  var contextHtml = include("../partials/context-places", { areas: areas, activeArea: activeArea });
+  var filters = [
+    { id: "all", label: t.places.filters.all },
+    { id: "cafe", label: t.places.filters.cafe },
+    { id: "food", label: t.places.filters.food },
+    { id: "quiet", label: t.places.filters.quiet }
+  ];
+%>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex flex-col gap-gutter-xs">
+    <h1 class="font-headline text-headline-md text-on-surface lg:text-headline-lg"><%= t.places.title %></h1>
+    <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.places.subtitle %></p>
+  </header>
+
+  <div role="tablist" aria-label="<%= t.places.tabsLabel %>" class="flex items-center gap-gutter-sm">
+    <button type="button" role="tab" aria-selected="true" class="rounded-full bg-primary px-gutter-md py-1.5 font-label text-label-md text-on-primary"><%= t.places.tabs.list %></button>
+    <button type="button" role="tab" aria-selected="false" data-notice="<%= t.places.mapUnavailable %>" class="rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md text-on-surface-variant motion-state-change hover:bg-surface-container"><%= t.places.tabs.map %></button>
+  </div>
+
+  <div role="group" aria-label="<%= t.places.filtersLabel %>" class="flex items-center gap-gutter-sm overflow-x-auto pb-1" data-filter-group="places">
+    <% filters.forEach(function (filter, index) { %>
+      <button type="button" aria-pressed="<%= index === 0 ? 'true' : 'false' %>" data-filter-value="<%= filter.id %>" class="shrink-0 rounded-full px-gutter-md py-1.5 font-label text-label-md motion-state-change <%= index === 0 ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>"><%= filter.label %></button>
+    <% }); %>
+  </div>
+
+  <div class="grid grid-cols-1 gap-gutter-md xl:grid-cols-2" data-filter-list="places">
+    <% places.forEach(function (place) { %>
+      <article data-filter-item data-category="<%= place.matched %>" class="flex flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+        <img src="<%= place.image %>" alt="<%= place.imageAlt %>" width="640" height="320" class="h-40 w-full border-b border-outline-variant object-cover lg:h-44">
+        <div class="flex flex-1 flex-col gap-gutter-sm p-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-label text-label-sm <%= place.verified ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container text-on-surface-variant' %>">
+              <%- icon(place.verified ? "verified" : "star", "h-[13px] w-[13px]") %><%= place.verified ? t.places.verifiedBadge : t.places.communityBadge %>
+            </span>
+            <span class="font-label text-label-md tabular-nums text-warning"><%= place.rating %></span>
+          </div>
+          <h2 class="text-balance font-headline text-title-lg text-on-surface">
+            <a href="/portal/places/<%= place.id %>" class="motion-state-change hover:text-primary"><%= place.title %></a>
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant"><%= place.meta %></p>
+          <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0">
+            <% place.tags.forEach(function (tag) { %>
+              <li class="rounded-full bg-surface-container px-2.5 py-1 font-label text-label-sm text-on-surface-variant"><%= tag %></li>
+            <% }); %>
+          </ul>
+          <footer class="mt-auto flex items-center justify-between gap-gutter-sm border-t border-outline-variant pt-gutter-sm">
+            <span class="min-w-0 truncate font-body text-label-sm text-on-surface-variant"><%= place.footnote %></span>
+            <a href="/portal/places/<%= place.id %>" class="inline-flex shrink-0 items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container"><%= t.places.detailLink %></a>
+          </footer>
+        </div>
+      </article>
+    <% }); %>
+    <p data-filter-empty="places" hidden class="rounded-lg border border-dashed border-outline-variant bg-surface-container-lowest p-gutter-lg text-center font-body text-body-md text-on-surface-variant xl:col-span-2"><%= t.places.empty %></p>
+  </div>
+  <% if (places.length === 0) { %>
+    <p class="rounded-lg border border-dashed border-outline-variant bg-surface-container-lowest p-gutter-lg text-center font-body text-body-md text-on-surface-variant"><%= t.places.empty %></p>
+  <% } %>
+
+  <div class="lg:hidden"><%- contextHtml %></div>
+</div>
+<%- include("../partials/portal-bottom", { contextHtml: contextHtml }) %>

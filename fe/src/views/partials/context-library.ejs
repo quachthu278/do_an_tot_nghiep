@@ -1,0 +1,19 @@
+<div class="flex flex-col gap-gutter-md">
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.library.foldersTitle %></h2>
+    <ul class="m-0 mt-gutter-sm flex list-none flex-col gap-gutter-sm p-0">
+      <% folders.forEach(function (folder) { %>
+        <li class="flex items-center justify-between gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+          <span class="flex min-w-0 items-center gap-gutter-sm">
+            <span class="shrink-0 text-primary"><%- icon("folder-open", "h-[18px] w-[18px]") %></span>
+            <span class="truncate font-label text-label-md text-on-surface"><%= folder.name %></span>
+          </span>
+          <span class="shrink-0 font-body text-label-sm text-on-surface-variant"><%= folder.count %></span>
+        </li>
+      <% }); %>
+    </ul>
+    <button type="button" data-notice="<%= t.library.folderUnavailable %>" class="mt-gutter-md inline-flex w-full items-center justify-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-primary motion-state-change hover:bg-surface-container">
+      <%- icon("plus", "h-4 w-4") %><%= t.library.newFolder %>
+    </button>
+  </section>
+</div>

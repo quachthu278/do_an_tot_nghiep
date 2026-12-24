@@ -1,0 +1,72 @@
+<%- include("../partials/portal-top") %>
+<%
+  var contextHtml = include("../partials/context-mentor-booking", { booking: booking });
+%>
+<div class="flex flex-col gap-gutter-md">
+  <form id="mentor-booking-form" class="flex flex-col gap-gutter-md" method="post" action="/portal/mentor/booking/<%= booking.mentorId %>" data-js-form>
+    <section class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="<%= booking.avatar %>" alt="" width="48" height="48" class="h-12 w-12 shrink-0 rounded-full border border-outline-variant object-cover">
+        <div class="min-w-0">
+          <p class="flex items-center gap-1 font-headline text-title-lg text-on-surface">
+            <%= booking.name %><span class="shrink-0 text-secondary"><%- icon("verified", "h-[16px] w-[16px]") %></span>
+          </p>
+          <p class="hidden font-body text-label-md text-on-surface-variant lg:block"><%= booking.meta %></p>
+          <p class="font-body text-label-md text-on-surface-variant lg:hidden"><%= booking.mobileMeta %></p>
+        </div>
+        <span class="ml-auto hidden shrink-0 items-center gap-3 font-label text-label-md text-on-surface-variant lg:flex">
+          <span class="inline-flex items-center gap-1 text-warning"><%- icon("star", "h-4 w-4") %><%= booking.rating %></span>
+          <span><%= booking.sessionsLabel %></span>
+        </span>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+      <h2 class="font-headline text-title-lg text-on-surface"><span class="hidden lg:inline"><%= t.mentorBooking.topicStep %></span><span class="lg:hidden"><%= t.mentorBooking.mobileTopicLabel %></span></h2>
+      <div class="flex flex-col gap-gutter-sm">
+        <% booking.topics.forEach(function (topic, index) { %>
+          <label class="flex cursor-pointer items-start gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm motion-state-change has-[:checked]:border-primary has-[:checked]:bg-surface-container">
+            <input type="radio" name="topic" value="<%= topic.id %>" <%- index === 0 ? 'checked' : '' %> class="mt-1 h-4 w-4 shrink-0 accent-primary">
+            <span class="min-w-0">
+              <span class="block font-label text-label-lg text-on-surface"><%= topic.title %></span>
+              <span class="mt-0.5 block font-body text-label-md text-on-surface-variant"><%= topic.meta %></span>
+            </span>
+          </label>
+        <% }); %>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+      <h2 class="font-headline text-title-lg text-on-surface"><span class="hidden lg:inline"><%= t.mentorBooking.dateStep %></span><span class="lg:hidden"><%= t.mentorBooking.mobileDateLabel %></span></h2>
+      <div role="group" aria-label="<%= t.mentorBooking.dateStep %>" class="grid grid-cols-4 gap-gutter-xs lg:gap-gutter-sm">
+        <% booking.days.forEach(function (day) { %>
+          <label class="flex cursor-pointer flex-col items-center gap-0.5 rounded-md border border-outline-variant bg-surface-container-lowest px-1 py-2 text-center motion-state-change has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-on-primary lg:px-gutter-sm">
+            <input type="radio" name="day" value="<%= day.id %>" <%- day.active ? 'checked' : '' %> class="sr-only">
+            <span class="font-label text-label-md"><span class="hidden lg:inline"><%= day.label %></span><span class="lg:hidden"><%= day.short %></span></span>
+            <span class="font-mono text-mono-sm tabular-nums"><%= day.date %></span>
+          </label>
+        <% }); %>
+      </div>
+      <div role="group" aria-label="<%= t.mentorBooking.dateStep %>" class="grid grid-cols-2 gap-gutter-sm sm:grid-cols-4">
+        <% booking.slots.forEach(function (slot) { %>
+          <label class="flex cursor-pointer items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-sm py-2.5 text-center motion-state-change has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-on-primary">
+            <input type="radio" name="slot" value="<%= slot.id %>" <%- slot.active ? 'checked' : '' %> class="sr-only">
+            <span class="hidden font-mono text-mono-sm tabular-nums lg:inline"><%= slot.time %></span>
+            <span class="font-mono text-mono-sm tabular-nums lg:hidden"><%= slot.time %></span>
+          </label>
+        <% }); %>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+      <h2 class="font-headline text-title-lg text-on-surface"><span class="hidden lg:inline"><%= t.mentorBooking.noteStep %></span><span class="lg:hidden"><%= t.mentorBooking.noteLabel %></span></h2>
+      <label for="booking-note" class="sr-only"><%= t.mentorBooking.noteLabel %></label>
+      <textarea id="booking-note" name="note" rows="3" placeholder="<%= t.mentorBooking.notePlaceholder %>" class="rounded-md border border-outline-variant bg-surface-container px-gutter-sm py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:bg-surface-container-lowest focus:outline-none"></textarea>
+      <p class="hidden font-mono text-mono-sm text-on-surface-variant lg:block"><%= booking.summary.date %> • <%= booking.summary.slot %> • <%= booking.summary.mode %></p>
+      <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs text-center font-body text-label-md text-on-surface-variant"></p>
+    </section>
+
+    <div class="lg:hidden"><%- contextHtml %></div>
+  </form>
+</div>
+<%- include("../partials/portal-bottom", { contextHtml: contextHtml }) %>

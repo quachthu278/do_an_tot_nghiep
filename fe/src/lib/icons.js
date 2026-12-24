@@ -79,6 +79,30 @@ const ICONS = {
   volume: '<path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8 8 0 0 1 0 12"/>',
 };
 
+Object.assign(ICONS, {
+  "admin-panel":
+    '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 9h4M13 13h4"/>',
+  "bolt": '<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>',
+  "chart": '<path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/>',
+  "chevron-down": '<path d="m6 9 6 6 6-6"/>',
+  "chevron-left": '<path d="m14 6-6 6 6 6"/>',
+  "chevron-right": '<path d="m10 6 6 6-6 6"/>',
+  "code": '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>',
+  "copy": '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+  "fact-check":
+    '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 2.5 2.5L15 9.5M8 17h8"/>',
+  "flag": '<path d="M5 21V4h13l-2 4 2 4H5"/>',
+  "link": '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  "megaphone": '<path d="M3 11v2l12 5V6L3 11Z"/><path d="M15 8a4 4 0 0 1 0 8M7 14v4h3v-3"/>',
+  "payments": '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v.01M18 14v.01"/>',
+  "send": '<path d="M21 3 3 10l7 3 3 7 8-17Z"/><path d="m10 13 5-5"/>',
+  "share":
+    '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>',
+  "star": '<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9L12 3Z"/>',
+  "terminal": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/>',
+  "trending-up": '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+});
+
 function icon(name, className = "h-5 w-5") {
   const body = ICONS[name];
 

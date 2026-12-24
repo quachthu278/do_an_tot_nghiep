@@ -1,0 +1,52 @@
+<%- include("../partials/portal-top") %>
+<%
+  var filters = [
+    { id: "all", label: t.rewards.filters.all },
+    { id: "food", label: t.rewards.filters.food },
+    { id: "study", label: t.rewards.filters.study }
+  ];
+%>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex flex-col gap-gutter-xs">
+    <h1 class="font-headline text-headline-md text-on-surface lg:text-headline-lg"><%= t.rewards.title %></h1>
+    <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.rewards.subtitle %></p>
+  </header>
+
+  <div role="group" aria-label="<%= t.rewards.filtersLabel %>" class="flex items-center gap-gutter-sm overflow-x-auto pb-1" data-filter-group="rewards">
+    <% filters.forEach(function (filter, index) { %>
+      <button type="button" aria-pressed="<%= index === 0 ? 'true' : 'false' %>" data-filter-value="<%= filter.id %>" class="shrink-0 rounded-full px-gutter-md py-1.5 font-label text-label-md motion-state-change <%= index === 0 ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>"><%= filter.label %></button>
+    <% }); %>
+  </div>
+
+  <div class="grid grid-cols-1 gap-gutter-md md:grid-cols-2" data-filter-list="rewards">
+    <% rewards.offers.forEach(function (offer) { %>
+      <article data-filter-item data-category="<%= offer.category %>" class="flex flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+        <img src="<%= offer.image %>" alt="<%= offer.imageAlt %>" width="640" height="280" class="h-36 w-full border-b border-outline-variant object-cover">
+        <div class="flex flex-1 flex-col gap-gutter-sm p-gutter-md">
+          <span class="inline-flex w-fit rounded-full bg-surface-container px-2.5 py-0.5 font-label text-label-sm text-on-surface-variant"><%= offer.left %></span>
+          <h2 class="font-headline text-title-lg text-on-surface"><%= offer.title %></h2>
+          <p class="font-body text-body-md text-on-surface-variant"><%= offer.description %></p>
+          <footer class="mt-auto flex items-center justify-between gap-gutter-sm border-t border-outline-variant pt-gutter-sm">
+            <span class="font-mono text-mono-sm tabular-nums text-primary"><%= offer.cost %></span>
+            <button type="button" data-notice="<%= t.rewards.redeemUnavailable %>" class="inline-flex items-center justify-center rounded-full bg-primary px-gutter-lg py-2 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container"><%= t.rewards.cta %></button>
+          </footer>
+        </div>
+      </article>
+    <% }); %>
+    <p data-filter-empty="rewards" hidden class="rounded-lg border border-dashed border-outline-variant bg-surface-container-lowest p-gutter-lg text-center font-body text-body-md text-on-surface-variant md:col-span-2"><%= t.rewards.empty %></p>
+  </div>
+
+  <section class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.rewards.redeemedTitle %></h2>
+    <% rewards.redeemed.forEach(function (item) { %>
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm rounded-md border border-secondary/40 bg-secondary-container/30 p-gutter-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-lg text-on-surface"><%= item.title %></p>
+          <p class="mt-0.5 font-mono text-mono-sm text-primary"><%= item.code %></p>
+        </div>
+        <span class="shrink-0 font-body text-label-md text-on-surface-variant"><%= item.expiry %></span>
+      </div>
+    <% }); %>
+  </section>
+</div>
+<%- include("../partials/portal-bottom") %>

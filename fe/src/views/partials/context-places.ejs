@@ -1,0 +1,17 @@
+<div class="flex flex-col gap-gutter-md">
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.places.context.areaTitle %></h2>
+    <ul class="m-0 mt-gutter-sm flex list-none flex-wrap gap-1.5 p-0">
+      <% areas.forEach(function (area) { var active = activeArea === area.id; %>
+        <li>
+          <a href="/portal/places<%= area.id === 'all' ? '' : '?area=' + area.id %>" <%- active ? 'aria-current="true"' : '' %> class="inline-flex rounded-full px-gutter-md py-1.5 font-label text-label-md motion-state-change <%= active ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>"><%= area.label %></a>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-md text-on-surface"><%= t.places.context.tipTitle %></h2>
+    <p class="mt-gutter-xs font-body text-body-md text-on-surface-variant"><%= t.places.context.tipText %></p>
+  </section>
+</div>

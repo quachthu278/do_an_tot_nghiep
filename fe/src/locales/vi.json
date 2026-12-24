@@ -1,768 +1,1252 @@
 {
-  "metadata": {
-    "title": "UniNexus | Cổng học tập và kết nối cho mọi sinh viên",
-    "description": "Không gian kết nối học tập, cộng đồng và cơ hội dành cho mọi sinh viên."
+  "accountSettings": {
+    "back": "Hồ sơ",
+    "backMobile": "Quay lại Hồ sơ",
+    "changePasswordUnavailable": "Đổi mật khẩu chưa được kết nối.",
+    "identity": {
+      "activeBadge": "Đang hoạt động",
+      "emailMeta": "{email} • Đã xác thực SSO",
+      "emailMetaMobile": "{email} • SSO"
+    },
+    "logout": {
+      "action": "Đăng xuất",
+      "description": "Kết thúc phiên đăng nhập hiện tại trên trình duyệt này.",
+      "mobileAction": "Đăng xuất khỏi thiết bị",
+      "title": "Đăng xuất thiết bị"
+    },
+    "logoutUnavailable": "Đăng xuất chưa được kết nối.",
+    "metadataDescription": "Quản lý quyền riêng tư, thông báo, phiên đăng nhập và bảo mật tài khoản UniNexus.",
+    "metadataTitle": "Cài đặt Tài khoản & Quyền riêng tư | UniNexus",
+    "mobileTitle": "Cài đặt tài khoản",
+    "notifications": {
+      "items": {
+        "deadline-reminders": {
+          "description": "Thông báo trước 24 giờ cho các nhiệm vụ ưu tiên.",
+          "title": "Nhắc hạn nộp bài & mốc đồ án",
+          "titleMobile": "Nhắc hạn nộp bài & đồ án"
+        }
+      },
+      "title": "Thông báo"
+    },
+    "privacy": {
+      "items": {
+        "hide-phone": {
+          "description": "Chỉ trao đổi qua tin nhắn nội bộ UniNexus trước khi gặp mặt.",
+          "title": "Ẩn số điện thoại trên Chợ Giáo trình",
+          "titleMobile": "Ẩn SĐT trên Chợ Giáo trình"
+        },
+        "schedule-on-apply": {
+          "description": "Tránh công khai lịch học cá nhân trên hồ sơ công cộng.",
+          "title": "Chỉ hiển thị lịch rảnh khi ứng tuyển nhóm",
+          "titleMobile": "Chỉ hiện lịch rảnh khi ghép nhóm"
+        }
+      },
+      "title": "Quyền riêng tư"
+    },
+    "session": {
+      "changePassword": "Đổi mật khẩu",
+      "mobileTitle": "Phiên đang hoạt động",
+      "title": "Phiên đăng nhập hiện tại"
+    },
+    "title": "Cài đặt tài khoản & Quyền riêng tư"
   },
-  "brand": {
-    "name": "UniNexus",
-    "logoLabel": "UniNexus - Cổng học tập và kết nối cho mọi sinh viên",
-    "portalLabel": "Cổng Sinh viên"
+  "aiCommon": {
+    "speakingAction": "Luyện nói AI",
+    "studyAction": "Hỏi đáp tài liệu",
+    "tabs": {
+      "speaking": "Luyện nói AI",
+      "study": "Hỏi đáp tài liệu",
+      "writing": "Chấm Writing AI"
+    },
+    "tabsLabel": "Chế độ luyện AI",
+    "writingAction": "Chấm Writing AI"
   },
-  "theme": {
-    "switchToDark": "Chuyển sang chế độ tối",
-    "switchToLight": "Chuyển sang chế độ sáng"
+  "aiSpeaking": {
+    "badge": "EN • IELTS",
+    "context": {
+      "band": "Band 7.0",
+      "evaluationTitle": "Đánh giá Speaking AI",
+      "scores": [
+        {
+          "label": "Phát âm (Pronunciation)",
+          "percent": 70,
+          "tone": "primary",
+          "value": "7.0"
+        },
+        {
+          "label": "Độ trôi chảy (Fluency)",
+          "percent": 75,
+          "tone": "secondary",
+          "value": "7.5"
+        },
+        {
+          "label": "Từ vựng (Lexical)",
+          "percent": 65,
+          "tone": "primary",
+          "value": "6.5"
+        },
+        {
+          "label": "Ngữ pháp (Grammar)",
+          "percent": 70,
+          "tone": "secondary",
+          "value": "7.0"
+        }
+      ],
+      "tipBetter": "\"we encountered severe latency bottlenecks under concurrent load\"",
+      "tipBetterLabel": "Nên thay bằng:",
+      "tipTitle": "Gợi ý diễn đạt Band 8.0+",
+      "tipWeak": "\"the server was very slow\"",
+      "tipWeakLabel": "Câu bạn nói:"
+    },
+    "duration": "Thời lượng: 01:42",
+    "examinerLabel": "Giám khảo AI (Giọng Anh-Anh)",
+    "examinerQuestion": "\"That sounds like a practical project. What was the biggest technical challenge your team faced during development, and how did you resolve it?\"",
+    "metadataDescription": "Luyện nói trực tiếp cùng giám khảo AI, xem phản hồi phát âm và gợi ý nâng cấp câu trả lời học thuật.",
+    "metadataTitle": "Luyện nói Ngoại ngữ AI | UniNexus",
+    "newSession": "Phiên luyện mới",
+    "promptHint": "Gợi ý triển khai: Mục đích dự án • Vai trò của bạn • Khó khăn kỹ thuật đã xử lý • Bài học rút ra.",
+    "promptTitle": "Describe a useful software project you built with your classmates",
+    "record": {
+      "denied": "Không thể truy cập micro. Hãy cấp quyền micro cho trình duyệt.",
+      "empty": "Hãy ghi âm câu trả lời trước khi gửi AI chấm.",
+      "evaluated": "Đã nhận bản ghi {duration}. Điểm mô phỏng: Band 7.0 (Phát âm 7.0 • Trôi chảy 7.5 • Từ vựng 6.5 • Ngữ pháp 7.0).",
+      "failed": "Không thể ghi âm. Vui lòng thử lại.",
+      "hint": "Cần cấp quyền micro. Bản ghi chỉ dùng để chấm điểm mô phỏng trong bản demo này.",
+      "idle": "Chưa có bản ghi",
+      "play": "Nghe ghi âm",
+      "ready": "Đã ghi xong • {duration}",
+      "recording": "Đang ghi âm câu trả lời",
+      "reset": "Ghi lại",
+      "start": "Nhấn để trả lời",
+      "statusLabel": "Trạng thái ghi âm",
+      "stop": "Dừng ghi âm",
+      "submit": "Gửi AI chấm",
+      "unsupported": "Trình duyệt không hỗ trợ thu âm micro."
+    },
+    "searchPlaceholder": "Tìm chủ đề luyện nói IELTS, phỏng vấn hoặc từ vựng...",
+    "subtitle": "Hỏi thoại trực tiếp cùng giám khảo AI, nhận diện phát âm từng từ và gợi ý nâng cấp câu trả lời theo chuẩn học thuật.",
+    "tabs": {
+      "question": "Hỏi đáp tài liệu",
+      "speaking": "Luyện nói AI",
+      "writing": "Chấm Writing AI"
+    },
+    "tabsLabel": "Chế độ luyện AI",
+    "target": "Mục tiêu: Band 7.5",
+    "title": "Luyện nói Ngoại ngữ AI",
+    "topics": [
+      "IELTS Part 2 & 3",
+      "Phỏng vấn IT",
+      "Giao tiếp công sở"
+    ],
+    "topicsLabel": "Chủ đề luyện nói",
+    "transcriptPlaceholder": "Nhấn nút ghi âm và trả lời câu hỏi của giám khảo. Bản ghi sẽ hiện tại đây sau khi bạn dừng ghi.",
+    "transcriptTitle": "Bản ghi giọng nói của bạn"
+  },
+  "aiStudy": {
+    "answerActions": {
+      "quiz": "Tạo 5 câu trắc nghiệm từ phần này",
+      "save": "Lưu vào ghi chú môn"
+    },
+    "assistantName": "Trợ lý UniNexus",
+    "composerLabel": "Nhập câu hỏi cho Trợ lý AI",
+    "composerPlaceholder": "Hỏi Trợ lý AI về tài liệu INT2214...",
+    "context": {
+      "documentsTitle": "Tài liệu ngữ cảnh ({count})",
+      "readBadge": "Đã đọc",
+      "referenceState": "Tham chiếu",
+      "selectedState": "Đang chọn",
+      "sessionsTitle": "Phiên học gần đây"
+    },
+    "metadataDescription": "Hỏi đáp tài liệu môn học cùng Trợ lý AI, luôn kèm trích dẫn trang từ slide bài giảng.",
+    "metadataTitle": "Trợ lý AI Học tập | UniNexus",
+    "mobileModes": {
+      "qa": "Hỏi đáp",
+      "quiz": "Trắc nghiệm",
+      "summary": "Tóm tắt"
+    },
+    "mobileUpload": "Nạp file",
+    "modes": {
+      "qa": "Hỏi đáp tài liệu",
+      "quiz": "Trắc nghiệm ôn tập",
+      "summary": "Tóm tắt chương"
+    },
+    "modesLabel": "Chế độ học tập",
+    "send": "Gửi",
+    "subtitle": "Trả lời dựa trên slide bài giảng và đề cương bạn đã chọn, luôn kèm trích dẫn trang.",
+    "suggestionsLabel": "Gợi ý câu hỏi tiếp theo",
+    "title": "Trợ lý AI Học tập",
+    "unavailable": "Trợ lý AI Học tập chưa được kết nối.",
+    "uploadAction": "Nạp tài liệu mới",
+    "uploaded": "Nạp tài liệu chưa được kết nối."
+  },
+  "aiWriting": {
+    "action": "Chấm bài ngay",
+    "context": {
+      "copy": "Sao chép đoạn mẫu",
+      "title": "Điểm Writing AI",
+      "upgradeTitle": "Bản nâng cấp Band 8.0+"
+    },
+    "copied": "Đã sao chép đoạn mẫu (bản mô phỏng).",
+    "edit": "Chỉnh sửa bài",
+    "metadataDescription": "Chấm điểm chi tiết bài viết theo 4 tiêu chí học thuật, bắt lỗi ngữ pháp và đề xuất câu viết lại chuẩn Band 8.0+.",
+    "metadataTitle": "AI Chấm & Phân tích Writing | UniNexus",
+    "mobileAction": "Chấm Writing",
+    "mobileAnalysisTitle": "Phân tích bài viết",
+    "mobileEdit": "Sửa bài",
+    "mobileErrorsLabel": "Lỗi ngữ pháp",
+    "mobileProgressMeta": "118 từ • TB 7.2",
+    "mobileProgressTitle": "Tiến độ tuần (Từ vựng & Band)",
+    "mobileRegrade": "Chấm lại",
+    "mobileVocabLabel": "Từ vựng",
+    "progressLabel": "Đã phân tích xong 4/4 tiêu chí",
+    "regrade": "Chấm lại bài viết",
+    "subtitle": "Chấm điểm chi tiết theo 4 tiêu chí học thuật, bắt lỗi ngữ pháp trực tiếp và đề xuất câu viết lại chuẩn Band 8.0+.",
+    "taskBadge": "IELTS Task 2",
+    "title": "AI Chấm & Phân tích Writing",
+    "topicLabel": "Đề bài đang luyện",
+    "unavailable": "Chấm bài Writing chưa được kết nối.",
+    "wordLabel": "268 từ"
   },
   "auth": {
-    "metadataTitle": "Đăng nhập | UniNexus",
-    "metadataDescription": "Đăng nhập bằng email sinh viên để đồng bộ lộ trình luyện nói AI và học liệu.",
+    "activationAction": "Xác thực bằng Thẻ Sinh viên",
+    "activationPrompt": "Chưa có email .edu.vn?",
     "brandSubtitle": "Hệ sinh thái số Sinh viên",
-    "ssoBadge": "CAMPUS SSO 2.0",
-    "heroTitleLine1": "Một tài khoản Sinh viên.",
-    "heroTitleLine2": "Trọn bộ công cụ học tập & AI.",
-    "heroDescription": "Kết nối trực tiếp với email trường (.edu.vn) để luyện nói ngoại ngữ cùng giám khảo AI, trao đổi giáo trình 0đ, tìm đồng đội đồ án và xem review chuẩn quanh trường.",
+    "description": "Đăng nhập bằng tài khoản sinh viên để đồng bộ lộ trình Luyện nói AI & học liệu của bạn.",
+    "divider": "HOẶC EMAIL SINH VIÊN",
+    "email": "Email sinh viên (.edu.vn)",
+    "emailPlaceholder": "email@truong.edu.vn",
+    "forgotPassword": "Quên mật khẩu?",
     "heroCard": {
       "badge": "AI SPEAKING • IELTS 7.5+",
       "metric": "+24% độ trôi chảy / 4 tuần",
-      "title": "Chấm phát âm IPA từng âm tiết & gợi ý nâng cấp câu trả lời học thuật trực tiếp",
       "tags": [
         "Luyện nói 24/7",
         "Chợ Giáo trình 0đ",
         "Ghép nhóm & Mentor"
-      ]
+      ],
+      "title": "Chấm phát âm IPA từng âm tiết & gợi ý nâng cấp câu trả lời học thuật trực tiếp"
     },
+    "heroDescription": "Kết nối trực tiếp với email trường (.edu.vn) để luyện nói ngoại ngữ cùng giám khảo AI, trao đổi giáo trình 0đ, tìm đồng đội đồ án và xem review chuẩn quanh trường.",
+    "heroTitleLine1": "Một tài khoản Sinh viên.",
+    "heroTitleLine2": "Trọn bộ công cụ học tập & AI.",
+    "hidePassword": "Ẩn mật khẩu",
+    "loginUnavailable": "Đăng nhập chưa được kết nối với dịch vụ xác thực.",
+    "metadataDescription": "Đăng nhập bằng email sinh viên để đồng bộ lộ trình luyện nói AI và học liệu.",
+    "metadataTitle": "Đăng nhập | UniNexus",
+    "mobileDescription": "Đăng nhập để đồng bộ lộ trình Luyện nói AI & học liệu của bạn.",
+    "password": "Mật khẩu",
+    "registerUnavailable": "Đăng ký chưa được kết nối với dịch vụ xác thực.",
+    "remember": "Duy trì đăng nhập 30 ngày",
+    "rememberMobile": "Duy trì 30 ngày",
+    "showPassword": "Hiện mật khẩu",
+    "ssoBadge": "CAMPUS SSO 2.0",
+    "ssoGoogle": "Google Sinh viên",
+    "ssoMicrosoft": "Microsoft 365 Edu",
+    "ssoMicrosoftMobile": "Microsoft 365",
+    "ssoUnavailable": "Đăng nhập SSO chưa được cấu hình.",
     "stats": [
       {
-        "value": "28.500+",
-        "note": "45+ trường ĐH",
         "label": "Sinh viên xác thực .edu.vn",
-        "mobile": "28.500+ SV .edu.vn"
+        "mobile": "28.500+ SV .edu.vn",
+        "note": "45+ trường ĐH",
+        "value": "28.500+"
       },
       {
-        "value": "14.200+",
-        "note": "100% kiểm duyệt",
         "label": "Tài liệu & giáo trình chia sẻ",
-        "mobile": "14.200+ tài liệu"
+        "mobile": "14.200+ tài liệu",
+        "note": "100% kiểm duyệt",
+        "value": "14.200+"
       }
     ],
+    "submitLogin": "Đăng nhập vào Cổng Sinh viên",
+    "submitRegister": "Đăng ký tài khoản Sinh viên",
+    "tabLogin": "Đăng nhập",
+    "tabRegister": "Đăng ký tài khoản SV",
+    "tabsLabel": "Chế độ tài khoản",
+    "title": "Chào mừng trở lại UniNexus",
     "trust": [
       "Định danh theo Trường / Khoa",
       "Chống tin rác & lừa đảo giao dịch"
     ],
-    "verificationPill": "Xác thực Sinh viên chính chủ (.edu.vn)",
-    "title": "Chào mừng trở lại UniNexus",
-    "description": "Đăng nhập bằng tài khoản sinh viên để đồng bộ lộ trình Luyện nói AI & học liệu của bạn.",
-    "mobileDescription": "Đăng nhập để đồng bộ lộ trình Luyện nói AI & học liệu của bạn.",
-    "tabsLabel": "Chế độ tài khoản",
-    "tabLogin": "Đăng nhập",
-    "tabRegister": "Đăng ký tài khoản SV",
-    "ssoMicrosoft": "Microsoft 365 Edu",
-    "ssoMicrosoftMobile": "Microsoft 365",
-    "ssoGoogle": "Google Sinh viên",
-    "divider": "HOẶC EMAIL SINH VIÊN",
-    "email": "Email sinh viên (.edu.vn)",
-    "emailPlaceholder": "email@truong.edu.vn",
-    "password": "Mật khẩu",
-    "remember": "Duy trì đăng nhập 30 ngày",
-    "rememberMobile": "Duy trì 30 ngày",
-    "forgotPassword": "Quên mật khẩu?",
-    "showPassword": "Hiện mật khẩu",
-    "hidePassword": "Ẩn mật khẩu",
-    "submitLogin": "Đăng nhập vào Cổng Sinh viên",
-    "submitRegister": "Đăng ký tài khoản Sinh viên",
-    "activationPrompt": "Chưa có email .edu.vn?",
-    "activationAction": "Xác thực bằng Thẻ Sinh viên",
-    "loginUnavailable": "Đăng nhập chưa được kết nối với dịch vụ xác thực.",
-    "registerUnavailable": "Đăng ký chưa được kết nối với dịch vụ xác thực.",
-    "ssoUnavailable": "Đăng nhập SSO chưa được cấu hình."
+    "verificationPill": "Xác thực Sinh viên chính chủ (.edu.vn)"
   },
-  "forgotPassword": {
-    "metadataTitle": "Quên mật khẩu & Khôi phục — UniNexus",
-    "badge": "Bảo mật tài khoản",
-    "guideTitle": "Khôi phục quyền truy cập nhanh chóng",
-    "guideDescription": "Mã xác thực 6 chữ số được gửi trực tiếp về hộp thư sinh viên để đảm bảo an toàn tài khoản và dữ liệu học tập của bạn.",
-    "steps": [
-      {
-        "title": "Nhập email sinh viên",
-        "description": "Dùng đúng email đã liên kết thẻ sinh viên."
-      },
-      {
-        "title": "Xác nhận mã OTP 6 chữ số",
-        "description": "Mã có hiệu lực trong vòng 5 phút."
-      },
-      {
-        "title": "Đặt lại mật khẩu mới",
-        "description": "Đăng nhập lại và tiếp tục học tập."
-      }
+  "brand": {
+    "logoLabel": "UniNexus - Cổng học tập và kết nối cho mọi sinh viên",
+    "name": "UniNexus",
+    "portalLabel": "Cổng Sinh viên"
+  },
+  "common": {
+    "networkError": "Không thể gửi biểu mẫu."
+  },
+  "create": {
+    "back": "Quay lại",
+    "backToPortal": "Quay lại cổng sinh viên",
+    "categories": [
+      "Tài liệu ôn thi",
+      "Hỏi đáp bài tập",
+      "Tổng hợp slide"
     ],
-    "imageAlt": "Sinh viên học tập tại thư viện",
-    "stepIndicator": "Bước 1 / 2",
-    "title": "Khôi phục mật khẩu",
-    "description": "Nhập email sinh viên đã đăng ký để nhận mã xác thực đặt lại mật khẩu.",
+    "courses": [
+      "INT2214 — Hệ điều hành",
+      "MAT1093 — Đại số tuyến tính",
+      "INT3306 — Phát triển ứng dụng Web"
+    ],
+    "draftSaved": "Lưu nháp chưa được kết nối.",
+    "fields": {
+      "body": "Nội dung mô tả",
+      "bodyPlaceholder": "Mô tả rõ phạm vi kiến thức, lưu ý ôn tập hoặc yêu cầu chi tiết...",
+      "bodyPlaceholderMobile": "Mô tả chi tiết phạm vi kiến thức hoặc lưu ý ôn tập...",
+      "category": "Phân loại",
+      "course": "Mã môn học",
+      "title": "Tiêu đề",
+      "titlePlaceholder": "Ví dụ: Tổng hợp đề thi giữa kỳ Hệ điều hành K65–K67 kèm đáp án",
+      "titlePlaceholderMobile": "Nhập tiêu đề bài viết hoặc tài liệu..."
+    },
+    "metadataDescription": "Soạn bài viết, tin chợ giáo trình hoặc yêu cầu ghép nhóm trong UniNexus.",
+    "metadataTitle": "Tạo nội dung mới | UniNexus",
+    "mobileSubmit": "Đăng bài",
+    "saveDraft": "Lưu nháp",
+    "stepDetail": "2. Thông tin chi tiết",
+    "stepType": "1. Chọn loại nội dung",
+    "submit": "Đăng bài viết",
+    "submitted": "Bài viết chưa được đăng vì hệ thống chưa được kết nối.",
+    "title": "Tạo nội dung mới",
+    "types": {
+      "group": {
+        "description": "Tuyển thành viên theo kỹ năng",
+        "short": "Tìm nhóm",
+        "title": "Tìm nhóm đồ án"
+      },
+      "market": {
+        "description": "Thanh lý, trao đổi đồ dùng",
+        "short": "Tin Chợ",
+        "title": "Tin Chợ Giáo trình"
+      },
+      "post": {
+        "description": "Chia sẻ note, đề thi, hỏi đáp",
+        "short": "Bài viết / Tài liệu",
+        "title": "Bài viết & Tài liệu"
+      }
+    },
+    "upload": {
+      "hint": "Tối đa 25MB • Nhận +40 UniPoints khi chia sẻ tài liệu hợp lệ",
+      "hintMobile": "+40 UniPoints khi chia sẻ tài liệu",
+      "title": "Kéo thả tài liệu PDF, DOCX hoặc ảnh minh hoạ",
+      "titleMobile": "Đính kèm PDF, DOCX hoặc ảnh"
+    }
+  },
+  "error": {
+    "action": "Thử lại ngay",
+    "description": "Kết nối máy chủ bị gián đoạn hoặc nội dung đã quá thời gian chờ. Vui lòng thử lại.",
+    "title": "Không thể tải dữ liệu"
+  },
+  "eventDetail": {
+    "agendaTitle": "Nội dung chương trình",
+    "attendeesTitle": "Sinh viên đã đăng ký",
+    "back": "Quay lại CLB & Career Hub",
     "emailLabel": "Email sinh viên",
-    "emailPlaceholder": "email@truong.edu.vn",
-    "submit": "Gửi mã xác nhận",
-    "info": "Không nhận được email? Kiểm tra thư mục Spam hoặc liên hệ Trung tâm Hỗ trợ sinh viên.",
-    "back": "Quay lại trang Đăng nhập",
-    "unavailable": "Gửi mã xác nhận chưa được kết nối."
+    "fullNameLabel": "Họ tên",
+    "metadataDescription": "Xem chương trình workshop, diễn giả và đăng ký giữ chỗ tham gia sự kiện CLB.",
+    "metadataTitle": "Chi tiết Sự kiện & Đăng ký CLB | UniNexus",
+    "mobileTitle": "Chi tiết sự kiện",
+    "registerTitle": "Đăng ký tham gia",
+    "registerUnavailable": "Đăng ký sự kiện chưa được kết nối.",
+    "share": "Chia sẻ",
+    "shared": "Đã sao chép liên kết sự kiện (bản mô phỏng).",
+    "speakerLabel": "Diễn giả khách mời",
+    "submit": "Đăng ký giữ chỗ ngay",
+    "submitNote": "Miễn phí • Nhận mã QR check-in qua thông báo",
+    "title": "Chi tiết Sự kiện & Đăng ký CLB"
   },
-  "navigation": {
-    "label": "Điều hướng chính",
-    "modules": "Phân hệ",
-    "safety": "An toàn nội bộ",
-    "points": "UniPoints",
-    "portal": "Đăng nhập SSO",
-    "portalMobile": "Đăng nhập"
-  },
-  "portal": {
-    "title": "Cổng sinh viên",
-    "subtitle": "Cổng Sinh viên",
-    "metadataTitle": "Cổng sinh viên | UniNexus",
-    "metadataDescription": "Không gian học tập và kết nối dành cho cộng đồng sinh viên.",
-    "navigationLabel": "Điều hướng chính",
-    "mobileNavigationLabel": "Điều hướng di động",
-    "navigation": {
-      "feed": "Bảng tin & Học tập",
-      "market": "Chợ Giáo trình",
-      "mentor": "Ghép nhóm & Mentor",
-      "create": "Tạo nội dung mới",
-      "verify": "Xác thực thẻ sinh viên",
-      "messages": "Tin nhắn",
-      "notifications": "Thông báo",
-      "ai": "Luyện nói AI"
+  "events": {
+    "action": "Đăng tin sự kiện",
+    "applyUnavailable": "Ứng tuyển chưa được kết nối.",
+    "context": {
+      "cvNote": "CV mặc định đang bật: <strong>{file}</strong> ({note}).",
+      "cvTitle": "Hồ sơ ứng tuyển của bạn",
+      "registeredTitle": "Sự kiện đã đăng ký ({count})",
+      "updateCv": "Cập nhật CV"
     },
-    "mobileNav": {
-      "feed": "Bảng tin",
-      "market": "Chợ",
-      "mentor": "Nhóm",
-      "profile": "Hồ sơ"
+    "cvUnavailable": "Cập nhật CV chưa được kết nối.",
+    "empty": "Chưa có mục nào trong nhóm này.",
+    "filters": {
+      "all": "Tất cả",
+      "career": "Thực tập & Việc làm",
+      "event": "Sự kiện CLB"
     },
-    "sections": {
-      "primary": "Phân hệ chính",
-      "contact": "Liên lạc",
-      "extended": "Mở rộng"
-    },
-    "collapseSidebar": "Thu gọn thanh điều hướng",
-    "expandSidebar": "Mở rộng thanh điều hướng",
-    "searchLabel": "Tìm kiếm",
-    "searchShortcut": "⌘K",
-    "searchUnavailable": "Tìm kiếm toàn hệ thống chưa được kết nối.",
-    "messagesLabel": "Tin nhắn",
-    "messagesUnread": "3 tin nhắn chưa đọc",
-    "notificationsLabel": "Thông báo",
-    "notificationsUnread": "5 thông báo chưa đọc",
-    "unavailable": "Chức năng {action} chưa được kết nối.",
-    "createSheetTitle": "Tạo nội dung mới",
-    "createSheetClose": "Đóng menu tạo mới",
-    "createSheetDoc": "Chia sẻ tài liệu môn học",
-    "createSheetQa": "Đặt câu hỏi ôn tập",
-    "createSheetGroup": "Tạo yêu cầu ghép nhóm"
+    "filtersLabel": "Lọc sự kiện và cơ hội",
+    "metadataDescription": "Lịch sinh hoạt câu lạc bộ, workshop chuyên môn và cơ hội thực tập dành cho sinh viên trường.",
+    "metadataTitle": "CLB & Career Hub | UniNexus",
+    "mobileAction": "Đăng tin",
+    "mobileSubtitle": "Sự kiện CLB • Workshop • Thực tập",
+    "registerUnavailable": "Đăng ký tham gia chưa được kết nối.",
+    "searchPlaceholder": "Tìm sự kiện CLB, workshop hoặc thực tập...",
+    "subtitle": "Lịch sinh hoạt câu lạc bộ, workshop chuyên môn và cơ hội thực tập dành cho sinh viên trường.",
+    "title": "CLB & Career Hub"
   },
   "feed": {
-    "metadataTitle": "Bảng tin & Học tập | UniNexus",
-    "metadataDescription": "Trao đổi tài liệu, hỏi đáp bài tập theo môn học và kết nối nhóm ôn thi trong trường.",
-    "title": "Bảng tin & Học tập",
-    "subtitle": "Trao đổi tài liệu, hỏi đáp bài tập theo môn học và kết nối nhóm ôn thi trong trường.",
-    "mobileSubtitle": "K67 CNTT",
-    "points": "1.240 pts",
-    "pointsLabel": "UniPoints",
-    "deadlineLabel": "Lịch nộp bài",
-    "deadlineAction": "Lịch",
-    "filters": {
-      "label": "Lọc bài viết",
-      "all": "Tất cả",
-      "docs": "Tài liệu môn học",
-      "docsMobile": "Tài liệu",
-      "qa": "Hỏi đáp",
-      "group": "Nhóm học"
-    },
     "advancedFilter": "Bộ lọc nâng cao",
     "advancedFilterClose": "Đóng bộ lọc",
-    "applyFilter": "Áp dụng bộ lọc",
-    "courseField": "Học phần",
+    "aiNote": "AI chỉ đọc tài liệu bạn có quyền xem • Kiểm chứng với bản gốc",
+    "aiQuiz": "Tạo 5 câu hỏi ôn",
+    "aiSummary": "Tóm tắt AI",
     "allCourses": "Tất cả học phần",
+    "applyFilter": "Áp dụng bộ lọc",
+    "badges": {
+      "docs": "Tài liệu",
+      "group": "Nhóm học • Còn 4/8 chỗ",
+      "solved": "Đã có lời giải"
+    },
+    "bestAnswer": "Câu trả lời hữu ích nhất",
+    "comment": "Bình luận",
+    "context": {
+      "clubsTitle": "CLB & Career Hub",
+      "coursesTitle": "Học phần của bạn",
+      "customize": "Tuỳ chỉnh",
+      "deadlinesTitle": "Deadline sắp tới",
+      "explore": "Khám phá",
+      "marketTitle": "Chợ Giáo trình",
+      "priority": "Ưu tiên",
+      "viewLibrary": "Thư viện tài liệu đã lưu",
+      "viewMarket": "Xem chợ",
+      "viewSchedule": "Xem lịch học & hạn nộp"
+    },
+    "contextToggle": "Bảng ngữ cảnh",
+    "courseField": "Học phần",
     "courseOptions": [
       "INT2214 — Hệ điều hành",
       "MAT1093 — Đại số tuyến tính",
       "INT3306 — Phát triển Web"
     ],
-    "timeField": "Thời gian",
-    "timeOptions": [
-      "7 ngày gần nhất",
-      "Hôm nay",
-      "Học kỳ này"
-    ],
+    "createAction": "Tạo bài viết",
+    "deadlineAction": "Lịch",
+    "deadlineLabel": "Lịch nộp bài",
+    "download": "Tải tài liệu",
+    "filters": {
+      "all": "Tất cả",
+      "docs": "Tài liệu môn học",
+      "docsMobile": "Tài liệu",
+      "group": "Nhóm học",
+      "label": "Lọc bài viết",
+      "qa": "Hỏi đáp"
+    },
+    "helpful": "Hữu ích",
+    "joinGroup": "Tham gia nhóm",
+    "joinGroupShort": "Tham gia",
+    "joined": "Đã tham gia",
+    "likeLabel": "Thích bài viết",
+    "metadataDescription": "Trao đổi tài liệu, hỏi đáp bài tập theo môn học và kết nối nhóm ôn thi trong trường.",
+    "metadataTitle": "Bảng tin & Học tập | UniNexus",
+    "mobileSubtitle": "K67 CNTT",
+    "moreLabel": "Thêm tuỳ chọn",
+    "points": "1.240 pts",
+    "pointsLabel": "UniPoints",
+    "save": "Lưu",
+    "saveLabel": "Lưu bài viết",
+    "saved": "Đã lưu",
+    "searchPlaceholder": "Tìm môn học, tài liệu, giáo trình, nhóm học...",
     "sortField": "Sắp xếp",
     "sortOptions": [
       "Mới nhất",
       "Hữu ích nhất",
       "Nhiều thảo luận"
     ],
-    "searchPlaceholder": "Tìm môn học, tài liệu, giáo trình, nhóm học...",
-    "createAction": "Tạo bài viết",
-    "contextToggle": "Bảng ngữ cảnh",
-    "badges": {
-      "docs": "Tài liệu",
-      "solved": "Đã có lời giải",
-      "group": "Nhóm học • Còn 4/8 chỗ"
-    },
-    "moreLabel": "Thêm tuỳ chọn",
-    "aiNote": "AI chỉ đọc tài liệu bạn có quyền xem • Kiểm chứng với bản gốc",
-    "download": "Tải tài liệu",
-    "aiSummary": "Tóm tắt AI",
-    "aiQuiz": "Tạo 5 câu hỏi ôn",
-    "bestAnswer": "Câu trả lời hữu ích nhất",
-    "helpful": "Hữu ích",
-    "comment": "Bình luận",
-    "save": "Lưu",
-    "saved": "Đã lưu",
-    "saveLabel": "Lưu bài viết",
-    "unsaveLabel": "Bỏ lưu bài viết",
+    "subtitle": "Trao đổi tài liệu, hỏi đáp bài tập theo môn học và kết nối nhóm ôn thi trong trường.",
+    "timeField": "Thời gian",
+    "timeOptions": [
+      "7 ngày gần nhất",
+      "Hôm nay",
+      "Học kỳ này"
+    ],
+    "title": "Bảng tin & Học tập",
     "unlikeLabel": "Bỏ thích bài viết",
-    "likeLabel": "Thích bài viết",
-    "joinGroup": "Tham gia nhóm",
-    "joinGroupShort": "Tham gia",
-    "joined": "Đã tham gia",
-    "context": {
-      "deadlinesTitle": "Deadline sắp tới",
-      "priority": "Ưu tiên",
-      "coursesTitle": "Học phần của bạn",
-      "customize": "Tuỳ chỉnh",
-      "clubsTitle": "CLB & Career Hub",
-      "explore": "Khám phá",
-      "marketTitle": "Chợ Giáo trình",
-      "viewMarket": "Xem chợ"
-    }
-  },
-  "market": {
-    "metadataTitle": "Chợ Giáo trình & Dịch vụ | UniNexus",
-    "metadataDescription": "Mua bán, cho mượn, trao đổi giáo trình và đồ dùng sinh viên quanh khu vực trường qua nhắn tin nội bộ an toàn.",
-    "title": "Chợ Giáo trình & Dịch vụ",
-    "mobileTitle": "Chợ Giáo trình",
-    "subtitle": "Mua bán, cho mượn, trao đổi giáo trình và đồ dùng sinh viên quanh khu vực trường qua nhắn tin nội bộ an toàn.",
-    "mobileSubtitle": "Khu vực quanh trường • Nhắn tin nội bộ",
-    "searchPlaceholder": "Tìm giáo trình, máy tính, đồ ký túc xá, dịch vụ...",
-    "createAction": "Đăng tin chợ",
-    "mobileCreateAction": "Đăng tin",
-    "filters": {
-      "label": "Lọc tin",
-      "all": "Tất cả",
-      "sale": "Bán",
-      "loan": "Cho mượn",
-      "exchange": "Trao đổi",
-      "service": "Dịch vụ"
-    },
-    "openCount": "{count} tin đang mở",
-    "empty": "Chưa có tin nào trong mục này.",
-    "noneSaved": "Chưa lưu tin nào.",
-    "actions": {
-      "contact": "Nhắn tin",
-      "ask": "Hỏi thêm",
-      "offer": "Đề xuất đổi"
-    },
-    "saveLabel": "Lưu tin",
-    "unsaveLabel": "Bỏ lưu tin",
-    "context": {
-      "savedTitle": "Tin đã lưu ({count})",
-      "safeTitle": "Giao dịch an toàn",
-      "safeTips": [
-        "Nhắn tin nội bộ trước, không công khai SĐT mặc định.",
-        "Gặp giao trực tiếp tại khu vực trường hoặc KTX.",
-        "Đánh giá chỉ mở sau khi hai bên xác nhận hoàn tất."
-      ]
-    }
-  },
-  "mentor": {
-    "metadataTitle": "Ghép nhóm & Mentor | UniNexus",
-    "metadataDescription": "Kết nối bạn cùng nhóm đồ án hoặc Mentor đã xác minh theo kỹ năng, mục tiêu và khung giờ rảnh.",
-    "title": "Ghép nhóm & Mentor",
-    "subtitle": "Kết nối bạn cùng nhóm đồ án hoặc Mentor đã xác minh theo kỹ năng, mục tiêu và khung giờ rảnh.",
-    "mobileSubtitle": "Khớp theo kỹ năng & học phần",
-    "searchPlaceholder": "Tìm kỹ năng (Next.js, Python), môn học hoặc Mentor...",
-    "createAction": "Đăng yêu cầu ghép nhóm",
-    "mobileCreateAction": "Đăng tin",
-    "filters": {
-      "label": "Lọc yêu cầu",
-      "all": "Tất cả",
-      "team": "Tìm thành viên",
-      "mentor": "Mentor đã xác minh",
-      "mentorShort": "Mentor",
-      "course": "Đồ án INT3306"
-    },
-    "mentorBadge": "Mentor đã xác minh",
-    "actions": {
-      "apply": "Ứng tuyển vào nhóm",
-      "invite": "Gửi lời mời Mentor"
-    },
-    "context": {
-      "applicationTitle": "Ứng tuyển của bạn",
-      "pending": "Chờ duyệt",
-      "skillsTitle": "Hồ sơ kỹ năng của bạn",
-      "skillsNote": "Lịch rảnh đang đặt ở chế độ chỉ hiển thị khi ứng tuyển."
-    }
-  },
-  "accountSettings": {
-    "metadataTitle": "Cài đặt Tài khoản & Quyền riêng tư | UniNexus",
-    "metadataDescription": "Quản lý quyền riêng tư, thông báo, phiên đăng nhập và bảo mật tài khoản UniNexus.",
-    "title": "Cài đặt tài khoản & Quyền riêng tư",
-    "mobileTitle": "Cài đặt tài khoản",
-    "back": "Hồ sơ",
-    "backMobile": "Quay lại Hồ sơ",
-    "identity": {
-      "emailMeta": "{email} • Đã xác thực SSO",
-      "emailMetaMobile": "{email} • SSO",
-      "activeBadge": "Đang hoạt động"
-    },
-    "privacy": {
-      "title": "Quyền riêng tư",
-      "items": {
-        "hide-phone": {
-          "title": "Ẩn số điện thoại trên Chợ Giáo trình",
-          "titleMobile": "Ẩn SĐT trên Chợ Giáo trình",
-          "description": "Chỉ trao đổi qua tin nhắn nội bộ UniNexus trước khi gặp mặt."
-        },
-        "schedule-on-apply": {
-          "title": "Chỉ hiển thị lịch rảnh khi ứng tuyển nhóm",
-          "titleMobile": "Chỉ hiện lịch rảnh khi ghép nhóm",
-          "description": "Tránh công khai lịch học cá nhân trên hồ sơ công cộng."
-        }
-      }
-    },
-    "notifications": {
-      "title": "Thông báo",
-      "items": {
-        "deadline-reminders": {
-          "title": "Nhắc hạn nộp bài & mốc đồ án",
-          "titleMobile": "Nhắc hạn nộp bài & đồ án",
-          "description": "Thông báo trước 24 giờ cho các nhiệm vụ ưu tiên."
-        }
-      }
-    },
-    "session": {
-      "title": "Phiên đăng nhập hiện tại",
-      "mobileTitle": "Phiên đang hoạt động",
-      "changePassword": "Đổi mật khẩu"
-    },
-    "logout": {
-      "title": "Đăng xuất thiết bị",
-      "description": "Kết thúc phiên đăng nhập hiện tại trên trình duyệt này.",
-      "action": "Đăng xuất",
-      "mobileAction": "Đăng xuất khỏi thiết bị"
-    },
-    "changePasswordUnavailable": "Đổi mật khẩu chưa được kết nối.",
-    "logoutUnavailable": "Đăng xuất chưa được kết nối."
-  },
-  "profile": {
-    "metadataTitle": "Hồ sơ Sinh viên | UniNexus",
-    "metadataDescription": "Quản lý thông tin học thuật, lịch sử đóng góp UniPoints và thiết lập quyền riêng tư mặc định.",
-    "title": "Hồ sơ Sinh viên & Quyền riêng tư",
-    "mobileTitle": "Hồ sơ Sinh viên",
-    "subtitle": "Quản lý thông tin học thuật, lịch sử đóng góp UniPoints và thiết lập quyền riêng tư mặc định.",
-    "mobileSubtitle": "K67 CNTT",
-    "searchPlaceholder": "Tìm môn học, dự án, kỹ năng hoặc hoạt động...",
-    "editAction": "Chỉnh sửa hồ sơ",
-    "mobileEditAction": "Chỉnh sửa",
-    "editUnavailable": "Chỉnh sửa hồ sơ chưa được kết nối.",
-    "contextToggle": "Quyền riêng tư",
-    "settingsLink": "Cài đặt tài khoản & quyền riêng tư",
-    "verifiedEmail": "Email trường đã xác thực",
-    "pointsLabel": "UniPoints",
-    "pointsValue": "1.240 pts",
-    "pointsMobile": "1.240 UniPoints",
-    "tabs": {
-      "label": "Nội dung hồ sơ",
-      "badges": "Huy hiệu",
-      "activity": "Hoạt động",
-      "projects": "Dự án"
-    },
-    "badges": {
-      "title": "Huy hiệu nổi bật",
-      "count": "3 huy hiệu"
-    },
-    "privacy": {
-      "title": "Quyền riêng tư",
-      "mobileTitle": "Quyền riêng tư mặc định",
-      "download": "Tải bản sao dữ liệu",
-      "downloadMobile": "Tải dữ liệu",
-      "delete": "Yêu cầu xoá tài khoản",
-      "deleteMobile": "Xoá tài khoản"
-    }
-  },
-  "create": {
-    "metadataTitle": "Tạo nội dung mới | UniNexus",
-    "metadataDescription": "Soạn bài viết, tin chợ giáo trình hoặc yêu cầu ghép nhóm trong UniNexus.",
-    "title": "Tạo nội dung mới",
-    "back": "Quay lại",
-    "backToPortal": "Quay lại cổng sinh viên",
-    "saveDraft": "Lưu nháp",
-    "submit": "Đăng bài viết",
-    "mobileSubmit": "Đăng bài",
-    "stepType": "1. Chọn loại nội dung",
-    "stepDetail": "2. Thông tin chi tiết",
-    "types": {
-      "post": {
-        "title": "Bài viết & Tài liệu",
-        "short": "Bài viết / Tài liệu",
-        "description": "Chia sẻ note, đề thi, hỏi đáp"
-      },
-      "market": {
-        "title": "Tin Chợ Giáo trình",
-        "short": "Tin Chợ",
-        "description": "Thanh lý, trao đổi đồ dùng"
-      },
-      "group": {
-        "title": "Tìm nhóm đồ án",
-        "short": "Tìm nhóm",
-        "description": "Tuyển thành viên theo kỹ năng"
-      }
-    },
-    "fields": {
-      "course": "Mã môn học",
-      "category": "Phân loại",
-      "title": "Tiêu đề",
-      "titlePlaceholder": "Ví dụ: Tổng hợp đề thi giữa kỳ Hệ điều hành K65–K67 kèm đáp án",
-      "titlePlaceholderMobile": "Nhập tiêu đề bài viết hoặc tài liệu...",
-      "body": "Nội dung mô tả",
-      "bodyPlaceholder": "Mô tả rõ phạm vi kiến thức, lưu ý ôn tập hoặc yêu cầu chi tiết...",
-      "bodyPlaceholderMobile": "Mô tả chi tiết phạm vi kiến thức hoặc lưu ý ôn tập..."
-    },
-    "courses": [
-      "INT2214 — Hệ điều hành",
-      "MAT1093 — Đại số tuyến tính",
-      "INT3306 — Phát triển ứng dụng Web"
-    ],
-    "categories": [
-      "Tài liệu ôn thi",
-      "Hỏi đáp bài tập",
-      "Tổng hợp slide"
-    ],
-    "upload": {
-      "title": "Kéo thả tài liệu PDF, DOCX hoặc ảnh minh hoạ",
-      "titleMobile": "Đính kèm PDF, DOCX hoặc ảnh",
-      "hint": "Tối đa 25MB • Nhận +40 UniPoints khi chia sẻ tài liệu hợp lệ",
-      "hintMobile": "+40 UniPoints khi chia sẻ tài liệu"
-    },
-    "submitted": "Bài viết chưa được đăng vì hệ thống chưa được kết nối.",
-    "draftSaved": "Lưu nháp chưa được kết nối."
-  },
-  "verify": {
-    "metadataTitle": "Xác thực Thẻ Sinh viên | UniNexus",
-    "metadataDescription": "Hoàn tất xác minh để mở khóa Chợ Giáo trình, Ghép nhóm & Mentor và nhận huy hiệu sinh viên chính thức.",
-    "brandLabel": "Xác thực sinh viên chính thức",
-    "back": "Quay lại Đăng nhập",
-    "mobileTitle": "Xác thực thẻ SV",
-    "stepMobile": "Bước 2/3: Tải ảnh thẻ sinh viên",
-    "autoTime": "Thời gian duyệt tự động: ~2 phút",
-    "autoTimeShort": "~2 phút",
-    "stepsLabel": "Các bước xác thực",
-    "steps": [
-      "1. Email & MSSV",
-      "2. Ảnh thẻ sinh viên",
-      "3. Kích hoạt huy hiệu"
-    ],
-    "title": "Xác thực Thẻ Sinh viên",
-    "description": "Hoàn tất xác minh để mở khóa Chợ Giáo trình, Ghép nhóm & Mentor và nhận huy hiệu sinh viên chính thức.",
-    "fields": {
-      "school": "Trường / Đơn vị đào tạo",
-      "studentId": "Mã số sinh viên (MSSV)",
-      "program": "Khóa & Ngành học",
-      "email": "Email trường đã liên kết",
-      "cardImage": "Ảnh mặt trước Thẻ Sinh viên"
-    },
-    "upload": {
-      "desktopTitle": "Kéo thả ảnh thẻ vào đây hoặc chọn tệp",
-      "desktopHint": "Hỗ trợ JPG, PNG tối đa 5MB • Hiển thị rõ ảnh và mã số sinh viên",
-      "choose": "Chọn ảnh từ máy"
-    },
-    "mobile": {
-      "title": "Chụp ảnh Thẻ Sinh viên",
-      "description": "Đặt thẻ trên mặt phẳng đủ sáng để hệ thống đối chiếu MSSV tự động.",
-      "capture": "Chạm để chụp ảnh thẻ",
-      "library": "Hoặc chọn từ thư viện",
-      "checklist": [
-        "Ảnh rõ nét, không bị chói sáng",
-        "Hiển thị đầy đủ MSSV và họ tên",
-        "Thẻ còn thời hạn sử dụng"
-      ],
-      "submit": "Gửi yêu cầu xác thực",
-      "privacy": "Dữ liệu thẻ được mã hóa và không hiển thị công khai trên UniNexus."
-    },
-    "submit": "Gửi hồ sơ xác thực",
-    "unavailable": "Hồ sơ xác thực chưa được kết nối.",
-    "preview": {
-      "title": "Xem trước hồ sơ hiển thị",
-      "badge": "Huy hiệu sinh viên",
-      "studentIdLabel": "MSSV:",
-      "programPrefix": "Sinh viên",
-      "rightsTitle": "Quyền lợi sau khi xác thực",
-      "rights": [
-        "Đăng bán và trao đổi giáo trình nội bộ",
-        "Kết nối nhóm đồ án & đặt lịch Mentor",
-        "Nhận +100 UniPoints thưởng kích hoạt"
-      ],
-      "privacy": "Ảnh thẻ sinh viên chỉ dùng để đối chiếu MSSV và được mã hóa an toàn, tuyệt đối không hiển thị công khai trên hồ sơ."
-    }
-  },
-  "inbox": {
-    "metadataTitle": "Tin nhắn & Thông báo | UniNexus",
-    "metadataDescription": "Trao đổi nội bộ với sinh viên, nhóm học tập và mentor; theo dõi thông báo học tập.",
-    "title": "Tin nhắn & Thông báo",
-    "subtitle": "Không công khai SĐT • Chỉ thành viên hội thoại xem được",
-    "subtitleMobile": "Không công khai SĐT cá nhân",
-    "searchPlaceholder": "Tìm tin nhắn, hội thoại nhóm hoặc thông báo...",
-    "markAllRead": "Đánh dấu đã đọc",
-    "tabsLabel": "Tin nhắn và Thông báo",
-    "tabs": {
-      "messages": "Tin nhắn ({count})",
-      "notifications": "Thông báo ({count})"
-    },
-    "listLabel": "Danh sách hội thoại và thông báo",
-    "thread": {
-      "label": "Nội dung hội thoại",
-      "status": "Đang giữ cho bạn",
-      "complete": "Xác nhận hoàn tất",
-      "seen": "Đã xem",
-      "composerLabel": "Nhập tin nhắn",
-      "composerPlaceholder": "Nhập tin nhắn nội bộ...",
-      "send": "Gửi",
-      "tabLabel": "tab"
-    },
-    "unavailableConversation": "Hội thoại chưa được kết nối.",
-    "completeUnavailable": "Xác nhận hoàn tất chưa được kết nối.",
-    "sendUnavailable": "Gửi tin nhắn chưa được kết nối.",
-    "messageSent": "Đã gửi tin nhắn (bản mô phỏng)."
-  },
-  "postDetail": {
-    "metadataTitle": "Chi tiết tài liệu | UniNexus",
-    "metadataDescription": "Xem chi tiết tài liệu, tải về và thảo luận cùng cộng đồng sinh viên.",
-    "back": "Quay lại Bảng tin",
-    "title": "Chi tiết tài liệu",
-    "save": "Lưu bài",
-    "saved": "Đã lưu",
-    "saveLabel": "Lưu bài viết",
-    "unsaveLabel": "Bỏ lưu bài viết",
-    "helpful": "Hữu ích",
-    "comment": "Bình luận",
-    "download": "Tải tài liệu",
-    "downloadMobile": "Tải về",
-    "discussionTitle": "Thảo luận ({count})",
-    "discussionTitleMobile": "Bình luận ({count})",
-    "commentPlaceholder": "Đặt câu hỏi hoặc cảm ơn tác giả...",
-    "commentPlaceholderMobile": "Viết bình luận...",
-    "send": "Gửi",
-    "justNow": "Vừa xong",
-    "aiTitle": "Học cùng Trợ lý AI",
-    "aiDescription": "Mở trực tiếp tài liệu này trong Trợ lý AI để tóm tắt hoặc tạo bài kiểm tra nhanh.",
-    "aiAction": "Hỏi AI về tài liệu này",
-    "aiUnavailable": "Trợ lý AI chưa được kết nối.",
-    "commentSent": "Đã đăng bình luận (bản mô phỏng)."
-  },
-  "marketDetail": {
-    "metadataTitle": "Chi tiết tin đăng | UniNexus",
-    "metadataDescription": "Xem chi tiết tin đăng và nhắn tin cho người bán qua hộp thư nội bộ.",
-    "back": "Quay lại Chợ",
-    "title": "Chi tiết tin đăng",
-    "save": "Lưu tin",
-    "saved": "Đã lưu",
-    "saveLabel": "Lưu tin",
-    "unsaveLabel": "Bỏ lưu tin",
-    "locationLabel": "Khu vực giao dịch",
-    "postedLabel": "Thời gian đăng",
-    "postedMobile": "Đăng hôm nay",
-    "sellerAction": "Nhắn tin hỏi mua",
-    "contactUnavailable": "Nhắn tin cho người bán chưa được kết nối.",
-    "safetyTitle": "Lưu ý an toàn",
-    "safetyText": "Kiểm tra tình trạng sách trực tiếp tại khuôn viên trường trước khi thanh toán.",
-    "sellerMetaLabel": "Thông tin người đăng"
-  },
-  "mentorDetail": {
-    "metadataTitle": "Chi tiết nhóm đồ án | UniNexus",
-    "metadataDescription": "Xem thông tin nhóm đồ án, thành viên và gửi đơn ứng tuyển.",
-    "back": "Quay lại",
-    "title": "Chi tiết nhóm đồ án",
-    "mobileTitle": "Chi tiết nhóm",
-    "membersTitle": "Thành viên hiện tại ({count})",
-    "membersTitleMobile": "Thành viên ({count})",
-    "applyTitle": "Ứng tuyển vào nhóm",
-    "applyAction": "Gửi đơn ứng tuyển",
-    "applyNotice": "Gửi đơn ứng tuyển chưa được kết nối."
-  },
-  "states": {
-    "loadingLabel": "Đang tải nội dung",
-    "loadingFeedLabel": "Đang tải bài viết",
-    "loadingResourcesLabel": "Đang tải học liệu",
-    "emptyLabel": "Không tìm thấy kết quả",
-    "emptyTitle": "Không tìm thấy tài liệu hoặc bài viết phù hợp",
-    "emptyDescription": "Thử rút gọn từ khóa tìm kiếm, đặt lại bộ lọc học phần hoặc đăng câu hỏi mới để cộng đồng hỗ trợ bạn.",
-    "emptyAction": "Xóa bộ lọc",
-    "emptySecondaryAction": "Đăng bài hỏi ngay"
-  },
-  "home": {
-    "eyebrow": "Dành cho mọi sinh viên",
-    "title": "Học tập, ghép nhóm và kết nối trong một không gian tin cậy",
-    "mobileEyebrow": "Mọi sinh viên",
-    "mobileTitle": "Học tập, ghép nhóm và kết nối trong một nơi",
-    "description": "Chia sẻ tài liệu chuẩn mã môn học, tìm đồng đội làm đồ án theo kỹ năng, trao đổi giáo trình an toàn và học cùng Trợ lý AI bám sát slide bài giảng.",
-    "mobileDescription": "Tài liệu chuẩn mã môn, Chợ giáo trình nội bộ, Trợ lý AI bám sát slide và bảng Kanban đồ án.",
-    "action": "Bắt đầu với email sinh viên",
-    "secondaryAction": "Khám phá tính năng",
-    "mobileAction": "Bắt đầu với email sinh viên",
-    "imageAlt": "Sinh viên học nhóm tại thư viện đại học.",
-    "imageCaption": "Sinh viên học nhóm tại thư viện đại học.",
-    "highlightsLabel": "Điểm nổi bật của UniNexus",
-    "highlights": [
-      {
-        "title": "4.800+",
-        "description": "Sinh viên xác thực",
-        "mobileDescription": "Sinh viên"
-      },
-      {
-        "title": "1.250+",
-        "description": "Tài liệu môn học",
-        "mobileDescription": "Tài liệu"
-      },
-      {
-        "title": "100%",
-        "description": "Email nội bộ",
-        "mobileDescription": "Email trường"
-      }
-    ],
-    "sectionTitle": "Tích hợp trọn vẹn đời sống sinh viên",
-    "sectionDescription": "Mọi công cụ học tập, trao đổi và kết nối đều được thiết kế riêng cho môi trường đại học.",
-    "pillars": [
-      {
-        "id": "learning",
-        "title": "Bảng tin Học tập & Trợ lý AI",
-        "description": "Lọc bài viết theo mã môn (INT2214, MAT1093) và hỏi đáp trực tiếp trên slide PDF kèm trích dẫn trang."
-      },
-      {
-        "id": "textbook",
-        "title": "Chợ giáo trình nội bộ",
-        "description": "Trao đổi giáo trình, máy tính, đồ ký túc xá và giao nhận trực tiếp tại cổng trường hoặc KTX."
-      },
-      {
-        "id": "projects",
-        "title": "Ghép nhóm & Quản lý Dự án",
-        "description": "Tìm bạn cùng làm đồ án theo vai trò kỹ thuật và theo dõi tiến độ trên bảng Kanban gọn nhẹ."
-      },
-      {
-        "id": "unipoints",
-        "title": "Review quanh trường & UniPoints",
-        "description": "Đánh giá thực tế Wi-Fi, ổ cắm các quán học bài và tích điểm UniPoints đổi voucher in ấn, cà phê."
-      }
-    ],
-    "safetyLabel": "Nguyên tắc tham gia an toàn",
-    "safety": [
-      {
-        "id": "email-verification",
-        "title": "Xác thực email trường",
-        "description": "Chỉ sinh viên đã xác thực email trường mới được đăng bài và giao dịch."
-      },
-      {
-        "id": "message-privacy",
-        "title": "Nhắn tin không lộ SĐT",
-        "description": "Trao đổi trực tiếp qua hộp thư nội bộ trước khi hẹn gặp mặt."
-      },
-      {
-        "id": "campus-meetups",
-        "title": "Điểm hẹn khuôn viên",
-        "description": "Gợi ý các điểm giao nhận an toàn tại Thư viện và KTX."
-      }
-    ]
+    "unsaveLabel": "Bỏ lưu bài viết"
   },
   "footer": {
     "description": "UniNexus Student Portal • Dành cho cộng đồng sinh viên",
     "version": "v2.0 • 2026"
   },
-  "notFound": {
-    "code": "404",
-    "title": "Trang hoặc tài liệu không tồn tại",
-    "description": "Liên kết có thể đã bị xóa hoặc bạn chưa có quyền truy cập vào nội dung này.",
-    "action": "Quay lại trang chủ"
-  },
-  "error": {
-    "title": "Không thể tải dữ liệu",
-    "description": "Kết nối máy chủ bị gián đoạn hoặc nội dung đã quá thời gian chờ. Vui lòng thử lại.",
-    "action": "Thử lại ngay"
-  },
-  "aiSpeaking": {
-    "metadataTitle": "Luyện nói Ngoại ngữ AI | UniNexus",
-    "metadataDescription": "Luyện nói trực tiếp cùng giám khảo AI, xem phản hồi phát âm và gợi ý nâng cấp câu trả lời học thuật.",
-    "title": "Luyện nói Ngoại ngữ AI",
-    "badge": "EN • IELTS",
-    "target": "Mục tiêu: Band 7.5",
-    "subtitle": "Hỏi thoại trực tiếp cùng giám khảo AI, nhận diện phát âm từng từ và gợi ý nâng cấp câu trả lời theo chuẩn học thuật.",
-    "searchPlaceholder": "Tìm chủ đề luyện nói IELTS, phỏng vấn hoặc từ vựng...",
-    "newSession": "Phiên luyện mới",
-    "tabsLabel": "Chế độ luyện AI",
-    "tabs": {
-      "question": "Hỏi đáp tài liệu",
-      "speaking": "Luyện nói AI",
-      "writing": "Chấm Writing AI"
-    },
-    "topicsLabel": "Chủ đề luyện nói",
-    "topics": [
-      "IELTS Part 2 & 3",
-      "Phỏng vấn IT",
-      "Giao tiếp công sở"
+  "forgotPassword": {
+    "back": "Quay lại trang Đăng nhập",
+    "badge": "Bảo mật tài khoản",
+    "description": "Nhập email sinh viên đã đăng ký để nhận mã xác thực đặt lại mật khẩu.",
+    "emailLabel": "Email sinh viên",
+    "emailPlaceholder": "email@truong.edu.vn",
+    "guideDescription": "Mã xác thực 6 chữ số được gửi trực tiếp về hộp thư sinh viên để đảm bảo an toàn tài khoản và dữ liệu học tập của bạn.",
+    "guideTitle": "Khôi phục quyền truy cập nhanh chóng",
+    "imageAlt": "Sinh viên học tập tại thư viện",
+    "info": "Không nhận được email? Kiểm tra thư mục Spam hoặc liên hệ Trung tâm Hỗ trợ sinh viên.",
+    "metadataTitle": "Quên mật khẩu & Khôi phục — UniNexus",
+    "stepIndicator": "Bước 1 / 2",
+    "steps": [
+      {
+        "description": "Dùng đúng email đã liên kết thẻ sinh viên.",
+        "title": "Nhập email sinh viên"
+      },
+      {
+        "description": "Mã có hiệu lực trong vòng 5 phút.",
+        "title": "Xác nhận mã OTP 6 chữ số"
+      },
+      {
+        "description": "Đăng nhập lại và tiếp tục học tập.",
+        "title": "Đặt lại mật khẩu mới"
+      }
     ],
-    "duration": "Thời lượng: 01:42",
-    "promptTitle": "Describe a useful software project you built with your classmates",
-    "promptHint": "Gợi ý triển khai: Mục đích dự án • Vai trò của bạn • Khó khăn kỹ thuật đã xử lý • Bài học rút ra.",
-    "examinerLabel": "Giám khảo AI (Giọng Anh-Anh)",
-    "examinerQuestion": "\"That sounds like a practical project. What was the biggest technical challenge your team faced during development, and how did you resolve it?\"",
-    "transcriptTitle": "Bản ghi giọng nói của bạn",
-    "transcriptPlaceholder": "Nhấn nút ghi âm và trả lời câu hỏi của giám khảo. Bản ghi sẽ hiện tại đây sau khi bạn dừng ghi.",
-    "record": {
-      "start": "Nhấn để trả lời",
-      "stop": "Dừng ghi âm",
-      "play": "Nghe ghi âm",
-      "reset": "Ghi lại",
-      "submit": "Gửi AI chấm",
-      "hint": "Cần cấp quyền micro. Bản ghi chỉ dùng để chấm điểm mô phỏng trong bản demo này.",
-      "statusLabel": "Trạng thái ghi âm",
-      "idle": "Chưa có bản ghi",
-      "recording": "Đang ghi âm câu trả lời",
-      "ready": "Đã ghi xong • {duration}",
-      "unsupported": "Trình duyệt không hỗ trợ thu âm micro.",
-      "denied": "Không thể truy cập micro. Hãy cấp quyền micro cho trình duyệt.",
-      "failed": "Không thể ghi âm. Vui lòng thử lại.",
-      "empty": "Hãy ghi âm câu trả lời trước khi gửi AI chấm.",
-      "evaluated": "Đã nhận bản ghi {duration}. Điểm mô phỏng: Band 7.0 (Phát âm 7.0 • Trôi chảy 7.5 • Từ vựng 6.5 • Ngữ pháp 7.0)."
+    "submit": "Gửi mã xác nhận",
+    "title": "Khôi phục mật khẩu",
+    "unavailable": "Gửi mã xác nhận chưa được kết nối."
+  },
+  "home": {
+    "action": "Bắt đầu với email sinh viên",
+    "description": "Chia sẻ tài liệu chuẩn mã môn học, tìm đồng đội làm đồ án theo kỹ năng, trao đổi giáo trình an toàn và học cùng Trợ lý AI bám sát slide bài giảng.",
+    "eyebrow": "Dành cho mọi sinh viên",
+    "highlights": [
+      {
+        "description": "Sinh viên xác thực",
+        "mobileDescription": "Sinh viên",
+        "title": "4.800+"
+      },
+      {
+        "description": "Tài liệu môn học",
+        "mobileDescription": "Tài liệu",
+        "title": "1.250+"
+      },
+      {
+        "description": "Email nội bộ",
+        "mobileDescription": "Email trường",
+        "title": "100%"
+      }
+    ],
+    "highlightsLabel": "Điểm nổi bật của UniNexus",
+    "imageAlt": "Sinh viên học nhóm tại thư viện đại học.",
+    "imageCaption": "Sinh viên học nhóm tại thư viện đại học.",
+    "mobileAction": "Bắt đầu với email sinh viên",
+    "mobileDescription": "Tài liệu chuẩn mã môn, Chợ giáo trình nội bộ, Trợ lý AI bám sát slide và bảng Kanban đồ án.",
+    "mobileEyebrow": "Mọi sinh viên",
+    "mobileTitle": "Học tập, ghép nhóm và kết nối trong một nơi",
+    "pillars": [
+      {
+        "description": "Lọc bài viết theo mã môn (INT2214, MAT1093) và hỏi đáp trực tiếp trên slide PDF kèm trích dẫn trang.",
+        "id": "learning",
+        "title": "Bảng tin Học tập & Trợ lý AI"
+      },
+      {
+        "description": "Trao đổi giáo trình, máy tính, đồ ký túc xá và giao nhận trực tiếp tại cổng trường hoặc KTX.",
+        "id": "textbook",
+        "title": "Chợ giáo trình nội bộ"
+      },
+      {
+        "description": "Tìm bạn cùng làm đồ án theo vai trò kỹ thuật và theo dõi tiến độ trên bảng Kanban gọn nhẹ.",
+        "id": "projects",
+        "title": "Ghép nhóm & Quản lý Dự án"
+      },
+      {
+        "description": "Đánh giá thực tế Wi-Fi, ổ cắm các quán học bài và tích điểm UniPoints đổi voucher in ấn, cà phê.",
+        "id": "unipoints",
+        "title": "Review quanh trường & UniPoints"
+      }
+    ],
+    "safety": [
+      {
+        "description": "Chỉ sinh viên đã xác thực email trường mới được đăng bài và giao dịch.",
+        "id": "email-verification",
+        "title": "Xác thực email trường"
+      },
+      {
+        "description": "Trao đổi trực tiếp qua hộp thư nội bộ trước khi hẹn gặp mặt.",
+        "id": "message-privacy",
+        "title": "Nhắn tin không lộ SĐT"
+      },
+      {
+        "description": "Gợi ý các điểm giao nhận an toàn tại Thư viện và KTX.",
+        "id": "campus-meetups",
+        "title": "Điểm hẹn khuôn viên"
+      }
+    ],
+    "safetyLabel": "Nguyên tắc tham gia an toàn",
+    "secondaryAction": "Khám phá tính năng",
+    "sectionDescription": "Mọi công cụ học tập, trao đổi và kết nối đều được thiết kế riêng cho môi trường đại học.",
+    "sectionTitle": "Tích hợp trọn vẹn đời sống sinh viên",
+    "title": "Học tập, ghép nhóm và kết nối trong một không gian tin cậy"
+  },
+  "inbox": {
+    "completeUnavailable": "Xác nhận hoàn tất chưa được kết nối.",
+    "listLabel": "Danh sách hội thoại và thông báo",
+    "markAllRead": "Đánh dấu đã đọc",
+    "messageSent": "Đã gửi tin nhắn (bản mô phỏng).",
+    "metadataDescription": "Trao đổi nội bộ với sinh viên, nhóm học tập và mentor; theo dõi thông báo học tập.",
+    "metadataTitle": "Tin nhắn & Thông báo | UniNexus",
+    "searchPlaceholder": "Tìm tin nhắn, hội thoại nhóm hoặc thông báo...",
+    "sendUnavailable": "Gửi tin nhắn chưa được kết nối.",
+    "subtitle": "Không công khai SĐT • Chỉ thành viên hội thoại xem được",
+    "subtitleMobile": "Không công khai SĐT cá nhân",
+    "tabs": {
+      "messages": "Tin nhắn ({count})",
+      "notifications": "Thông báo ({count})"
+    },
+    "tabsLabel": "Tin nhắn và Thông báo",
+    "thread": {
+      "complete": "Xác nhận hoàn tất",
+      "composerLabel": "Nhập tin nhắn",
+      "composerPlaceholder": "Nhập tin nhắn nội bộ...",
+      "label": "Nội dung hội thoại",
+      "seen": "Đã xem",
+      "send": "Gửi",
+      "status": "Đang giữ cho bạn",
+      "tabLabel": "tab"
+    },
+    "title": "Tin nhắn & Thông báo",
+    "unavailableConversation": "Hội thoại chưa được kết nối."
+  },
+  "jobDetail": {
+    "applyTitle": "Ứng tuyển nhanh",
+    "back": "Quay lại Career Hub",
+    "coverLabel": "Lời nhắn giới thiệu (tùy chọn)",
+    "coverPlaceholder": "Giới thiệu ngắn về kinh nghiệm và lý do ứng tuyển...",
+    "descriptionTitle": "Mô tả công việc",
+    "metadataDescription": "Xem mô tả công việc, yêu cầu ứng viên và gửi hồ sơ ứng tuyển nhanh qua Career Hub.",
+    "metadataTitle": "Chi tiết Tin Tuyển dụng & Ứng tuyển | UniNexus",
+    "mobileTitle": "Chi tiết tin tuyển dụng",
+    "requirementsTitle": "Yêu cầu ứng viên",
+    "save": "Lưu tin",
+    "saveLabel": "Lưu tin tuyển dụng",
+    "saveUnavailable": "Lưu tin tuyển dụng chưa được kết nối.",
+    "saved": "Đã lưu",
+    "submit": "Gửi hồ sơ ứng tuyển",
+    "submitted": "Gửi hồ sơ ứng tuyển chưa được kết nối.",
+    "title": "Chi tiết Tin Tuyển dụng & Ứng tuyển",
+    "unsaveLabel": "Bỏ lưu tin tuyển dụng"
+  },
+  "library": {
+    "all": "Tất cả",
+    "download": "Tải tài liệu",
+    "downloadUnavailable": "Tải tài liệu chưa được kết nối.",
+    "empty": "Chưa có tài liệu nào trong mục này.",
+    "filtersLabel": "Lọc tài liệu đã lưu",
+    "folderUnavailable": "Tạo thư mục mới chưa được kết nối.",
+    "foldersTitle": "Thư mục học phần",
+    "metadataDescription": "Quản lý bài viết, đề thi và giáo trình PDF bạn đã đánh dấu theo từng học phần.",
+    "metadataTitle": "Thư viện Tài liệu Đã lưu | UniNexus",
+    "mobileTitle": "Tài liệu đã lưu",
+    "newFolder": "Tạo thư mục mới",
+    "open": "Mở tài liệu",
+    "remove": "Bỏ lưu tài liệu",
+    "searchPlaceholder": "Tìm tài liệu đã lưu theo tên hoặc mã môn...",
+    "subtitle": "Quản lý bài viết, đề thi và giáo trình PDF bạn đã đánh dấu theo từng học phần.",
+    "title": "Thư viện Tài liệu Đã lưu"
+  },
+  "loading": {
+    "label": "Đang tải nội dung",
+    "metadataDescription": "Đang đồng bộ dữ liệu từ máy chủ UniNexus.",
+    "metadataTitle": "Đang tải trang | UniNexus",
+    "subtitle": "Đang đồng bộ dữ liệu từ máy chủ UniNexus",
+    "title": "Đang tải trang..."
+  },
+  "market": {
+    "actions": {
+      "ask": "Hỏi thêm",
+      "contact": "Nhắn tin",
+      "offer": "Đề xuất đổi"
     },
     "context": {
-      "evaluationTitle": "Đánh giá Speaking AI",
-      "band": "Band 7.0",
-      "scores": [
-        {
-          "label": "Phát âm (Pronunciation)",
-          "value": "7.0",
-          "percent": 70,
-          "tone": "primary"
-        },
-        {
-          "label": "Độ trôi chảy (Fluency)",
-          "value": "7.5",
-          "percent": 75,
-          "tone": "secondary"
-        },
-        {
-          "label": "Từ vựng (Lexical)",
-          "value": "6.5",
-          "percent": 65,
-          "tone": "primary"
-        },
-        {
-          "label": "Ngữ pháp (Grammar)",
-          "value": "7.0",
-          "percent": 70,
-          "tone": "secondary"
-        }
+      "history": "Lịch sử giao dịch",
+      "safeTips": [
+        "Nhắn tin nội bộ trước, không công khai SĐT mặc định.",
+        "Gặp giao trực tiếp tại khu vực trường hoặc KTX.",
+        "Đánh giá chỉ mở sau khi hai bên xác nhận hoàn tất."
       ],
-      "tipTitle": "Gợi ý diễn đạt Band 8.0+",
-      "tipWeakLabel": "Câu bạn nói:",
-      "tipWeak": "\"the server was very slow\"",
-      "tipBetterLabel": "Nên thay bằng:",
-      "tipBetter": "\"we encountered severe latency bottlenecks under concurrent load\""
+      "safeTitle": "Giao dịch an toàn",
+      "savedTitle": "Tin đã lưu ({count})"
+    },
+    "createAction": "Đăng tin chợ",
+    "empty": "Chưa có tin nào trong mục này.",
+    "filters": {
+      "all": "Tất cả",
+      "exchange": "Trao đổi",
+      "label": "Lọc tin",
+      "loan": "Cho mượn",
+      "sale": "Bán",
+      "service": "Dịch vụ"
+    },
+    "metadataDescription": "Mua bán, cho mượn, trao đổi giáo trình và đồ dùng sinh viên quanh khu vực trường qua nhắn tin nội bộ an toàn.",
+    "metadataTitle": "Chợ Giáo trình & Dịch vụ | UniNexus",
+    "mobileCreateAction": "Đăng tin",
+    "mobileSubtitle": "Khu vực quanh trường • Nhắn tin nội bộ",
+    "mobileTitle": "Chợ Giáo trình",
+    "noneSaved": "Chưa lưu tin nào.",
+    "openCount": "{count} tin đang mở",
+    "saveLabel": "Lưu tin",
+    "searchPlaceholder": "Tìm giáo trình, máy tính, đồ ký túc xá, dịch vụ...",
+    "subtitle": "Mua bán, cho mượn, trao đổi giáo trình và đồ dùng sinh viên quanh khu vực trường qua nhắn tin nội bộ an toàn.",
+    "title": "Chợ Giáo trình & Dịch vụ",
+    "unsaveLabel": "Bỏ lưu tin"
+  },
+  "marketDetail": {
+    "back": "Quay lại Chợ",
+    "contactUnavailable": "Nhắn tin cho người bán chưa được kết nối.",
+    "locationLabel": "Khu vực giao dịch",
+    "metadataDescription": "Xem chi tiết tin đăng và nhắn tin cho người bán qua hộp thư nội bộ.",
+    "metadataTitle": "Chi tiết tin đăng | UniNexus",
+    "postedLabel": "Thời gian đăng",
+    "postedMobile": "Đăng hôm nay",
+    "safetyText": "Kiểm tra tình trạng sách trực tiếp tại khuôn viên trường trước khi thanh toán.",
+    "safetyTitle": "Lưu ý an toàn",
+    "save": "Lưu tin",
+    "saveLabel": "Lưu tin",
+    "saved": "Đã lưu",
+    "sellerAction": "Nhắn tin hỏi mua",
+    "sellerMetaLabel": "Thông tin người đăng",
+    "title": "Chi tiết tin đăng",
+    "unsaveLabel": "Bỏ lưu tin"
+  },
+  "marketHistory": {
+    "actionUnavailable": "Thao tác giao dịch chưa được kết nối.",
+    "back": "Quay lại Chợ Giáo trình",
+    "empty": "Chưa có giao dịch nào trong mục này.",
+    "metadataDescription": "Theo dõi lịch hẹn nhận sách tại trường và các món đồ đã trao đổi thành công.",
+    "metadataTitle": "Lịch sử Giao dịch Chợ Giáo trình | UniNexus",
+    "mobileTitle": "Lịch sử giao dịch",
+    "subtitle": "Theo dõi lịch hẹn nhận sách tại trường và các món đồ đã trao đổi thành công.",
+    "summaryTitle": "Tổng kết giao dịch",
+    "tabsLabel": "Lọc giao dịch",
+    "title": "Lịch sử Giao dịch Chợ Giáo trình"
+  },
+  "mentor": {
+    "actions": {
+      "apply": "Ứng tuyển vào nhóm",
+      "book": "Đặt lịch tư vấn",
+      "invite": "Gửi lời mời Mentor"
+    },
+    "context": {
+      "applicationTitle": "Ứng tuyển của bạn",
+      "pending": "Chờ duyệt",
+      "skillsNote": "Lịch rảnh đang đặt ở chế độ chỉ hiển thị khi ứng tuyển.",
+      "skillsTitle": "Hồ sơ kỹ năng của bạn"
+    },
+    "createAction": "Đăng yêu cầu ghép nhóm",
+    "filters": {
+      "all": "Tất cả",
+      "course": "Đồ án INT3306",
+      "label": "Lọc yêu cầu",
+      "mentor": "Mentor đã xác minh",
+      "mentorShort": "Mentor",
+      "team": "Tìm thành viên"
+    },
+    "mentorBadge": "Mentor đã xác minh",
+    "metadataDescription": "Kết nối bạn cùng nhóm đồ án hoặc Mentor đã xác minh theo kỹ năng, mục tiêu và khung giờ rảnh.",
+    "metadataTitle": "Ghép nhóm & Mentor | UniNexus",
+    "mobileCreateAction": "Đăng tin",
+    "mobileSubtitle": "Khớp theo kỹ năng & học phần",
+    "searchPlaceholder": "Tìm kỹ năng (Next.js, Python), môn học hoặc Mentor...",
+    "subtitle": "Kết nối bạn cùng nhóm đồ án hoặc Mentor đã xác minh theo kỹ năng, mục tiêu và khung giờ rảnh.",
+    "title": "Ghép nhóm & Mentor"
+  },
+  "mentorBooking": {
+    "back": "Quay lại Ghép nhóm & Mentor",
+    "context": {
+      "sessions": "{count} buổi tư vấn",
+      "title": "Lịch hẹn sắp tới"
+    },
+    "contextToggle": "Bảng tóm tắt",
+    "dateStep": "2. Chọn ngày & khung giờ trống",
+    "metadataDescription": "Chọn chủ đề, khung giờ trống và xác nhận đặt lịch tư vấn cùng Mentor đã xác minh.",
+    "metadataTitle": "Đặt lịch Mentor & Lịch hẹn | UniNexus",
+    "mobileSummary": "Thứ 6, 12/12 • 19:30",
+    "mobileTitle": "Đặt lịch Mentor",
+    "noteLabel": "Nội dung cần trao đổi",
+    "notePlaceholder": "Mô tả ngắn vấn đề bạn muốn trao đổi cùng mentor...",
+    "noteStep": "3. Ghi chú & Tài liệu chuẩn bị",
+    "submit": "Xác nhận đặt lịch",
+    "summary": {
+      "date": "Ngày hẹn",
+      "fee": "Chi phí",
+      "mentor": "Mentor",
+      "mode": "Hình thức",
+      "slot": "Khung giờ"
+    },
+    "summaryTitle": "Tóm tắt lịch hẹn",
+    "title": "Đặt lịch Mentor & Lịch hẹn",
+    "topicStep": "1. Chọn chủ đề tư vấn",
+    "unavailable": "Đặt lịch Mentor chưa được kết nối.",
+    "upcomingTitle": "Lịch hẹn sắp tới"
+  },
+  "mentorDetail": {
+    "applyAction": "Gửi đơn ứng tuyển",
+    "applyNotice": "Gửi đơn ứng tuyển chưa được kết nối.",
+    "applyTitle": "Ứng tuyển vào nhóm",
+    "back": "Quay lại",
+    "membersTitle": "Thành viên hiện tại ({count})",
+    "membersTitleMobile": "Thành viên ({count})",
+    "metadataDescription": "Xem thông tin nhóm đồ án, thành viên và gửi đơn ứng tuyển.",
+    "metadataTitle": "Chi tiết nhóm đồ án | UniNexus",
+    "mobileTitle": "Chi tiết nhóm",
+    "title": "Chi tiết nhóm đồ án"
+  },
+  "metadata": {
+    "description": "Không gian kết nối học tập, cộng đồng và cơ hội dành cho mọi sinh viên.",
+    "title": "UniNexus | Cổng học tập và kết nối cho mọi sinh viên"
+  },
+  "moderation": {
+    "actionUnavailable": "Thao tác kiểm duyệt chưa được kết nối.",
+    "adminName": "Nguyễn Minh Anh",
+    "adminRole": "Điều phối viên ĐHQGHN",
+    "backPortal": "Về cổng sinh viên",
+    "brand": "Quản trị viên",
+    "bulkApprove": "Duyệt hàng loạt",
+    "bulkHide": "Ẩn hàng loạt",
+    "exportLog": "Xuất nhật ký kiểm duyệt",
+    "exportLogMobile": "Xuất nhật ký",
+    "exportUnavailable": "Xuất nhật ký chưa được kết nối.",
+    "metadataDescription": "Theo dõi báo cáo vi phạm, xác thực thẻ sinh viên và chất lượng tài liệu học tập.",
+    "metadataTitle": "Quản trị & Kiểm duyệt | UniNexus",
+    "mobileApprove": "Duyệt nhanh",
+    "mobileBrand": "UniNexus Admin",
+    "mobileHide": "Ẩn nhanh",
+    "mobileTitle": "Kiểm duyệt",
+    "queueNote": "Cập nhật vừa xong",
+    "queueTitle": "Hàng chờ xử lý",
+    "selectAll": "Chọn tất cả",
+    "selected": "Đã chọn {count} mục",
+    "sidebar": {
+      "cards": "Xác thực thẻ SV",
+      "moderation": "Kiểm duyệt",
+      "queue": "Hàng chờ duyệt",
+      "reports": "Báo cáo vi phạm",
+      "stats": "Thống kê hệ thống"
+    },
+    "sidebarLabel": "Điều hướng quản trị",
+    "subtitle": "Theo dõi báo cáo vi phạm, xác thực thẻ sinh viên và chất lượng tài liệu học tập.",
+    "title": "Quản trị & Kiểm duyệt cộng đồng"
+  },
+  "navigation": {
+    "label": "Điều hướng chính",
+    "modules": "Phân hệ",
+    "points": "UniPoints",
+    "portal": "Đăng nhập SSO",
+    "portalMobile": "Đăng nhập",
+    "safety": "An toàn nội bộ"
+  },
+  "notFound": {
+    "action": "Quay lại trang chủ",
+    "code": "404",
+    "description": "Liên kết có thể đã bị xóa hoặc bạn chưa có quyền truy cập vào nội dung này.",
+    "title": "Trang hoặc tài liệu không tồn tại"
+  },
+  "placeDetail": {
+    "action": "Viết đánh giá",
+    "back": "Quay lại",
+    "backPlaces": "Quay lại Review quanh trường",
+    "metadataDescription": "Xem đánh giá chi tiết, tiện ích và ưu đãi đối tác của địa điểm quanh trường.",
+    "metadataTitle": "Chi tiết Địa điểm & Review | UniNexus",
+    "mobileTitle": "Chi tiết địa điểm",
+    "offerAction": "Mở Ví UniPoints",
+    "offerTitle": "Ưu đãi đối tác",
+    "reviewUnavailable": "Viết đánh giá chưa được kết nối.",
+    "reviewsTitle": "Đánh giá từ sinh viên",
+    "title": "Chi tiết địa điểm",
+    "verified": "Thông tin đã xác minh"
+  },
+  "places": {
+    "action": "Viết đánh giá",
+    "context": {
+      "areaTitle": "Lọc theo khu vực",
+      "areas": [
+        "Xuân Thủy",
+        "Mỹ Đình",
+        "Mễ Trì"
+      ],
+      "tipText": "Ưu tiên quán có ổ cắm và Wi-Fi ổn định, đọc review mới nhất từ sinh viên trước khi đến.",
+      "tipTitle": "Mẹo chọn quán học bài"
+    },
+    "detailLink": "Xem chi tiết",
+    "empty": "Chưa có địa điểm nào trong mục này.",
+    "filters": {
+      "all": "Tất cả",
+      "cafe": "Cà phê học bài",
+      "food": "Quán ăn sinh viên",
+      "quiet": "Nhiều ổ cắm"
+    },
+    "filtersLabel": "Lọc địa điểm",
+    "mapUnavailable": "Bản đồ địa điểm chưa được kết nối.",
+    "metadataDescription": "Đánh giá thực tế từ sinh viên về Wi-Fi, ổ cắm, độ ồn và mức giá quanh khu vực trường.",
+    "metadataTitle": "Review quanh trường | UniNexus",
+    "mobileAction": "Đánh giá",
+    "reviewUnavailable": "Viết đánh giá chưa được kết nối.",
+    "searchPlaceholder": "Tìm quán học bài, quán ăn quanh trường...",
+    "subtitle": "Đánh giá thực tế từ sinh viên về Wi-Fi, ổ cắm, độ ồn và mức giá quanh khu vực trường.",
+    "tabs": {
+      "list": "Danh sách",
+      "map": "Bản đồ"
+    },
+    "tabsLabel": "Chế độ xem địa điểm",
+    "title": "Review quanh trường"
+  },
+  "portal": {
+    "collapseSidebar": "Thu gọn thanh điều hướng",
+    "createSheetClose": "Đóng menu tạo mới",
+    "createSheetDoc": "Chia sẻ tài liệu môn học",
+    "createSheetGroup": "Tạo yêu cầu ghép nhóm",
+    "createSheetQa": "Đặt câu hỏi ôn tập",
+    "createSheetTitle": "Tạo nội dung mới",
+    "expandSidebar": "Mở rộng thanh điều hướng",
+    "messagesLabel": "Tin nhắn",
+    "messagesUnread": "3 tin nhắn chưa đọc",
+    "metadataDescription": "Không gian học tập và kết nối dành cho cộng đồng sinh viên.",
+    "metadataTitle": "Cổng sinh viên | UniNexus",
+    "mobileNav": {
+      "feed": "Bảng tin",
+      "market": "Chợ",
+      "mentor": "Nhóm",
+      "profile": "Hồ sơ"
+    },
+    "mobileNavigationLabel": "Điều hướng di động",
+    "navigation": {
+      "ai": "Trợ lý AI Học tập",
+      "create": "Tạo nội dung mới",
+      "events": "CLB & Career Hub",
+      "feed": "Bảng tin & Học tập",
+      "library": "Thư viện đã lưu",
+      "market": "Chợ Giáo trình",
+      "mentor": "Ghép nhóm & Mentor",
+      "messages": "Tin nhắn",
+      "notifications": "Thông báo",
+      "places": "Review quanh trường",
+      "projects": "Hỗ trợ Dự án",
+      "schedule": "Lịch học & Hạn nộp",
+      "support": "Trợ giúp & Hỗ trợ",
+      "unipoints": "UniPoints",
+      "verify": "Xác thực thẻ sinh viên"
+    },
+    "navigationLabel": "Điều hướng chính",
+    "notificationsLabel": "Thông báo",
+    "notificationsUnread": "5 thông báo chưa đọc",
+    "searchLabel": "Tìm kiếm",
+    "searchShortcut": "⌘K",
+    "searchUnavailable": "Tìm kiếm toàn hệ thống chưa được kết nối.",
+    "sections": {
+      "contact": "Liên lạc",
+      "extended": "Mở rộng",
+      "primary": "Phân hệ chính"
+    },
+    "subtitle": "Cổng Sinh viên",
+    "title": "Cổng sinh viên",
+    "unavailable": "Chức năng {action} chưa được kết nối."
+  },
+  "postDetail": {
+    "aiAction": "Hỏi AI về tài liệu này",
+    "aiDescription": "Mở trực tiếp tài liệu này trong Trợ lý AI để tóm tắt hoặc tạo bài kiểm tra nhanh.",
+    "aiTitle": "Học cùng Trợ lý AI",
+    "aiUnavailable": "Trợ lý AI chưa được kết nối.",
+    "back": "Quay lại Bảng tin",
+    "comment": "Bình luận",
+    "commentPlaceholder": "Đặt câu hỏi hoặc cảm ơn tác giả...",
+    "commentPlaceholderMobile": "Viết bình luận...",
+    "commentSent": "Đã đăng bình luận (bản mô phỏng).",
+    "discussionTitle": "Thảo luận ({count})",
+    "discussionTitleMobile": "Bình luận ({count})",
+    "download": "Tải tài liệu",
+    "downloadMobile": "Tải về",
+    "helpful": "Hữu ích",
+    "justNow": "Vừa xong",
+    "metadataDescription": "Xem chi tiết tài liệu, tải về và thảo luận cùng cộng đồng sinh viên.",
+    "metadataTitle": "Chi tiết tài liệu | UniNexus",
+    "save": "Lưu bài",
+    "saveLabel": "Lưu bài viết",
+    "saved": "Đã lưu",
+    "send": "Gửi",
+    "title": "Chi tiết tài liệu",
+    "unsaveLabel": "Bỏ lưu bài viết"
+  },
+  "profile": {
+    "badges": {
+      "count": "3 huy hiệu",
+      "title": "Huy hiệu nổi bật"
+    },
+    "contextToggle": "Quyền riêng tư",
+    "editAction": "Chỉnh sửa hồ sơ",
+    "editUnavailable": "Chỉnh sửa hồ sơ chưa được kết nối.",
+    "metadataDescription": "Quản lý thông tin học thuật, lịch sử đóng góp UniPoints và thiết lập quyền riêng tư mặc định.",
+    "metadataTitle": "Hồ sơ Sinh viên | UniNexus",
+    "mobileEditAction": "Chỉnh sửa",
+    "mobileSubtitle": "K67 CNTT",
+    "mobileTitle": "Hồ sơ Sinh viên",
+    "pointsLabel": "UniPoints",
+    "pointsMobile": "1.240 UniPoints",
+    "pointsValue": "1.240 pts",
+    "privacy": {
+      "delete": "Yêu cầu xoá tài khoản",
+      "deleteMobile": "Xoá tài khoản",
+      "download": "Tải bản sao dữ liệu",
+      "downloadMobile": "Tải dữ liệu",
+      "mobileTitle": "Quyền riêng tư mặc định",
+      "title": "Quyền riêng tư"
+    },
+    "quickLinks": {
+      "history": "Lịch sử giao dịch Chợ",
+      "library": "Thư viện tài liệu đã lưu",
+      "schedule": "Lịch học & Hạn nộp",
+      "states": "Trạng thái hệ thống",
+      "support": "Trung tâm Trợ giúp & Hỗ trợ",
+      "title": "Liên kết nhanh"
+    },
+    "searchPlaceholder": "Tìm môn học, dự án, kỹ năng hoặc hoạt động...",
+    "settingsLink": "Cài đặt tài khoản & quyền riêng tư",
+    "subtitle": "Quản lý thông tin học thuật, lịch sử đóng góp UniPoints và thiết lập quyền riêng tư mặc định.",
+    "tabs": {
+      "activity": "Hoạt động",
+      "badges": "Huy hiệu",
+      "label": "Nội dung hồ sơ",
+      "projects": "Dự án"
+    },
+    "title": "Hồ sơ Sinh viên & Quyền riêng tư",
+    "verifiedEmail": "Email trường đã xác thực"
+  },
+  "projectDetail": {
+    "addTask": "Thêm nhiệm vụ",
+    "back": "Quay lại Hỗ trợ Dự án",
+    "infoTitle": "Thông tin dự án",
+    "membersTitle": "Thành viên ({count})",
+    "metadataDescription": "Xem tiến độ đồ án, danh sách nhiệm vụ Sprint và thông tin thành viên nhóm.",
+    "metadataTitle": "Chi tiết Dự án & Nhiệm vụ | UniNexus",
+    "mobileTitle": "Chi tiết dự án",
+    "tasksCount": "4 đầu việc",
+    "tasksTitle": "Danh sách nhiệm vụ Sprint 2",
+    "title": "Chi tiết Dự án & Nhiệm vụ",
+    "unavailable": "Thêm nhiệm vụ chưa được kết nối."
+  },
+  "projects": {
+    "addTask": "Thêm nhiệm vụ",
+    "chatUnavailable": "Mở khung chat nhóm chưa được kết nối.",
+    "context": {
+      "chatTitle": "Trao đổi nhóm",
+      "openChat": "Mở khung chat nhóm",
+      "resourcesTitle": "Tài nguyên đã ghim"
+    },
+    "metadataDescription": "Theo dõi tiến độ đồ án nhóm trên bảng Kanban, tài nguyên đã ghim và trao đổi nhóm.",
+    "metadataTitle": "Hỗ trợ Dự án | UniNexus",
+    "mobileAddTask": "Thêm task",
+    "openDetail": "Xem chi tiết dự án",
+    "searchPlaceholder": "Tìm dự án, nhiệm vụ, thành viên...",
+    "subtitle": "Theo dõi tiến độ đồ án nhóm trên bảng Kanban, tài nguyên đã ghim và trao đổi nhóm.",
+    "taskUnavailable": "Thêm nhiệm vụ chưa được kết nối.",
+    "title": "Hỗ trợ Dự án"
+  },
+  "rewards": {
+    "back": "Quay lại Ví UniPoints",
+    "cta": "Đổi ngay",
+    "empty": "Chưa có ưu đãi nào trong nhóm này.",
+    "filters": {
+      "all": "Tất cả ưu đãi",
+      "food": "Cà phê & Ăn uống",
+      "study": "In ấn & Học tập"
+    },
+    "filtersLabel": "Lọc ưu đãi",
+    "metadataDescription": "Sử dụng điểm tích lũy từ chia sẻ tài liệu và tham gia sự kiện để đổi voucher quanh trường.",
+    "metadataTitle": "Đổi quà & Ưu đãi UniPoints | UniNexus",
+    "mobileTitle": "Đổi quà & Ưu đãi",
+    "redeemUnavailable": "Đổi quà chưa được kết nối.",
+    "redeemedTitle": "Ưu đãi đã đổi",
+    "subtitle": "Sử dụng điểm tích lũy từ chia sẻ tài liệu và tham gia sự kiện để đổi voucher quanh trường.",
+    "title": "Đổi quà & Ưu đãi UniPoints"
+  },
+  "schedule": {
+    "addReminder": "Thêm nhắc nhở",
+    "addReminderMobile": "Nhắc nhở",
+    "context": {
+      "downloadIcs": "Tải lịch học (.ics)",
+      "emailReminder": "Thông báo hạn nộp qua email",
+      "googleCalendar": "Đồng bộ Google Calendar",
+      "summaryTitle": "Tổng quan tuần 15",
+      "syncDescription": "Nhận thông báo trước 24 giờ cho hạn nộp bài tập và 30 phút trước giờ lên lớp.",
+      "syncTitle": "Đồng bộ & Nhắc nhở"
+    },
+    "contextToggle": "Bảng ngữ cảnh",
+    "deadlineList": "Danh sách hạn nộp",
+    "deadlinesCount": "4 đầu việc",
+    "deadlinesTitle": "Hạn nộp bài tập & Lịch thi sắp tới",
+    "downloadUnavailable": "Tải lịch học chưa được kết nối.",
+    "metadataDescription": "Thời khóa biểu học kỳ, lịch thi giữa kỳ và hạn nộp bài tập theo từng học phần.",
+    "metadataTitle": "Lịch học & Hạn nộp | UniNexus",
+    "mobileDeadlinesTitle": "Hạn nộp bài tập tuần này",
+    "mobileToday": "Lịch hôm nay",
+    "nextWeek": "Tuần sau",
+    "prevWeek": "Tuần trước",
+    "reminderUnavailable": "Thêm nhắc nhở chưa được kết nối.",
+    "subtitle": "Thời khóa biểu học kỳ I (2026–2027), lịch thi giữa kỳ và hạn nộp bài tập theo từng học phần.",
+    "syncUnavailable": "Đồng bộ lịch chưa được kết nối.",
+    "tags": {
+      "club": "CLB",
+      "lab": "Thực hành"
+    },
+    "title": "Lịch học & Hạn nộp",
+    "urgent": "Gấp",
+    "weekLabel": "Tuần 15",
+    "weekRangeLabel": "Tuần hiện tại"
+  },
+  "search": {
+    "categoriesLabel": "Lọc kết quả",
+    "commandsClose": "ESC Đóng bảng lệnh",
+    "commandsFooter": "↑↓ Di chuyển • ↵ Mở nhanh",
+    "commandsHint": "Nhấn ⌘K để bật ở mọi trang",
+    "commandsTitle": "Bảng lệnh nhanh toàn hệ thống",
+    "empty": "Không tìm thấy kết quả phù hợp. Thử từ khóa khác hoặc mở Trợ lý AI Học tập.",
+    "metadataDescription": "Tìm tài liệu, giáo trình, nhóm học và mentor trên toàn hệ thống UniNexus.",
+    "metadataTitle": "Tìm kiếm Toàn hệ thống | UniNexus",
+    "placeholder": "Tìm tài liệu, giáo trình, nhóm học, mentor...",
+    "recentTitle": "Tìm kiếm gần đây",
+    "resultsCount": "Tìm thấy {count} kết quả phù hợp trên toàn hệ thống",
+    "resultsFor": "Kết quả cho “{query}”",
+    "resultsLabel": "Kết quả tìm kiếm",
+    "submit": "Tìm",
+    "title": "Tìm kiếm Toàn hệ thống",
+    "trendingTitle": "Xu hướng trong trường"
+  },
+  "states": {
+    "backFeed": "Về Bảng tin",
+    "badge": "UI Kit States",
+    "create": "Tạo mới",
+    "description": "Bộ mẫu Loading Skeleton, Trạng thái trống (Empty State) và Báo lỗi / 404 dùng chung cho toàn bộ phân hệ.",
+    "emptyAction": "Xóa bộ lọc",
+    "emptyDescription": "Thử rút gọn từ khóa tìm kiếm, đặt lại bộ lọc học phần hoặc đăng câu hỏi mới để cộng đồng hỗ trợ bạn.",
+    "emptyLabel": "Không tìm thấy kết quả",
+    "emptySecondaryAction": "Đăng bài hỏi ngay",
+    "emptyTitle": "Không tìm thấy tài liệu hoặc bài viết phù hợp",
+    "errorDescription": "Kết nối máy chủ bị gián đoạn hoặc phiên AI đã quá thời gian chờ. Vui lòng thử lại.",
+    "errorTitle": "Không thể tải dữ liệu",
+    "homeAction": "Quay lại trang chủ",
+    "loadingDemoLink": "Xem trang đang tải",
+    "loadingDemoTitle": "Trạng thái Đang tải trang",
+    "loadingFeedLabel": "Đang tải bài viết",
+    "loadingLabel": "Đang tải nội dung",
+    "loadingResourcesLabel": "Đang tải học liệu",
+    "metadataDescription": "Bộ mẫu Loading Skeleton, Empty State và báo lỗi dùng chung cho toàn bộ phân hệ UniNexus.",
+    "metadataTitle": "Trạng thái Hệ thống | UniNexus",
+    "notFoundCode": "404",
+    "notFoundDescription": "Liên kết có thể đã bị xóa bởi tác giả hoặc bạn chưa có quyền truy cập vào nhóm học phần này.",
+    "notFoundTitle": "Trang hoặc tài liệu không tồn tại",
+    "retry": "Thử lại ngay",
+    "sectionEmpty": "2. Trạng thái Trống (Empty State)",
+    "sectionEmptyNote": "Zero Results",
+    "sectionError": "3. Trạng thái Lỗi & Không tìm thấy trang",
+    "sectionErrorNote": "Error Boundary / 404",
+    "sectionLoading": "1. Trạng thái Đang tải (Skeleton Loading)",
+    "sectionLoadingNote": "Suspense Fallback",
+    "title": "Trạng thái Hệ thống chuẩn"
+  },
+  "support": {
+    "allTopics": "Tất cả chủ đề",
+    "badgeResponse": "Phản hồi TB: < 2 giờ",
+    "badgeSupport": "Hỗ trợ sinh viên 24/7",
+    "contact": "Kênh hỗ trợ trực tiếp: T2–T7 (08:00–21:00) • Email: hotro@uninexus.edu.vn",
+    "faqTitle": "Câu hỏi thường gặp",
+    "formDetailLabel": "Mô tả chi tiết",
+    "formPlaceholder": "Mô tả vấn đề bạn gặp phải...",
+    "formSubmit": "Gửi yêu cầu",
+    "formTitle": "Gửi yêu cầu hỗ trợ",
+    "formTopicLabel": "Chủ đề cần hỗ trợ",
+    "metadataDescription": "Giải đáp câu hỏi thường gặp về xác thực sinh viên, UniPoints và an toàn giao dịch nội bộ.",
+    "metadataTitle": "Trung tâm Trợ giúp & Hỗ trợ | UniNexus",
+    "mobileContact": "Liên hệ Ban quản trị",
+    "mobileResponse": "Phản hồi < 2h",
+    "mobileSubmit": "Gửi yêu cầu hỗ trợ",
+    "mobileTitle": "Trợ giúp & Hỗ trợ",
+    "statusTitle": "Trạng thái hệ thống",
+    "submitted": "Gửi yêu cầu hỗ trợ chưa được kết nối.",
+    "subtitle": "Giải đáp các câu hỏi thường gặp về xác thực sinh viên, quy đổi UniPoints và an toàn giao dịch nội bộ.",
+    "title": "Trung tâm Trợ giúp & Hỗ trợ",
+    "topicsFilters": [
+      "Tất cả chủ đề",
+      "Xác thực SV",
+      "UniPoints",
+      "Chợ Giáo trình"
+    ],
+    "topicsLabel": "Chủ đề hỗ trợ"
+  },
+  "theme": {
+    "switchToDark": "Chuyển sang chế độ tối",
+    "switchToLight": "Chuyển sang chế độ sáng"
+  },
+  "unipoints": {
+    "action": "Đổi ưu đãi",
+    "balanceLabel": "Số dư hiện tại",
+    "context": {
+      "earnTitle": "Cách tích điểm nhanh",
+      "vouchersTitle": "Voucher đang có ({count})"
+    },
+    "historyTitle": "Lịch sử điểm gần đây",
+    "metadataDescription": "Theo dõi số dư UniPoints, lịch sử tích điểm và đổi ưu đãi quanh trường.",
+    "metadataTitle": "Ví UniPoints | UniNexus",
+    "mobileAction": "Đổi quà",
+    "mobileOffersTitle": "Ưu đãi đổi ngay",
+    "mobileStatsLabel": "Thống kê điểm",
+    "mobileTitle": "Số dư UniPoints",
+    "offersTitle": "Ưu đãi có thể đổi ngay",
+    "redeemUnavailable": "Đổi ưu đãi chưa được kết nối.",
+    "subtitle": "Theo dõi số dư UniPoints, lịch sử tích điểm và đổi ưu đãi quanh trường.",
+    "tabs": {
+      "all": "Tất cả",
+      "earn": "Nhận điểm",
+      "spend": "Đã đổi"
+    },
+    "tabsLabel": "Lọc lịch sử điểm",
+    "title": "Ví UniPoints"
+  },
+  "verify": {
+    "autoTime": "Thời gian duyệt tự động: ~2 phút",
+    "autoTimeShort": "~2 phút",
+    "back": "Quay lại Đăng nhập",
+    "brandLabel": "Xác thực sinh viên chính thức",
+    "description": "Hoàn tất xác minh để mở khóa Chợ Giáo trình, Ghép nhóm & Mentor và nhận huy hiệu sinh viên chính thức.",
+    "fields": {
+      "cardImage": "Ảnh mặt trước Thẻ Sinh viên",
+      "email": "Email trường đã liên kết",
+      "program": "Khóa & Ngành học",
+      "school": "Trường / Đơn vị đào tạo",
+      "studentId": "Mã số sinh viên (MSSV)"
+    },
+    "metadataDescription": "Hoàn tất xác minh để mở khóa Chợ Giáo trình, Ghép nhóm & Mentor và nhận huy hiệu sinh viên chính thức.",
+    "metadataTitle": "Xác thực Thẻ Sinh viên | UniNexus",
+    "mobile": {
+      "capture": "Chạm để chụp ảnh thẻ",
+      "checklist": [
+        "Ảnh rõ nét, không bị chói sáng",
+        "Hiển thị đầy đủ MSSV và họ tên",
+        "Thẻ còn thời hạn sử dụng"
+      ],
+      "description": "Đặt thẻ trên mặt phẳng đủ sáng để hệ thống đối chiếu MSSV tự động.",
+      "library": "Hoặc chọn từ thư viện",
+      "privacy": "Dữ liệu thẻ được mã hóa và không hiển thị công khai trên UniNexus.",
+      "submit": "Gửi yêu cầu xác thực",
+      "title": "Chụp ảnh Thẻ Sinh viên"
+    },
+    "mobileTitle": "Xác thực thẻ SV",
+    "preview": {
+      "badge": "Huy hiệu sinh viên",
+      "privacy": "Ảnh thẻ sinh viên chỉ dùng để đối chiếu MSSV và được mã hóa an toàn, tuyệt đối không hiển thị công khai trên hồ sơ.",
+      "programPrefix": "Sinh viên",
+      "rights": [
+        "Đăng bán và trao đổi giáo trình nội bộ",
+        "Kết nối nhóm đồ án & đặt lịch Mentor",
+        "Nhận +100 UniPoints thưởng kích hoạt"
+      ],
+      "rightsTitle": "Quyền lợi sau khi xác thực",
+      "studentIdLabel": "MSSV:",
+      "title": "Xem trước hồ sơ hiển thị"
+    },
+    "stepMobile": "Bước 2/3: Tải ảnh thẻ sinh viên",
+    "steps": [
+      "1. Email & MSSV",
+      "2. Ảnh thẻ sinh viên",
+      "3. Kích hoạt huy hiệu"
+    ],
+    "stepsLabel": "Các bước xác thực",
+    "submit": "Gửi hồ sơ xác thực",
+    "title": "Xác thực Thẻ Sinh viên",
+    "unavailable": "Hồ sơ xác thực chưa được kết nối.",
+    "upload": {
+      "choose": "Chọn ảnh từ máy",
+      "desktopHint": "Hỗ trợ JPG, PNG tối đa 5MB • Hiển thị rõ ảnh và mã số sinh viên",
+      "desktopTitle": "Kéo thả ảnh thẻ vào đây hoặc chọn tệp"
     }
   }
 }

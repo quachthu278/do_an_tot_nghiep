@@ -123,6 +123,18 @@ router.get("/market", (req, res) => {
   });
 });
 
+router.get("/market/history", (req, res) => {
+  res.render("pages/market-history", {
+    title: t.marketHistory.metadataTitle,
+    description: t.marketHistory.metadataDescription,
+    activeNav: "market",
+    backLink: { href: "/portal/market", label: t.marketHistory.back },
+    pageTitle: t.marketHistory.title,
+    mobilePageTitle: t.marketHistory.mobileTitle,
+    history: mock.MARKET_HISTORY,
+  });
+});
+
 router.get("/market/:listingId", (req, res, next) => {
   const listing = mock.MARKET_LISTINGS.find(
     (item) => item.id === req.params.listingId,
@@ -173,6 +185,34 @@ router.get("/mentor", (req, res) => {
   });
 });
 
+router.get("/mentor/booking/:mentorId", (req, res, next) => {
+  if (req.params.mentorId !== mock.MENTOR_BOOKING.mentorId) {
+    return next();
+  }
+
+  return res.render("pages/mentor-booking", {
+    title: t.mentorBooking.metadataTitle,
+    description: t.mentorBooking.metadataDescription,
+    activeNav: "mentor",
+    backLink: { href: "/portal/mentor", label: t.mentorBooking.back },
+    pageTitle: t.mentorBooking.title,
+    mobilePageTitle: t.mentorBooking.mobileTitle,
+    contextToggleLabel: t.mentorBooking.contextToggle,
+    booking: mock.MENTOR_BOOKING,
+  });
+});
+
+router.post("/mentor/booking/:mentorId", (req, res, next) => {
+  if (req.params.mentorId !== mock.MENTOR_BOOKING.mentorId) {
+    return next();
+  }
+
+  return sendResult(req, res, {
+    message: t.mentorBooking.unavailable,
+    redirectTo: `/portal/mentor/booking/${req.params.mentorId}`,
+  });
+});
+
 router.get("/mentor/:listingId", (req, res, next) => {
   if (req.params.listingId !== mock.MENTOR_TEAM_DETAIL.listingId) {
     return next();
@@ -186,6 +226,350 @@ router.get("/mentor/:listingId", (req, res, next) => {
     pageTitle: t.mentorDetail.title,
     mobilePageTitle: t.mentorDetail.mobileTitle,
     team: mock.MENTOR_TEAM_DETAIL,
+  });
+});
+
+router.get("/schedule", (req, res) => {
+  res.render("pages/schedule", {
+    title: t.schedule.metadataTitle,
+    description: t.schedule.metadataDescription,
+    activeNav: "schedule",
+    contextToggleLabel: t.schedule.contextToggle,
+    action: {
+      kind: "button",
+      label: t.schedule.addReminder,
+      icon: "clock",
+      notice: t.schedule.reminderUnavailable,
+    },
+    schedule: mock.SCHEDULE,
+  });
+});
+
+router.get("/projects", (req, res) => {
+  res.render("pages/projects", {
+    title: t.projects.metadataTitle,
+    description: t.projects.metadataDescription,
+    activeNav: "projects",
+    searchPlaceholder: t.projects.searchPlaceholder,
+    action: {
+      kind: "button",
+      label: t.projects.addTask,
+      icon: "plus",
+      notice: t.projects.taskUnavailable,
+    },
+    project: mock.PROJECTS,
+  });
+});
+
+router.get("/projects/:projectId", (req, res, next) => {
+  if (req.params.projectId !== mock.PROJECT_DETAIL.id) {
+    return next();
+  }
+
+  return res.render("pages/project-detail", {
+    title: t.projectDetail.metadataTitle,
+    description: t.projectDetail.metadataDescription,
+    activeNav: "projects",
+    backLink: { href: "/portal/projects", label: t.projectDetail.back },
+    pageTitle: t.projectDetail.title,
+    mobilePageTitle: t.projectDetail.mobileTitle,
+    action: {
+      kind: "button",
+      label: t.projectDetail.addTask,
+      icon: "plus",
+      notice: t.projectDetail.unavailable,
+    },
+    project: mock.PROJECT_DETAIL,
+  });
+});
+
+router.get("/places", (req, res) => {
+  const areas = [
+    { id: "all", label: t.places.filters.all },
+    { id: "xuan-thuy", label: t.places.context.areas[0] },
+    { id: "my-dinh", label: t.places.context.areas[1] },
+    { id: "me-tri", label: t.places.context.areas[2] },
+  ];
+  const requestedArea =
+    typeof req.query.area === "string" &&
+    areas.some((area) => area.id === req.query.area && area.id !== "all")
+      ? req.query.area
+      : "all";
+  const places =
+    requestedArea === "all"
+      ? mock.PLACES
+      : mock.PLACES.filter((place) => place.area === requestedArea);
+
+  res.render("pages/places", {
+    title: t.places.metadataTitle,
+    description: t.places.metadataDescription,
+    activeNav: "places",
+    searchPlaceholder: t.places.searchPlaceholder,
+    action: {
+      kind: "button",
+      label: t.places.action,
+      icon: "edit",
+      notice: t.places.reviewUnavailable,
+    },
+    places,
+    areas,
+    activeArea: requestedArea,
+  });
+});
+
+router.get("/places/:placeId", (req, res, next) => {
+  const place = mock.PLACES.find((item) => item.id === req.params.placeId);
+  const detail = mock.PLACE_DETAILS[req.params.placeId];
+
+  if (!place || !detail) {
+    return next();
+  }
+
+  return res.render("pages/place-detail", {
+    title: t.placeDetail.metadataTitle,
+    description: t.placeDetail.metadataDescription,
+    activeNav: "places",
+    backLink: { href: "/portal/places", label: t.placeDetail.back },
+    pageTitle: t.placeDetail.title,
+    mobilePageTitle: t.placeDetail.mobileTitle,
+    action: {
+      kind: "button",
+      label: t.placeDetail.action,
+      icon: "edit",
+      notice: t.placeDetail.reviewUnavailable,
+    },
+    place,
+    detail,
+  });
+});
+
+router.get("/events", (req, res) => {
+  res.render("pages/events", {
+    title: t.events.metadataTitle,
+    description: t.events.metadataDescription,
+    activeNav: "events",
+    searchPlaceholder: t.events.searchPlaceholder,
+    action: {
+      kind: "button",
+      label: t.events.action,
+      icon: "megaphone",
+      notice: t.portal.unavailable.replace("{action}", t.events.action),
+    },
+    data: mock.EVENTS,
+  });
+});
+
+router.get("/events/:eventId", (req, res, next) => {
+  if (req.params.eventId !== mock.EVENT_DETAIL.eventId) {
+    return next();
+  }
+
+  return res.render("pages/event-detail", {
+    title: t.eventDetail.metadataTitle,
+    description: t.eventDetail.metadataDescription,
+    activeNav: "events",
+    backLink: { href: "/portal/events", label: t.eventDetail.back },
+    pageTitle: t.eventDetail.title,
+    mobilePageTitle: t.eventDetail.mobileTitle,
+    action: {
+      kind: "button",
+      label: t.eventDetail.share,
+      icon: "share",
+      notice: t.eventDetail.shared,
+    },
+    event: mock.EVENT_DETAIL,
+  });
+});
+
+router.post("/events/:eventId/register", (req, res, next) => {
+  if (req.params.eventId !== mock.EVENT_DETAIL.eventId) {
+    return next();
+  }
+
+  return sendResult(req, res, {
+    message: t.eventDetail.registerUnavailable,
+    redirectTo: `/portal/events/${req.params.eventId}`,
+  });
+});
+
+router.get("/careers/:jobId", (req, res, next) => {
+  if (req.params.jobId !== mock.JOB_DETAIL.jobId) {
+    return next();
+  }
+
+  return res.render("pages/job-detail", {
+    title: t.jobDetail.metadataTitle,
+    description: t.jobDetail.metadataDescription,
+    activeNav: "events",
+    backLink: { href: "/portal/events", label: t.jobDetail.back },
+    pageTitle: t.jobDetail.title,
+    mobilePageTitle: t.jobDetail.mobileTitle,
+    action: {
+      kind: "button",
+      label: t.jobDetail.save,
+      icon: "bookmark",
+      variant: "secondary",
+      toggle: true,
+      pressed: false,
+      labelOn: t.jobDetail.saved,
+      labelOff: t.jobDetail.save,
+    },
+    job: mock.JOB_DETAIL,
+  });
+});
+
+router.post("/careers/:jobId/apply", (req, res, next) => {
+  if (req.params.jobId !== mock.JOB_DETAIL.jobId) {
+    return next();
+  }
+
+  return sendResult(req, res, {
+    message: t.jobDetail.submitted,
+    redirectTo: `/portal/careers/${req.params.jobId}`,
+  });
+});
+
+router.get("/unipoints", (req, res) => {
+  res.render("pages/unipoints", {
+    title: t.unipoints.metadataTitle,
+    description: t.unipoints.metadataDescription,
+    activeNav: "unipoints",
+    searchPlaceholder: t.search.placeholder,
+    action: {
+      kind: "link",
+      label: t.unipoints.action,
+      icon: "award",
+      href: "/portal/unipoints/rewards",
+    },
+    points: mock.UNIPOINTS,
+  });
+});
+
+router.get("/unipoints/rewards", (req, res) => {
+  res.render("pages/rewards", {
+    title: t.rewards.metadataTitle,
+    description: t.rewards.metadataDescription,
+    activeNav: "unipoints",
+    backLink: { href: "/portal/unipoints", label: t.rewards.back },
+    pageTitle: t.rewards.title,
+    mobilePageTitle: t.rewards.mobileTitle,
+    rewards: mock.REWARDS,
+  });
+});
+
+router.get("/library", (req, res) => {
+  res.render("pages/library", {
+    title: t.library.metadataTitle,
+    description: t.library.metadataDescription,
+    activeNav: "library",
+    searchPlaceholder: t.library.searchPlaceholder,
+    library: mock.LIBRARY,
+  });
+});
+
+router.get("/support", (req, res) => {
+  res.render("pages/support", {
+    title: t.support.metadataTitle,
+    description: t.support.metadataDescription,
+    activeNav: "support",
+    searchPlaceholder: t.search.placeholder,
+    support: mock.SUPPORT,
+  });
+});
+
+router.post("/support", (req, res) => {
+  sendResult(req, res, {
+    message: t.support.submitted,
+    redirectTo: "/portal/support",
+  });
+});
+
+router.get("/search", (req, res) => {
+  const query =
+    typeof req.query.q === "string" && req.query.q.trim()
+      ? req.query.q.trim()
+      : mock.SEARCH.defaultQuery;
+
+  res.render("pages/search", {
+    title: t.search.metadataTitle,
+    description: t.search.metadataDescription,
+    activeNav: "search",
+    searchPlaceholder: t.search.placeholder,
+    query,
+    results: mock.SEARCH,
+  });
+});
+
+router.get("/states", (req, res) => {
+  res.render("pages/states", {
+    title: t.states.metadataTitle,
+    description: t.states.metadataDescription,
+    activeNav: "states",
+    searchPlaceholder: t.search.placeholder,
+    action: {
+      kind: "button",
+      label: t.states.create,
+      icon: "plus",
+      notice: t.portal.unavailable.replace("{action}", t.states.create),
+    },
+  });
+});
+
+router.get("/loading", (req, res) => {
+  res.render("pages/loading", {
+    title: t.loading.metadataTitle,
+    description: t.loading.metadataDescription,
+  });
+});
+
+router.get("/admin/moderation", (req, res) => {
+  res.render("pages/moderation", {
+    title: t.moderation.metadataTitle,
+    description: t.moderation.metadataDescription,
+    moderation: mock.MODERATION,
+  });
+});
+
+router.get("/ai", (req, res) => {
+  res.redirect("/portal/ai/study");
+});
+
+router.get("/ai/study", (req, res) => {
+  res.render("pages/ai-study", {
+    title: t.aiStudy.metadataTitle,
+    description: t.aiStudy.metadataDescription,
+    activeNav: "ai",
+    searchPlaceholder: t.search.placeholder,
+    action: {
+      kind: "button",
+      label: t.aiStudy.uploadAction,
+      icon: "cloud-upload",
+      notice: t.aiStudy.uploaded,
+    },
+    study: mock.AI_STUDY,
+  });
+});
+
+router.post("/ai/study", (req, res) => {
+  sendResult(req, res, {
+    message: t.aiStudy.unavailable,
+    redirectTo: "/portal/ai/study",
+  });
+});
+
+router.get("/ai/writing", (req, res) => {
+  res.render("pages/ai-writing", {
+    title: t.aiWriting.metadataTitle,
+    description: t.aiWriting.metadataDescription,
+    activeNav: "ai",
+    searchPlaceholder: t.search.placeholder,
+    action: {
+      kind: "button",
+      label: t.aiWriting.action,
+      icon: "sparkles",
+      notice: t.aiWriting.unavailable,
+    },
+    writing: mock.AI_WRITING,
   });
 });
 

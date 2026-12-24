@@ -1,0 +1,46 @@
+<%- include("../partials/portal-top") %>
+<%
+  var contextHtml = include("../partials/context-library", { folders: library.folders });
+  var filters = [{ id: "all", label: t.library.all + " (" + library.docs.length + ")" }].concat(library.courseFilters);
+%>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex flex-col gap-gutter-xs">
+    <h1 class="font-headline text-headline-md text-on-surface lg:text-headline-lg"><span class="hidden lg:inline"><%= t.library.title %></span><span class="lg:hidden"><%= t.library.mobileTitle %></span></h1>
+    <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.library.subtitle %></p>
+  </header>
+
+  <div role="group" aria-label="<%= t.library.filtersLabel %>" class="flex items-center gap-gutter-sm overflow-x-auto pb-1" data-filter-group="library">
+    <% filters.forEach(function (filter, index) { %>
+      <button type="button" aria-pressed="<%= index === 0 ? 'true' : 'false' %>" data-filter-value="<%= filter.id %>" class="shrink-0 rounded-full px-gutter-md py-1.5 font-label text-label-md motion-state-change <%= index === 0 ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>"><%= filter.label %></button>
+    <% }); %>
+  </div>
+
+  <div class="flex flex-col gap-gutter-sm" data-filter-list="library">
+    <% library.docs.forEach(function (doc) { %>
+      <article data-filter-item data-category="<%= doc.course %>" class="flex flex-wrap items-center justify-between gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+        <div class="flex min-w-0 flex-1 items-start gap-gutter-sm">
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary text-on-primary"><%- icon(doc.icon, "h-5 w-5") %></span>
+          <div class="min-w-0">
+            <p class="font-mono text-mono-sm text-on-surface-variant"><%= doc.meta %></p>
+            <h2 class="mt-0.5 text-balance font-headline text-title-md text-on-surface lg:text-title-lg">
+              <% if (doc.href) { %>
+                <a href="<%= doc.href %>" class="motion-state-change hover:text-primary"><%= doc.title %></a>
+              <% } else { %>
+                <button type="button" data-notice="<%= t.library.downloadUnavailable %>" class="text-left motion-state-change hover:text-primary"><%= doc.title %></button>
+              <% } %>
+            </h2>
+            <p class="mt-0.5 font-body text-label-md text-on-surface-variant"><%= doc.source %></p>
+          </div>
+        </div>
+        <div class="flex shrink-0 items-center gap-gutter-xs">
+          <button type="button" data-notice="<%= t.library.downloadUnavailable %>" aria-label="<%= t.library.download %>" class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface motion-state-change hover:bg-surface-container"><%- icon("download", "h-[18px] w-[18px]") %></button>
+          <button type="button" data-toggle-pressed aria-pressed="true" aria-label="<%= t.library.remove %>" data-active-class="text-primary" data-idle-class="text-on-surface-variant" class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest text-primary motion-state-change hover:bg-surface-container"><%- icon("bookmark", "h-[18px] w-[18px]") %></button>
+        </div>
+      </article>
+    <% }); %>
+    <p data-filter-empty="library" hidden class="rounded-lg border border-dashed border-outline-variant bg-surface-container-lowest p-gutter-lg text-center font-body text-body-md text-on-surface-variant"><%= t.library.empty %></p>
+  </div>
+
+  <div class="lg:hidden"><%- contextHtml %></div>
+</div>
+<%- include("../partials/portal-bottom", { contextHtml: contextHtml }) %>

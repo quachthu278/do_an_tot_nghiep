@@ -1,0 +1,31 @@
+<div class="flex flex-col gap-gutter-md">
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.aiWriting.context.title %></h2>
+      <span class="rounded-full bg-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-on-secondary-container"><%= writing.overallBand %></span>
+    </div>
+    <ul class="m-0 mt-gutter-md flex list-none flex-col gap-gutter-md p-0">
+      <% writing.scores.forEach(function (score) { %>
+        <li>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface"><%= score.label %></span>
+            <span class="font-mono text-mono-sm tabular-nums text-on-surface-variant"><%= score.value %></span>
+          </div>
+          <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-surface-container">
+            <div class="h-full rounded-full bg-primary" style="width: <%= score.percent %>%"></div>
+          </div>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+    <h2 class="font-headline text-title-md text-on-surface"><%= t.aiWriting.context.upgradeTitle %></h2>
+    <blockquote class="m-0 mt-gutter-sm rounded-md border border-secondary/40 bg-secondary-container/40 p-gutter-sm font-body text-body-md italic text-on-surface">
+      <%= writing.upgradeText %>
+    </blockquote>
+    <button type="button" data-notice="<%= t.aiWriting.copied %>" class="mt-gutter-sm inline-flex items-center gap-1.5 rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-primary motion-state-change hover:bg-surface-container">
+      <%- icon("copy", "h-4 w-4") %><%= t.aiWriting.context.copy %>
+    </button>
+  </section>
+</div>

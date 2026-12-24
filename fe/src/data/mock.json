@@ -16,19 +16,316 @@
     }
   ],
   "ACCOUNT_SESSION": "Chrome trên Windows • Khu vực Hà Nội • Đang hoạt động",
+  "AI_STUDY": {
+    "answerIntro": "Theo giáo trình Hệ điều hành, Deadlock chỉ xảy ra khi đồng thời tồn tại đủ 4 điều kiện Coffman sau:",
+    "conditions": [
+      {
+        "term": "Mutual Exclusion",
+        "rest": "Tài nguyên không thể chia sẻ đồng thời cho nhiều tiến trình."
+      },
+      {
+        "term": "Hold and Wait",
+        "rest": "Tiến trình đang giữ ít nhất một tài nguyên và tiếp tục chờ tài nguyên khác."
+      },
+      {
+        "term": "No Preemption",
+        "rest": "Tài nguyên chỉ được giải phóng tự nguyện sau khi tiến trình hoàn tất."
+      },
+      {
+        "term": "Circular Wait",
+        "rest": "Tồn tại chu trình khép kín các tiến trình chờ lẫn nhau."
+      }
+    ],
+    "course": "INT2214",
+    "documents": [
+      {
+        "id": "doc-deadlock",
+        "name": "Slide_Chuong3_Deadlock.pdf",
+        "meta": "32 trang",
+        "state": "selected"
+      },
+      {
+        "id": "doc-outline",
+        "name": "De_Cuong_INT2214.docx",
+        "meta": "12 trang",
+        "state": "reference"
+      }
+    ],
+    "mobileSource": "Slide_Chuong3_Deadlock.pdf • Tr. 14–18",
+    "question": "Giải thích 4 điều kiện cần để xảy ra Deadlock trong Chương 3 và cách phòng tránh ở điều kiện Hold and Wait?",
+    "remedy": "Để phá vỡ Hold and Wait, hệ thống yêu cầu tiến trình xin toàn bộ tài nguyên ngay từ đầu hoặc phải trả lại toàn bộ tài nguyên đang giữ trước khi yêu cầu thêm (Slide trang 18).",
+    "sessions": [
+      {
+        "id": "session-deadlock",
+        "title": "Ôn tập Deadlock & Banker",
+        "meta": "INT2214 • Hôm nay"
+      },
+      {
+        "id": "session-calc",
+        "title": "Giải tích 2 — Tích phân bội",
+        "meta": "MAT1094 • 2 ngày trước"
+      }
+    ],
+    "source": "Nguồn: Slide Chương 3 • Tr. 14–18",
+    "suggestions": [
+      "So sánh Deadlock và Livelock",
+      "Ví dụ thuật toán Banker",
+      "Tạo Flashcard ôn thi"
+    ]
+  },
+  "AI_WRITING": {
+    "band": {
+      "current": "Band 7.2",
+      "points": [
+        {
+          "d": "T2",
+          "v": 6.5
+        },
+        {
+          "d": "T3",
+          "v": 6.5
+        },
+        {
+          "d": "T4",
+          "v": 7
+        },
+        {
+          "d": "T5",
+          "v": 7
+        },
+        {
+          "d": "T6",
+          "v": 7.5
+        },
+        {
+          "d": "T7",
+          "v": 7.5
+        },
+        {
+          "d": "CN",
+          "v": 7.5
+        }
+      ],
+      "sub": "9 bài đã chấm",
+      "title": "Tiến độ điểm Band Writing"
+    },
+    "errors": [
+      {
+        "id": "err-subject-verb",
+        "icon": "info",
+        "kind": "Lỗi ngữ pháp • Hòa hợp chủ vị",
+        "from": "\"many universities has\"",
+        "to": "Đổi thành \"many universities have\"",
+        "mobileKind": "Ngữ pháp",
+        "mobileText": "\"has adopted\" → \"have adopted\""
+      },
+      {
+        "id": "err-vocab",
+        "icon": "sparkles",
+        "kind": "Nâng cấp từ vựng học thuật",
+        "from": "\"big flexibility\"",
+        "to": "Nên dùng \"unprecedented flexibility\" hoặc \"considerable autonomy\"",
+        "mobileKind": "Từ vựng",
+        "mobileText": "\"big flexibility\" → \"unprecedented flexibility\""
+      },
+      {
+        "id": "err-gerund",
+        "icon": "check",
+        "kind": "Lỗi chia động từ • Danh động từ",
+        "from": "\"the lack ... make\"",
+        "to": "Chủ ngữ số ít \"the lack\" đi với \"makes\""
+      }
+    ],
+    "essayBody": "many universities has adopted digital learning platforms to deliver lectures remotely. On the one hand, online courses offer",
+    "essayHighlight": "big flexibility",
+    "essayLead": "In recent years,",
+    "essayNote": "3 điểm cần cải thiện",
+    "essayTail": "for students who live far from campus or work part-time. On the other hand, the lack of face-to-face interaction make students feel isolated during group projects.",
+    "essayTitle": "Bài làm & Phân tích lỗi AI",
+    "mobileEssay": "\"In recent years, many universities has adopted online platforms offering big flexibility for students.\"",
+    "overallBand": "Band 7.5",
+    "prompt": "Some universities offer online courses as an alternative to classes delivered on campus. Discuss the advantages and disadvantages of this trend.",
+    "scores": [
+      {
+        "label": "Task Response",
+        "mobileLabel": "Task",
+        "value": "7.5",
+        "percent": 75
+      },
+      {
+        "label": "Coherence & Cohesion",
+        "mobileLabel": "Coherence",
+        "value": "7.5",
+        "percent": 75
+      },
+      {
+        "label": "Lexical Resource",
+        "mobileLabel": "Lexical",
+        "value": "7.0",
+        "percent": 70
+      },
+      {
+        "label": "Grammar Accuracy",
+        "mobileLabel": "Grammar",
+        "value": "7.5",
+        "percent": 75
+      }
+    ],
+    "taskLabel": "IELTS Task 2",
+    "topicLabel": "Chủ đề: Giáo dục số",
+    "upgradeText": "\"In recent years, numerous higher education institutions have integrated virtual learning environments, offering unprecedented flexibility for commuting students.\"",
+    "vocab": {
+      "count": "118 từ",
+      "days": [
+        {
+          "d": "T2",
+          "v": 12
+        },
+        {
+          "d": "T3",
+          "v": 18
+        },
+        {
+          "d": "T4",
+          "v": 15
+        },
+        {
+          "d": "T5",
+          "v": 24
+        },
+        {
+          "d": "T6",
+          "v": 16
+        },
+        {
+          "d": "T7",
+          "v": 20
+        },
+        {
+          "d": "CN",
+          "v": 13
+        }
+      ],
+      "delta": "+15% tuần",
+      "title": "Từ vựng học thuật theo ngày"
+    },
+    "wordCount": "268 / 250 từ"
+  },
   "CURRENT_USER": {
-    "name": "Trần Quốc Bảo",
     "avatar": "/images/users/tran-quoc-bao.png",
+    "bio": "Sinh viên năm 3 chuyên ngành Hệ thống thông tin, tập trung vào Next.js App Router, TypeScript và thiết kế giao diện sản phẩm.",
     "meta": "K67 CNTT • 1.240 pts",
+    "mobileProgram": "K67 CNTT",
+    "name": "Trần Quốc Bảo",
     "points": "1.240",
     "program": "K67 Công nghệ thông tin",
-    "mobileProgram": "K67 CNTT",
-    "bio": "Sinh viên năm 3 chuyên ngành Hệ thống thông tin, tập trung vào Next.js App Router, TypeScript và thiết kế giao diện sản phẩm.",
     "skills": [
       "Next.js",
       "TypeScript",
       "Tailwind CSS",
       "PostgreSQL"
+    ]
+  },
+  "EVENT_DETAIL": {
+    "agenda": [
+      {
+        "time": "18:30",
+        "title": "Đón khách & Check-in mã QR UniNexus",
+        "text": "Nhận tài liệu slide và cộng +30 UniPoints vào ví cá nhân."
+      },
+      {
+        "time": "18:45",
+        "title": "Kiến trúc App Router & Server Components",
+        "text": "Cách tổ chức thư mục, streaming SSR và tối ưu bundle cho đồ án môn học."
+      },
+      {
+        "time": "19:30",
+        "title": "Thực hành Server Actions & Hỏi đáp Q&A",
+        "text": "Live coding và giải đáp thắc mắc trực tiếp từ diễn giả."
+      }
+    ],
+    "attendeeCount": "66 sinh viên đã đăng ký",
+    "attendees": [
+      {
+        "name": "Lê Hoàng Nam",
+        "avatar": "/images/users/le-hoang-nam.png"
+      },
+      {
+        "name": "Phạm Thu Hà",
+        "avatar": "/images/users/pham-thu-ha.png"
+      },
+      {
+        "name": "Sinh viên UET",
+        "initials": "SV"
+      }
+    ],
+    "club": "CLB IT UET",
+    "date": "Thứ 5, 11/12/2026 • 18:30 – 20:30",
+    "eventId": "event-nextjs",
+    "image": "/images/feed/study-group.png",
+    "imageAlt": "Workshop Next.js App Router tại Hội trường E3",
+    "location": "Hội trường E3 • ĐH Công nghệ",
+    "points": "+30 UniPoints",
+    "seats": "Còn 14/80 suất",
+    "speaker": {
+      "avatar": "/images/users/nguyen-minh-anh.png",
+      "name": "Nguyễn Minh Anh",
+      "role": "K65 KHMT • Software Engineer Intern • Chủ nhiệm CLB IT UET nhiệm kỳ 2025"
+    },
+    "title": "Workshop: Next.js App Router & Server Actions"
+  },
+  "EVENTS": {
+    "cv": {
+      "filename": "TranQuocBao_CV_FE.pdf",
+      "note": "Cập nhật 3 ngày trước"
+    },
+    "items": [
+      {
+        "id": "event-nextjs",
+        "kind": "event",
+        "tag": "Workshop CLB IT",
+        "highlight": "+30 UniPoints",
+        "title": "Workshop: Xây dựng RAG Chatbot với dữ liệu môn học",
+        "description": "Thực hành chia chunk tài liệu PDF, tạo vector index và đánh giá độ chính xác câu trả lời cùng các anh chị K65.",
+        "meta": "Thứ 7, 14/12 • 09:00 • Hội trường G2",
+        "mobileMeta": "Thứ 7, 14/12 • 09:00",
+        "actionLabel": "Đăng ký tham gia",
+        "link": "/portal/events/event-nextjs",
+        "mode": "register"
+      },
+      {
+        "id": "job-vng-intern",
+        "kind": "career",
+        "tag": "Thực tập Part-time",
+        "highlight": "Trợ cấp 5–7 triệu",
+        "title": "Frontend Intern (Next.js / TypeScript) — VNG Campus",
+        "description": "Làm việc tối thiểu 20 giờ/tuần, linh hoạt theo lịch học. Ưu tiên sinh viên năm 3–4 có dự án cá nhân hoặc đồ án web.",
+        "meta": "Hạn nộp: 28/12 • Cầu Giấy, Hà Nội",
+        "mobileMeta": "Hạn nộp: 28/12 • Cầu Giấy, Hà Nội",
+        "actionLabel": "Nộp CV nhanh",
+        "link": "/portal/careers/job-frontend-fpt",
+        "mode": "link"
+      },
+      {
+        "id": "club-uet-design",
+        "kind": "career",
+        "tag": "Tuyển thành viên",
+        "highlight": "Còn 5 ngày",
+        "title": "CLB Thiết kế Sản phẩm số (UET Design) mở đơn Ban UI/UX",
+        "description": "Cơ hội tham gia thiết kế sản phẩm thật cho sinh viên trường và được mentor 1-1 từ cựu sinh viên đang làm Product Designer.",
+        "meta": "Phỏng vấn online • Không yêu cầu kinh nghiệm",
+        "mobileMeta": "Phỏng vấn online",
+        "actionLabel": "Ứng tuyển ngay",
+        "mode": "apply"
+      }
+    ],
+    "registered": [
+      {
+        "id": "event-system-design",
+        "title": "Tech Talk: System Design",
+        "badge": "Đã giữ chỗ",
+        "meta": "Thứ 5, 19/12 • 18:30 • Phòng 301-E3"
+      }
     ]
   },
   "FEED_CLUB_ITEMS": [
@@ -64,9 +361,87 @@
     }
   ],
   "FEED_MARKET_HIGHLIGHT": {
-    "title": "Giáo trình Nhập môn AI",
     "meta": "Cổng trường • Mới 95%",
-    "price": "45.000đ"
+    "price": "45.000đ",
+    "title": "Giáo trình Nhập môn AI"
+  },
+  "FEED_POST_DETAILS": {
+    "post-dsa-study-group": {
+      "body": "Tụi mình ngồi khu vực tầng 3 thư viện để cùng giải các bài cây nhị phân tìm kiếm và đồ thị. Mang theo laptop hoặc vở ghi để thực hành trực tiếp cùng mentor bộ môn.",
+      "comments": [
+        {
+          "id": "dsa-comment-1",
+          "authorName": "Lê Hoàng Nam",
+          "avatar": "/images/users/le-hoang-nam.png",
+          "time": "1 giờ trước",
+          "text": "Cho mình đăng ký một suất nhé!"
+        },
+        {
+          "id": "dsa-comment-2",
+          "authorName": "Phạm Thu Hà",
+          "avatar": "/images/users/pham-thu-ha.png",
+          "time": "30 phút trước",
+          "text": "Hẹn các bạn thứ 7 tại tầng 3 thư viện."
+        }
+      ],
+      "likes": 42,
+      "meta": "Thư viện trường • Đăng 2 giờ trước",
+      "mobileMeta": "2 giờ trước",
+      "postId": "post-dsa-study-group",
+      "title": "Mở bàn ôn tập Cấu trúc dữ liệu & Giải thuật — Thứ 7 tuần này"
+    },
+    "post-matrix-question": {
+      "body": "Khi ma trận có trị riêng bội 2 nhưng mình tính ra số chiều không gian riêng chỉ bằng 1 thì có kết luận ngay được là không chéo hoá được không ạ?",
+      "comments": [
+        {
+          "id": "matrix-comment-1",
+          "authorName": "Phạm Thu Hà",
+          "avatar": "/images/users/pham-thu-ha.png",
+          "time": "1 giờ trước",
+          "text": "Đúng rồi em nhé: bội hình học nhỏ hơn bội đại số (1 < 2) nên ma trận không đủ 3 vector riêng độc lập tuyến tính, vì vậy không chéo hoá được."
+        },
+        {
+          "id": "matrix-comment-2",
+          "authorName": "Nguyễn Minh Anh",
+          "avatar": "/images/users/nguyen-minh-anh.png",
+          "time": "40 phút trước",
+          "text": "Mình hiểu rồi, cảm ơn chị nhiều!"
+        }
+      ],
+      "likes": 18,
+      "meta": "K67 Kỹ thuật phần mềm • Đăng 2 giờ trước",
+      "mobileMeta": "2 giờ trước",
+      "postId": "post-matrix-question",
+      "title": "Cách kiểm tra nhanh điều kiện chéo hoá ma trận vuông cấp 3?"
+    },
+    "post-os-slides": {
+      "attachment": {
+        "meta": "4.2 MB • 48 trang • 128 lượt tải",
+        "name": "Slide_HeDieuHanh_INT2214_K66.pdf"
+      },
+      "body": "Mình tổng hợp lại toàn bộ slide bài giảng kèm ghi chú phần Đồng bộ tiến trình (Semaphore, Monitor), Deadlock và Phân trang bộ nhớ ảo. Tài liệu đã lược bỏ các phần ngoài trọng tâm thi giữa kỳ để các bạn K67 ôn nhanh hơn.",
+      "comments": [
+        {
+          "id": "os-comment-1",
+          "authorName": "Lê Hoàng Nam",
+          "avatar": "/images/users/le-hoang-nam.png",
+          "time": "45 phút trước",
+          "text": "Phần ví dụ thuật toán Banker trang 22 giải thích dễ hiểu hơn slide gốc nhiều. Cảm ơn bạn nhé!"
+        },
+        {
+          "id": "os-comment-2",
+          "authorName": "Phạm Thu Hà",
+          "avatar": "/images/users/pham-thu-ha.png",
+          "time": "20 phút trước",
+          "text": "Mình vừa nạp file này vào Trợ lý AI Học tập để tạo bộ câu hỏi trắc nghiệm ôn thứ 6."
+        }
+      ],
+      "likes": 48,
+      "meta": "K66 CNTT • Đăng 2 giờ trước",
+      "mobileMeta": "2 giờ trước",
+      "postId": "post-os-slides",
+      "title": "Tổng hợp slide, ghi chú và đề mẫu Hệ điều hành (INT2214)"
+    }
   },
   "FEED_POSTS": [
     {
@@ -132,84 +507,6 @@
       "saved": false
     }
   ],
-  "FEED_POST_DETAILS": {
-    "post-os-slides": {
-      "postId": "post-os-slides",
-      "meta": "K66 CNTT • Đăng 2 giờ trước",
-      "mobileMeta": "2 giờ trước",
-      "title": "Tổng hợp slide, ghi chú và đề mẫu Hệ điều hành (INT2214)",
-      "body": "Mình tổng hợp lại toàn bộ slide bài giảng kèm ghi chú phần Đồng bộ tiến trình (Semaphore, Monitor), Deadlock và Phân trang bộ nhớ ảo. Tài liệu đã lược bỏ các phần ngoài trọng tâm thi giữa kỳ để các bạn K67 ôn nhanh hơn.",
-      "attachment": {
-        "name": "Slide_HeDieuHanh_INT2214_K66.pdf",
-        "meta": "4.2 MB • 48 trang • 128 lượt tải"
-      },
-      "likes": 48,
-      "comments": [
-        {
-          "id": "os-comment-1",
-          "authorName": "Lê Hoàng Nam",
-          "avatar": "/images/users/le-hoang-nam.png",
-          "time": "45 phút trước",
-          "text": "Phần ví dụ thuật toán Banker trang 22 giải thích dễ hiểu hơn slide gốc nhiều. Cảm ơn bạn nhé!"
-        },
-        {
-          "id": "os-comment-2",
-          "authorName": "Phạm Thu Hà",
-          "avatar": "/images/users/pham-thu-ha.png",
-          "time": "20 phút trước",
-          "text": "Mình vừa nạp file này vào Trợ lý AI Học tập để tạo bộ câu hỏi trắc nghiệm ôn thứ 6."
-        }
-      ]
-    },
-    "post-matrix-question": {
-      "postId": "post-matrix-question",
-      "meta": "K67 Kỹ thuật phần mềm • Đăng 2 giờ trước",
-      "mobileMeta": "2 giờ trước",
-      "title": "Cách kiểm tra nhanh điều kiện chéo hoá ma trận vuông cấp 3?",
-      "body": "Khi ma trận có trị riêng bội 2 nhưng mình tính ra số chiều không gian riêng chỉ bằng 1 thì có kết luận ngay được là không chéo hoá được không ạ?",
-      "likes": 18,
-      "comments": [
-        {
-          "id": "matrix-comment-1",
-          "authorName": "Phạm Thu Hà",
-          "avatar": "/images/users/pham-thu-ha.png",
-          "time": "1 giờ trước",
-          "text": "Đúng rồi em nhé: bội hình học nhỏ hơn bội đại số (1 < 2) nên ma trận không đủ 3 vector riêng độc lập tuyến tính, vì vậy không chéo hoá được."
-        },
-        {
-          "id": "matrix-comment-2",
-          "authorName": "Nguyễn Minh Anh",
-          "avatar": "/images/users/nguyen-minh-anh.png",
-          "time": "40 phút trước",
-          "text": "Mình hiểu rồi, cảm ơn chị nhiều!"
-        }
-      ]
-    },
-    "post-dsa-study-group": {
-      "postId": "post-dsa-study-group",
-      "meta": "Thư viện trường • Đăng 2 giờ trước",
-      "mobileMeta": "2 giờ trước",
-      "title": "Mở bàn ôn tập Cấu trúc dữ liệu & Giải thuật — Thứ 7 tuần này",
-      "body": "Tụi mình ngồi khu vực tầng 3 thư viện để cùng giải các bài cây nhị phân tìm kiếm và đồ thị. Mang theo laptop hoặc vở ghi để thực hành trực tiếp cùng mentor bộ môn.",
-      "likes": 42,
-      "comments": [
-        {
-          "id": "dsa-comment-1",
-          "authorName": "Lê Hoàng Nam",
-          "avatar": "/images/users/le-hoang-nam.png",
-          "time": "1 giờ trước",
-          "text": "Cho mình đăng ký một suất nhé!"
-        },
-        {
-          "id": "dsa-comment-2",
-          "authorName": "Phạm Thu Hà",
-          "avatar": "/images/users/pham-thu-ha.png",
-          "time": "30 phút trước",
-          "text": "Hẹn các bạn thứ 7 tại tầng 3 thư viện."
-        }
-      ]
-    }
-  },
   "INBOX_CONVERSATIONS": [
     {
       "id": "conv-minh-anh",
@@ -254,8 +551,6 @@
     }
   ],
   "INBOX_THREAD": {
-    "title": "Trao đổi tin chợ: Giáo trình Nhập môn AI",
-    "price": 45000,
     "currency": "VND",
     "image": "/images/market/textbook-ai.png",
     "messages": [
@@ -271,7 +566,197 @@
         "text": "Được nhé Minh Anh, 16:00 mình đứng đợi ở sảnh G2 nha!",
         "time": "10:30"
       }
+    ],
+    "price": 45000,
+    "title": "Trao đổi tin chợ: Giáo trình Nhập môn AI"
+  },
+  "JOB_DETAIL": {
+    "company": "FPT Software • Khu Công nghệ cao Hòa Lạc / Hybrid",
+    "cv": {
+      "meta": "Cập nhật 05/12 • 420 KB",
+      "name": "CV_TranQuocBao_K67.pdf"
+    },
+    "deadline": "Hạn nộp: 28/12/2026",
+    "descriptions": [
+      "Tham gia phát triển giao diện web bằng React, Next.js và TypeScript.",
+      "Phối hợp cùng đội UI/UX chuyển đổi thiết kế Figma thành component tái sử dụng.",
+      "Tối ưu hiệu năng hiển thị và viết unit test cơ bản."
+    ],
+    "jobId": "job-frontend-fpt",
+    "partnerNote": "Doanh nghiệp đối tác chính thức của Career Hub UET.",
+    "requirements": [
+      "Sinh viên năm 3, năm 4 ngành CNTT, KHMT hoặc tương đương tại ĐHQGHN.",
+      "Có kiến thức nền tảng vững về HTML, CSS, JavaScript và ReactJS.",
+      "Ưu tiên ứng viên có đồ án môn học hoặc dự án cá nhân trên GitHub."
+    ],
+    "salary": "6.000.000đ – 8.000.000đ/tháng",
+    "schedule": "Tối thiểu 3 ngày/tuần",
+    "tag": "Thực tập Part-time",
+    "title": "Thực tập sinh Frontend Developer (React / Next.js)"
+  },
+  "LIBRARY": {
+    "courseFilters": [
+      {
+        "id": "int2214",
+        "label": "INT2214 • Hệ điều hành"
+      },
+      {
+        "id": "int3306",
+        "label": "INT3306 • Web"
+      },
+      {
+        "id": "mat1093",
+        "label": "MAT1093 • Toán"
+      }
+    ],
+    "docs": [
+      {
+        "id": "saved-os-final",
+        "course": "int2214",
+        "icon": "file-text",
+        "meta": "INT2214 • PDF (2.4 MB)",
+        "title": "Tổng hợp đề thi cuối kỳ Hệ điều hành (2024–2026)",
+        "source": "Lưu từ Nguyễn Minh Anh • 2 ngày trước",
+        "href": "/portal/feed/post-os-slides"
+      },
+      {
+        "id": "saved-nextjs-cheatsheet",
+        "course": "int3306",
+        "icon": "file-text",
+        "meta": "INT3306 • Ghi chú",
+        "title": "Cheatsheet Next.js App Router & Server Actions",
+        "source": "Lưu từ CLB IT UET • 5 ngày trước"
+      },
+      {
+        "id": "saved-matrix-ch3",
+        "course": "mat1093",
+        "icon": "file-text",
+        "meta": "MAT1093 • PDF (1.8 MB)",
+        "title": "Bài tập ôn thi Đại số tuyến tính — Chương 3",
+        "source": "Lưu từ Lê Hoàng Nam • 1 tuần trước"
+      }
+    ],
+    "folders": [
+      {
+        "id": "folder-final",
+        "name": "Ôn thi Cuối kỳ I",
+        "count": "4 tệp"
+      },
+      {
+        "id": "folder-web",
+        "name": "Đồ án Web INT3306",
+        "count": "2 tệp"
+      }
     ]
+  },
+  "MARKET_HISTORY": {
+    "items": [
+      {
+        "id": "tx-textbook-ai",
+        "state": "pending",
+        "image": "/images/market/textbook-ai.png",
+        "status": "Đang hẹn giao",
+        "time": "16:30 hôm nay",
+        "title": "Giáo trình Nhập môn AI (Mới 95%)",
+        "detail": "Người bán: Phạm Thu Hà • Điểm hẹn: Cổng Xuân Thủy",
+        "price": "45.000đ",
+        "action": "message",
+        "actionLabel": "Nhắn người bán",
+        "href": "/portal/messages"
+      },
+      {
+        "id": "tx-casio",
+        "state": "done",
+        "image": "/images/market/casio-fx580vnx.png",
+        "status": "Đã hoàn tất",
+        "time": "04/12/2026",
+        "title": "Máy tính Casio fx-580VN X",
+        "detail": "Người bán: Lê Hoàng Nam • Đã nhận tại Tòa G2",
+        "price": "320.000đ",
+        "action": "review",
+        "actionLabel": "Đánh giá",
+        "href": "/portal/places/tram-doc-coffee"
+      },
+      {
+        "id": "tx-desk-lamp",
+        "state": "done",
+        "image": "/images/market/desk-lamp.png",
+        "status": "Đã bán",
+        "time": "28/11/2026",
+        "title": "Đèn bàn học chống cận Ký túc xá",
+        "detail": "Người mua: Nguyễn Minh Anh • KTX Mễ Trì",
+        "price": "+85.000đ"
+      }
+    ],
+    "summary": [
+      {
+        "label": "Đơn đã mua",
+        "value": "2 đơn (365.000đ)"
+      },
+      {
+        "label": "Đơn đã bán",
+        "value": "1 đơn (+85.000đ)"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "all",
+        "label": "Tất cả (3)"
+      },
+      {
+        "id": "pending",
+        "label": "Đang hẹn giao (1)"
+      },
+      {
+        "id": "done",
+        "label": "Đã hoàn tất (2)"
+      }
+    ]
+  },
+  "MARKET_LISTING_DETAILS": {
+    "casio-fx580vnx": {
+      "description": "Còn tem bảo hành chính hãng, nắp trượt nguyên vẹn, vừa thay pin mới. Giao tại khu vực KTX.",
+      "imageUrl": "/images/market/casio-fx580vnx.png",
+      "listingId": "casio-fx580vnx",
+      "location": "Khu vực KTX",
+      "postedAt": "Hôm nay • 09:15",
+      "price": "380.000đ",
+      "sellerMeta": "4.8★ • 9 giao dịch",
+      "tag": "Bán • Chính hãng • Đang giữ",
+      "title": "Casio fx-580VN X"
+    },
+    "desk-lamp": {
+      "description": "Muốn đổi lấy bộ giáo trình Mạng máy tính hoặc Hệ điều hành kỳ này. Khu vực khu KTX.",
+      "imageUrl": "/images/market/desk-lamp.png",
+      "listingId": "desk-lamp",
+      "location": "Khu vực khu KTX",
+      "postedAt": "Hôm qua • 20:10",
+      "price": "Đổi giáo trình",
+      "sellerMeta": "4.9★ • 6 giao dịch",
+      "tag": "Trao đổi • Đang hiển thị",
+      "title": "Đèn bàn LED chống cận 3 mức sáng"
+    },
+    "print-service": {
+      "description": "Nhận in tài liệu PDF từ 50 trang trở lên, giao tận cổng trường hoặc KTX. Có hoá đơn rõ ràng trước khi in.",
+      "listingId": "print-service",
+      "location": "Cổng trường hoặc KTX",
+      "postedAt": "Hôm nay • 08:00",
+      "price": "350đ/trang",
+      "sellerMeta": "4.7★ • 32 giao dịch",
+      "tag": "Dịch vụ sinh viên • Đang nhận",
+      "title": "In màu, đóng gáy xoắn giáo trình giá sinh viên"
+    },
+    "textbook-ai": {
+      "description": "Bản in mới, bìa giữ cẩn thận không quăn mép, bên trong có ghi chú bút chì gọn gàng ở 3 chương đầu. Tặng kèm bản PDF đề thi giữa kỳ 2 năm gần nhất khi nhận sách.",
+      "imageUrl": "/images/market/textbook-detail.png",
+      "listingId": "textbook-ai",
+      "location": "Cổng trường",
+      "postedAt": "Hôm nay • 08:30",
+      "price": "45.000đ",
+      "sellerMeta": "4.9★ • 14 giao dịch",
+      "tag": "Còn mới 95% • Đang bán",
+      "title": "Giáo trình Nhập môn Trí tuệ Nhân tạo (INT3401)"
+    }
   },
   "MARKET_LISTINGS": [
     {
@@ -351,59 +836,101 @@
       "action": "contact"
     }
   ],
-  "MARKET_LISTING_DETAILS": {
-    "textbook-ai": {
-      "listingId": "textbook-ai",
-      "tag": "Còn mới 95% • Đang bán",
-      "price": "45.000đ",
-      "title": "Giáo trình Nhập môn Trí tuệ Nhân tạo (INT3401)",
-      "description": "Bản in mới, bìa giữ cẩn thận không quăn mép, bên trong có ghi chú bút chì gọn gàng ở 3 chương đầu. Tặng kèm bản PDF đề thi giữa kỳ 2 năm gần nhất khi nhận sách.",
-      "location": "Cổng trường",
-      "postedAt": "Hôm nay • 08:30",
-      "sellerMeta": "4.9★ • 14 giao dịch",
-      "imageUrl": "/images/market/textbook-detail.png"
-    },
-    "casio-fx580vnx": {
-      "listingId": "casio-fx580vnx",
-      "tag": "Bán • Chính hãng • Đang giữ",
-      "price": "380.000đ",
-      "title": "Casio fx-580VN X",
-      "description": "Còn tem bảo hành chính hãng, nắp trượt nguyên vẹn, vừa thay pin mới. Giao tại khu vực KTX.",
-      "location": "Khu vực KTX",
-      "postedAt": "Hôm nay • 09:15",
-      "sellerMeta": "4.8★ • 9 giao dịch",
-      "imageUrl": "/images/market/casio-fx580vnx.png"
-    },
-    "desk-lamp": {
-      "listingId": "desk-lamp",
-      "tag": "Trao đổi • Đang hiển thị",
-      "price": "Đổi giáo trình",
-      "title": "Đèn bàn LED chống cận 3 mức sáng",
-      "description": "Muốn đổi lấy bộ giáo trình Mạng máy tính hoặc Hệ điều hành kỳ này. Khu vực khu KTX.",
-      "location": "Khu vực khu KTX",
-      "postedAt": "Hôm qua • 20:10",
-      "sellerMeta": "4.9★ • 6 giao dịch",
-      "imageUrl": "/images/market/desk-lamp.png"
-    },
-    "print-service": {
-      "listingId": "print-service",
-      "tag": "Dịch vụ sinh viên • Đang nhận",
-      "price": "350đ/trang",
-      "title": "In màu, đóng gáy xoắn giáo trình giá sinh viên",
-      "description": "Nhận in tài liệu PDF từ 50 trang trở lên, giao tận cổng trường hoặc KTX. Có hoá đơn rõ ràng trước khi in.",
-      "location": "Cổng trường hoặc KTX",
-      "postedAt": "Hôm nay • 08:00",
-      "sellerMeta": "4.7★ • 32 giao dịch"
-    }
-  },
   "MARKET_SAVED": {
-    "title": "Casio fx-580VN X",
     "meta": "Đang giữ • Khu vực KTX",
-    "price": "380.000đ"
+    "price": "380.000đ",
+    "title": "Casio fx-580VN X"
   },
   "MENTOR_APPLICATION": {
-    "title": "Nhóm AI Chatbot",
-    "detail": "Vai trò: Frontend Next.js • Gửi hôm qua"
+    "detail": "Vai trò: Frontend Next.js • Gửi hôm qua",
+    "title": "Nhóm AI Chatbot"
+  },
+  "MENTOR_BOOKING": {
+    "avatar": "/images/users/nguyen-minh-anh.png",
+    "days": [
+      {
+        "id": "thu",
+        "label": "Thứ 5",
+        "date": "11/12",
+        "short": "T5"
+      },
+      {
+        "id": "fri",
+        "label": "Thứ 6",
+        "date": "12/12",
+        "short": "T6",
+        "active": true
+      },
+      {
+        "id": "sat",
+        "label": "Thứ 7",
+        "date": "13/12",
+        "short": "T7"
+      },
+      {
+        "id": "sun",
+        "label": "Chủ nhật",
+        "date": "14/12",
+        "short": "CN"
+      }
+    ],
+    "mentorId": "nguyen-minh-anh",
+    "meta": "K65 KHMT • Software Engineer Intern • Mentor Đồ án & Phỏng vấn",
+    "mobileMeta": "K65 KHMT • 4.9 ★ (28 buổi)",
+    "mode": "Google Meet",
+    "name": "Nguyễn Minh Anh",
+    "rating": "4.9",
+    "sessionsLabel": "28 buổi tư vấn",
+    "slots": [
+      {
+        "id": "slot-1",
+        "time": "09:00 – 09:45",
+        "short": "09:00"
+      },
+      {
+        "id": "slot-2",
+        "time": "14:00 – 14:45",
+        "short": "14:00"
+      },
+      {
+        "id": "slot-3",
+        "time": "19:30 – 20:15",
+        "short": "19:30",
+        "active": true
+      },
+      {
+        "id": "slot-4",
+        "time": "20:30 – 21:15",
+        "short": "21:15"
+      }
+    ],
+    "summary": {
+      "date": "Thứ 6, 12/12",
+      "fee": "Miễn phí (ĐHQGHN)",
+      "mentor": "Nguyễn Minh Anh",
+      "mode": "Google Meet",
+      "slot": "19:30"
+    },
+    "topics": [
+      {
+        "id": "topic-project",
+        "title": "Gỡ rối Đồ án & Code Review",
+        "meta": "45 phút • Trực tuyến / Thư viện"
+      },
+      {
+        "id": "topic-cv",
+        "title": "Review CV & Định hướng Thực tập",
+        "meta": "30 phút • Google Meet"
+      }
+    ],
+    "upcoming": [
+      {
+        "id": "booking-upcoming-1",
+        "name": "Lê Hoàng Nam • Thuật toán",
+        "meta": "Thứ 7, 13/12 • 10:00",
+        "avatar": "/images/users/le-hoang-nam.png"
+      }
+    ]
   },
   "MENTOR_LISTINGS": [
     {
@@ -450,19 +977,11 @@
     "Tailwind"
   ],
   "MENTOR_TEAM_DETAIL": {
-    "listingId": "team-web-apartment",
-    "membersInfo": "INT3306 • 3/5 thành viên",
-    "membersInfoMobile": "INT3306 • 3/5 TV",
     "deadline": "Hạn: 20/12",
-    "title": "Nhóm Đồ án Web Quản lý Phòng trọ Sinh viên",
-    "titleMobile": "Nhóm Web Quản lý Phòng trọ",
     "description": "Xây dựng nền tảng tìm kiếm và đặt lịch xem phòng trọ quanh khu vực trường, tích hợp bản đồ bán kính và xác thực chủ trọ. Hiện nhóm đã có Frontend và UI/UX, đang cần thêm 1 bạn Backend Node.js/PostgreSQL và 1 bạn QA/Testing.",
     "descriptionMobile": "Đang cần thêm 1 bạn Backend Node.js/PostgreSQL và 1 bạn QA/Testing. Họp định kỳ tối thứ 3 & thứ 6.",
-    "tags": [
-      "Node.js",
-      "PostgreSQL",
-      "Prisma"
-    ],
+    "listingId": "team-web-apartment",
+    "meetingNote": "Họp nhóm định kỳ: Tối thứ 3 & thứ 6 (20:00 online).",
     "members": [
       {
         "id": "member-nam",
@@ -486,8 +1005,163 @@
         "avatar": "/images/users/pham-thu-ha.png"
       }
     ],
-    "meetingNote": "Họp nhóm định kỳ: Tối thứ 3 & thứ 6 (20:00 online)."
+    "membersInfo": "INT3306 • 3/5 thành viên",
+    "membersInfoMobile": "INT3306 • 3/5 TV",
+    "tags": [
+      "Node.js",
+      "PostgreSQL",
+      "Prisma"
+    ],
+    "title": "Nhóm Đồ án Web Quản lý Phòng trọ Sinh viên",
+    "titleMobile": "Nhóm Web Quản lý Phòng trọ"
   },
+  "MODERATION": {
+    "admin": {
+      "avatar": "/images/users/nguyen-minh-anh.png",
+      "name": "Nguyễn Minh Anh",
+      "role": "Điều phối viên ĐHQGHN"
+    },
+    "queue": [
+      {
+        "id": "RPT-409",
+        "kind": "report",
+        "priority": "high",
+        "category": "Nghi ngờ spam",
+        "meta": "#RPT-409 • Chợ Giáo trình",
+        "title": "Tin đăng \"Nhận làm hộ đồ án tốt nghiệp cam kết qua môn\"",
+        "detail": "3 sinh viên báo cáo vi phạm quy định liêm chính học thuật • 12 phút trước",
+        "actions": [
+          "Giữ lại",
+          "Ẩn & Cảnh cáo"
+        ]
+      },
+      {
+        "id": "card-23020814",
+        "kind": "card",
+        "priority": "high",
+        "category": "Xác thực thẻ SV",
+        "meta": "MSSV: 23020814 • K68",
+        "title": "Phạm Minh Khôi — Khoa Công nghệ thông tin",
+        "detail": "Ảnh thẻ sinh viên rõ nét, khớp email @vnu.edu.vn • 24 phút trước",
+        "actions": [
+          "Từ chối",
+          "Duyệt xác thực"
+        ]
+      }
+    ],
+    "selectedCount": 2,
+    "stats": [
+      {
+        "label": "Chờ kiểm duyệt",
+        "value": "12",
+        "note": "4 báo cáo ưu tiên cao",
+        "tone": "warning"
+      },
+      {
+        "label": "Thẻ SV chờ xác thực",
+        "value": "28",
+        "note": "Thời gian xử lý TB: 18 phút",
+        "tone": "secondary"
+      },
+      {
+        "label": "Tỉ lệ nội dung sạch",
+        "value": "98,4%",
+        "note": "Trong 7 ngày gần nhất",
+        "tone": "success"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "all",
+        "label": "Tất cả (12)"
+      },
+      {
+        "id": "high",
+        "label": "Ưu tiên cao (4)"
+      },
+      {
+        "id": "card",
+        "label": "Thẻ SV (28)"
+      }
+    ]
+  },
+  "PLACE_DETAILS": {
+    "tram-doc-coffee": {
+      "attributes": [
+        {
+          "label": "Wi-Fi",
+          "value": "4.9 / 5"
+        },
+        {
+          "label": "Ổ cắm điện",
+          "value": "Mỗi bàn"
+        },
+        {
+          "label": "Độ yên tĩnh",
+          "value": "Rất yên"
+        }
+      ],
+      "image": "/images/places/cafe.png",
+      "imageAlt": "Trạm Đọc Coffee — Ngõ 130 Xuân Thủy",
+      "meta": "Mở cửa 07:30–22:30 • Cách cổng chính ĐHQGHN 250m • Giá đồ uống 35.000đ–55.000đ. Có giảm 20% khi đổi voucher UniPoints.",
+      "offer": "Dùng 350 UniPoints để đổi mã giảm 20% toàn bộ đồ uống tại quán.",
+      "placeId": "tram-doc-coffee",
+      "rating": "4.8 ★ (64 đánh giá)",
+      "reviews": [
+        {
+          "id": "review-1",
+          "author": "Phạm Thu Hà (K67 HTTT)",
+          "meta": "5.0 ★ • Hôm qua",
+          "text": "Tầng 2 rất yên tĩnh, bàn cao ngồi làm đồ án cả buổi chiều không bị mỏi lưng, mạng khoẻ."
+        }
+      ],
+      "title": "Trạm Đọc Coffee — Ngõ 130 Xuân Thủy",
+      "verified": true
+    }
+  },
+  "PLACES": [
+    {
+      "id": "tram-doc-coffee",
+      "category": "cafe",
+      "matched": "cafe quiet",
+      "image": "/images/places/cafe.png",
+      "imageAlt": "The Quiet Bean Study Cafe",
+      "verified": true,
+      "badge": "verified",
+      "rating": "4.8 ★ (64 đánh giá)",
+      "ratingValue": 4.8,
+      "reviewCount": 64,
+      "title": "Trạm Đọc Coffee — Ngõ 130 Xuân Thủy",
+      "meta": "Mở cửa 07:30–22:30 • Cách cổng chính 250m • 35.000đ–55.000đ",
+      "tags": [
+        "Wi-Fi 4.9/5",
+        "Ổ cắm mỗi bàn",
+        "Yên tĩnh"
+      ],
+      "footnote": "Review bởi sinh viên K66–K68",
+      "area": "xuan-thuy"
+    },
+    {
+      "id": "bep-nha-144",
+      "category": "food",
+      "matched": "food",
+      "image": "/images/places/com-tam.png",
+      "imageAlt": "Quán cơm sinh viên Bếp Nhà",
+      "verified": false,
+      "badge": "community",
+      "rating": "4.5 ★ (41 đánh giá)",
+      "ratingValue": 4.5,
+      "reviewCount": 41,
+      "title": "Bếp Nhà 144 — Cơm & Bún sinh viên",
+      "meta": "Mở cửa 10:00–21:00 • Đối diện KTX • 30.000đ–45.000đ",
+      "tags": [
+        "Giá hợp lý",
+        "Phục vụ nhanh"
+      ],
+      "footnote": "Cập nhật thực đơn hôm qua",
+      "area": "my-dinh"
+    }
+  ],
   "PORTAL_COUNTS": {
     "messages": 3,
     "notifications": 5
@@ -553,10 +1227,680 @@
       "role": "Fullstack • INT3306"
     }
   ],
+  "PROJECT_DETAIL": {
+    "course": "INT3306 • Nhóm 04",
+    "id": "qr-attendance",
+    "info": [
+      {
+        "label": "Hạn Sprint 2",
+        "value": "18/12 • 20:00"
+      },
+      {
+        "label": "Kho mã nguồn",
+        "value": "uet-04/qr-app"
+      }
+    ],
+    "members": [
+      {
+        "name": "Trần Quốc Bảo",
+        "role": "Nhóm trưởng • Backend",
+        "avatar": "/images/users/tran-quoc-bao.png"
+      },
+      {
+        "name": "Lê Hoàng Nam",
+        "role": "Fullstack Developer",
+        "avatar": "/images/users/le-hoang-nam.png"
+      },
+      {
+        "name": "Phạm Thu Hà",
+        "role": "UI/UX & Frontend",
+        "avatar": "/images/users/pham-thu-ha.png"
+      }
+    ],
+    "progressLabel": "68%",
+    "progressValue": 68,
+    "status": "Đang thực hiện",
+    "tasks": [
+      {
+        "id": "qr-task-1",
+        "title": "Tích hợp API xác thực mã QR động",
+        "meta": "Phụ trách: Lê Hoàng Nam • Hạn 15/12",
+        "status": "Ưu tiên cao",
+        "tone": "error"
+      },
+      {
+        "id": "qr-task-2",
+        "title": "Hoàn thiện giao diện thống kê chuyên cần",
+        "meta": "Phụ trách: Phạm Thu Hà • Hạn 16/12",
+        "status": "Đang làm",
+        "tone": "secondary"
+      },
+      {
+        "id": "qr-task-3",
+        "title": "Thiết kế cơ sở dữ liệu PostgreSQL",
+        "meta": "Phụ trách: Trần Quốc Bảo • Đã hoàn tất",
+        "status": "Hoàn thành",
+        "tone": "success"
+      }
+    ],
+    "tasksCount": "4 đầu việc",
+    "title": "Hệ thống Điểm danh QR thông minh"
+  },
+  "PROJECTS": {
+    "chat": [
+      {
+        "id": "chat-1",
+        "from": "Minh Anh",
+        "time": "10:15",
+        "text": "Mình đẩy xong schema API lọc phòng lên nhánh dev rồi nhé."
+      },
+      {
+        "id": "chat-2",
+        "from": "Hoàng Nam",
+        "time": "10:22",
+        "text": "Ok để mình ghép với trang chi tiết chiều nay."
+      }
+    ],
+    "columns": [
+      {
+        "id": "todo",
+        "title": "Cần làm",
+        "count": 2,
+        "items": [
+          {
+            "id": "task-permission",
+            "title": "Viết test phân quyền chủ trọ / sinh viên",
+            "due": "22/12",
+            "owner": "Hoàng Nam",
+            "avatar": "/images/users/le-hoang-nam.png"
+          },
+          {
+            "id": "task-image",
+            "title": "Tối ưu ảnh upload phòng trọ",
+            "due": "23/12",
+            "owner": "Minh Anh",
+            "avatar": "/images/users/nguyen-minh-anh.png"
+          }
+        ]
+      },
+      {
+        "id": "doing",
+        "title": "Đang làm",
+        "count": 2,
+        "items": [
+          {
+            "id": "task-detail",
+            "title": "Dựng trang chi tiết phòng + đặt lịch xem",
+            "due": "Hôm nay",
+            "owner": "Quốc Bảo",
+            "avatar": "/images/users/tran-quoc-bao.png"
+          },
+          {
+            "id": "task-api",
+            "title": "Kết nối API lọc theo bán kính 2km",
+            "due": "21/12",
+            "owner": "Hoàng Nam",
+            "avatar": "/images/users/le-hoang-nam.png"
+          }
+        ]
+      },
+      {
+        "id": "done",
+        "title": "Hoàn thành",
+        "count": 3,
+        "items": [
+          {
+            "id": "task-schema",
+            "title": "Thiết kế Schema PostgreSQL & Prisma",
+            "due": "Đã duyệt",
+            "owner": "Hoàng Nam",
+            "avatar": "/images/users/le-hoang-nam.png",
+            "done": true
+          },
+          {
+            "id": "task-shell",
+            "title": "App Shell & Tailwind Design Tokens",
+            "due": "Đã duyệt",
+            "owner": "Quốc Bảo",
+            "avatar": "/images/users/tran-quoc-bao.png",
+            "done": true
+          }
+        ]
+      }
+    ],
+    "course": "INT3306",
+    "detailId": "qr-attendance",
+    "doneInfo": "4/7 nhiệm vụ xong",
+    "members": [
+      {
+        "name": "Quốc Bảo",
+        "avatar": "/images/users/tran-quoc-bao.png"
+      },
+      {
+        "name": "Minh Anh",
+        "avatar": "/images/users/nguyen-minh-anh.png"
+      },
+      {
+        "name": "Hoàng Nam",
+        "avatar": "/images/users/le-hoang-nam.png"
+      }
+    ],
+    "milestone": "Mốc hiện tại: Hoàn thiện API đặt lịch xem phòng & giao diện bản đồ (Hạn 24/12).",
+    "mobileTitle": "Đồ án Web Quản lý Phòng trọ",
+    "resources": [
+      {
+        "id": "res-figma",
+        "icon": "link",
+        "label": "Figma Prototype v1.2"
+      },
+      {
+        "id": "res-github",
+        "icon": "code",
+        "label": "GitHub Repository (Next.js)"
+      }
+    ],
+    "title": "Đồ án Web Quản lý Phòng trọ Sinh viên"
+  },
+  "REWARDS": {
+    "available": "1.240 pts khả dụng",
+    "offers": [
+      {
+        "id": "reward-coffee-house",
+        "category": "food",
+        "image": "/images/places/cafe.png",
+        "imageAlt": "Voucher The Coffee House Xuân Thủy",
+        "left": "Còn 18 lượt đổi",
+        "title": "Giảm 20.000đ • The Coffee House",
+        "description": "Áp dụng cho hóa đơn từ 45.000đ khi mang thẻ sinh viên.",
+        "cost": "250 pts"
+      },
+      {
+        "id": "reward-canteen",
+        "category": "food",
+        "image": "/images/places/com-tam.png",
+        "imageAlt": "Suất cơm trưa Căng tin ĐHQGHN",
+        "left": "Còn 25 lượt đổi",
+        "title": "Suất cơm trưa • Căng tin ĐHQGHN",
+        "description": "Đổi bằng mã QR tại quầy thanh toán tầng 1.",
+        "cost": "180 pts"
+      }
+    ],
+    "redeemed": [
+      {
+        "id": "reward-print",
+        "title": "50 trang in miễn phí • Nhà in E3",
+        "code": "Mã: UNX-PRT-4092",
+        "expiry": "Hạn dùng: 31/12/2026"
+      }
+    ]
+  },
+  "SCHEDULE": {
+    "courseFilters": [
+      {
+        "id": "all",
+        "label": "Tất cả môn"
+      },
+      {
+        "id": "int2214",
+        "label": "INT2214 • Hệ điều hành"
+      },
+      {
+        "id": "int3306",
+        "label": "INT3306 • Phát triển Web"
+      },
+      {
+        "id": "int3401",
+        "label": "INT3401 • Nhập môn AI"
+      }
+    ],
+    "days": [
+      {
+        "id": "mon",
+        "short": "T2",
+        "shortDate": "08",
+        "label": "Thứ 2",
+        "date": "08/12",
+        "events": [
+          {
+            "id": "mon-os",
+            "category": "int2214",
+            "time": "07:00 – 09:50",
+            "title": "INT2214 • Hệ điều hành",
+            "place": "Giảng đường 302-G2"
+          }
+        ]
+      },
+      {
+        "id": "tue",
+        "short": "T3",
+        "shortDate": "09",
+        "label": "Thứ 3",
+        "date": "09/12",
+        "events": [
+          {
+            "id": "tue-web",
+            "category": "int3306",
+            "time": "13:00 – 15:50",
+            "title": "INT3306 • Phát triển Web",
+            "place": "Phòng máy 401-E3"
+          }
+        ]
+      },
+      {
+        "id": "wed",
+        "short": "T4",
+        "shortDate": "10",
+        "label": "Thứ 4",
+        "date": "10/12",
+        "events": [
+          {
+            "id": "wed-ai",
+            "category": "int3401",
+            "time": "09:00 – 11:50",
+            "title": "INT3401 • Nhập môn AI",
+            "place": "Giảng đường 305-G2"
+          }
+        ]
+      },
+      {
+        "id": "thu",
+        "short": "T5",
+        "shortDate": "11",
+        "label": "Thứ 5",
+        "date": "11/12",
+        "events": [
+          {
+            "id": "thu-lab",
+            "category": "int2214",
+            "time": "07:00 – 08:50",
+            "title": "INT2214 • Thực hành Lab",
+            "place": "Phòng máy 304-E3",
+            "tag": "lab",
+            "mobileTitle": "INT2214 • Thực hành Hệ điều hành",
+            "mobilePlace": "Phòng máy 304-E3 • TS. Nguyễn Văn Hải"
+          },
+          {
+            "id": "thu-workshop",
+            "category": "event",
+            "time": "18:30 – 20:00",
+            "title": "Workshop Next.js",
+            "place": "Hội trường E3",
+            "tag": "club",
+            "mobileTitle": "Workshop: Next.js App Router",
+            "mobilePlace": "Hội trường E3 • CLB IT UET"
+          }
+        ]
+      },
+      {
+        "id": "fri",
+        "short": "T6",
+        "shortDate": "12",
+        "label": "Thứ 6",
+        "date": "12/12",
+        "events": [
+          {
+            "id": "fri-sprint",
+            "category": "int3306",
+            "time": "15:00 – 17:00",
+            "title": "Họp nhóm Sprint 2",
+            "place": "Thư viện Tạ Quang Bửu"
+          }
+        ]
+      }
+    ],
+    "deadlines": [
+      {
+        "id": "dl-lab4",
+        "course": "int2214",
+        "title": "Nộp Lab 4 — Hệ điều hành (INT2214)",
+        "detail": "Cổng Courses UET • Định dạng PDF + mã nguồn C",
+        "status": "Còn 1 ngày",
+        "due": "12/12 • 23:59",
+        "tone": "warning"
+      },
+      {
+        "id": "dl-sprint",
+        "course": "int3306",
+        "title": "Báo cáo Sprint 2 — Phát triển Web (INT3306)",
+        "detail": "Nhóm 04 • Nộp link GitHub & slide demo",
+        "status": "Tuần sau",
+        "due": "18/12 • 20:00",
+        "tone": "secondary"
+      },
+      {
+        "id": "dl-ai1",
+        "course": "int3401",
+        "title": "Bài tập lớn 1 — Nhập môn AI (INT3401)",
+        "detail": "Thuật toán tìm kiếm A* & báo cáo thực nghiệm",
+        "status": "Sắp tới",
+        "due": "22/12 • 23:59",
+        "tone": "muted"
+      },
+      {
+        "id": "dl-matrix",
+        "course": "mat1093",
+        "title": "Nộp đề cương đồ án — Đại số tuyến tính (MAT1093)",
+        "detail": "Đã nộp thành công bởi Trần Quốc Bảo",
+        "status": "Đã xong",
+        "due": "10/12 • 17:00",
+        "tone": "success",
+        "done": true
+      }
+    ],
+    "mobileDeadlines": [
+      {
+        "title": "Nộp Lab 4 (INT2214)",
+        "due": "12/12 • 23:59",
+        "urgent": true
+      },
+      {
+        "title": "Báo cáo Sprint 2 (INT3306)",
+        "due": "18/12 • 20:00"
+      },
+      {
+        "title": "Bài tập lớn 1 (INT3401)",
+        "due": "22/12 • 23:59"
+      }
+    ],
+    "mobileToday": {
+      "count": "2 lịch",
+      "items": [
+        {
+          "time": "07:00 – 08:50",
+          "title": "INT2214 • Thực hành Hệ điều hành",
+          "place": "Phòng máy 304-E3 • TS. Nguyễn Văn Hải",
+          "tag": "lab"
+        },
+        {
+          "time": "18:30 – 20:00",
+          "title": "Workshop: Next.js App Router",
+          "place": "Hội trường E3 • CLB IT UET",
+          "tag": "club"
+        }
+      ],
+      "title": "Lịch hôm nay (Thứ 5, 11/12)"
+    },
+    "monthLabel": "Tuần 15 • Tháng 12/2026",
+    "summary": [
+      {
+        "value": "5",
+        "label": "Buổi học"
+      },
+      {
+        "value": "3",
+        "label": "Hạn nộp"
+      },
+      {
+        "value": "2",
+        "label": "Sự kiện"
+      }
+    ],
+    "termMobile": "Học kỳ I",
+    "weekLabel": "Tuần 15",
+    "weekRange": "Tuần 15 (08/12 – 14/12/2026)"
+  },
+  "SEARCH": {
+    "categories": [
+      {
+        "id": "all",
+        "label": "Tất cả",
+        "count": 8
+      },
+      {
+        "id": "docs",
+        "label": "Tài liệu",
+        "count": 4
+      },
+      {
+        "id": "market",
+        "label": "Giáo trình",
+        "count": 2
+      },
+      {
+        "id": "groups",
+        "label": "Nhóm học",
+        "count": 2
+      }
+    ],
+    "defaultQuery": "INT2214 Hệ điều hành",
+    "quickCommands": [
+      {
+        "id": "cmd-ai",
+        "icon": "sparkles",
+        "label": "Mở Trợ lý AI Học tập",
+        "keys": "G A",
+        "href": "/portal/ai/study"
+      },
+      {
+        "id": "cmd-create",
+        "icon": "edit",
+        "label": "Đăng bài hoặc rao giáo trình",
+        "keys": "C",
+        "href": "/portal/create"
+      },
+      {
+        "id": "cmd-mentor",
+        "icon": "user-plus",
+        "label": "Tìm nhóm học & Đặt lịch Mentor",
+        "keys": "G M",
+        "href": "/portal/mentor"
+      },
+      {
+        "id": "cmd-palette",
+        "icon": "terminal",
+        "label": "Mở hộp thoại lệnh ⌘K",
+        "keys": "⌘ K",
+        "href": "/portal/search"
+      }
+    ],
+    "recent": [
+      "INT3306 Sprint 2",
+      "Casio fx-580VN X",
+      "Quán cafe học bài"
+    ],
+    "results": [
+      {
+        "id": "search-os-final",
+        "kind": "docs",
+        "icon": "file-text",
+        "meta": "Tài liệu môn học • INT2214",
+        "title": "Tổng hợp đề thi cuối kỳ Hệ điều hành (2024–2026)",
+        "description": "Chia sẻ bởi Nguyễn Minh Anh • Kèm đáp án phần lập lịch CPU & quản lý bộ nhớ.",
+        "right": "124 lượt tải",
+        "href": "/portal/feed/post-os-slides"
+      },
+      {
+        "id": "search-os-market",
+        "kind": "market",
+        "image": "/images/market/textbook-ai.png",
+        "imageAlt": "Giáo trình Hệ điều hành",
+        "meta": "Chợ Giáo trình • Mới 95%",
+        "title": "Giáo trình Modern Operating Systems (Bản in màu)",
+        "description": "Giao dịch tại Cổng Xuân Thủy • Phạm Thu Hà",
+        "right": "55.000đ",
+        "href": "/portal/market/textbook-ai"
+      },
+      {
+        "id": "search-os-group",
+        "kind": "groups",
+        "icon": "groups",
+        "meta": "Nhóm ôn thi • Đang tuyển",
+        "title": "Nhóm ôn tập Lab 4 & Cuối kỳ INT2214 (K67)",
+        "description": "Thư viện Tạ Quang Bửu • Thứ 7, 14:00 – 17:00",
+        "right": "4/6 thành viên",
+        "href": "/portal/mentor/team-web-apartment"
+      }
+    ],
+    "trending": [
+      {
+        "id": "trend-matrix",
+        "label": "Đề thi MAT1093",
+        "value": "312 lượt"
+      },
+      {
+        "id": "trend-mentor",
+        "label": "Mentor đồ án Web",
+        "value": "189 lượt"
+      }
+    ]
+  },
+  "SUPPORT": {
+    "badges": [
+      "Hỗ trợ sinh viên 24/7",
+      "Phản hồi TB: < 2 giờ"
+    ],
+    "contact": "Kênh hỗ trợ trực tiếp: T2–T7 (08:00–21:00) • Email: hotro@uninexus.edu.vn",
+    "faqs": [
+      {
+        "id": "faq-verify",
+        "question": "Làm sao để nhận huy hiệu sinh viên đã xác thực?",
+        "mobileQuestion": "Cách nhận huy hiệu xác thực?",
+        "answer": "Bạn chỉ cần đăng nhập bằng email trường (@vnu.edu.vn) và tải ảnh mặt trước thẻ sinh viên tại mục Xác thực Thẻ Sinh viên. Hệ thống sẽ duyệt tự động trong khoảng 2 phút.",
+        "mobileAnswer": "Liên kết email @vnu.edu.vn và chụp ảnh thẻ sinh viên tại mục Xác thực thẻ SV."
+      },
+      {
+        "id": "faq-fee",
+        "question": "Giao dịch trên Chợ Giáo trình có thu phí không?",
+        "mobileQuestion": "Chợ Giáo trình có thu phí không?",
+        "answer": "UniNexus hoàn toàn miễn phí cho sinh viên trao đổi giáo trình nội bộ. Khuyến nghị gặp trực tiếp tại các điểm an toàn trong khuôn viên trường như Thư viện hoặc Cổng Xuân Thủy.",
+        "mobileAnswer": "Hoàn toàn miễn phí cho sinh viên trao đổi nội bộ trong khuôn viên trường."
+      },
+      {
+        "id": "faq-expiry",
+        "question": "Điểm UniPoints có thời hạn sử dụng bao lâu?",
+        "mobileQuestion": "Điểm UniPoints có hết hạn không?",
+        "answer": "Điểm UniPoints được bảo lưu trong suốt thời gian học tập tại trường. Voucher sau khi đổi sẽ có hạn sử dụng ghi rõ trên mã QR.",
+        "mobileAnswer": "Điểm được bảo lưu suốt thời gian học tập tại trường."
+      },
+      {
+        "id": "faq-report",
+        "question": "Làm thế nào để báo cáo tin đăng vi phạm hoặc spam?",
+        "answer": "Nhấn vào biểu tượng dấu ba chấm trên bài viết hoặc tin chợ và chọn \"Báo cáo vi phạm\". Đội ngũ kiểm duyệt sẽ xử lý trong vòng 30 phút."
+      }
+    ],
+    "formTopics": [
+      "Lỗi xác thực thẻ sinh viên",
+      "Khiếu nại giao dịch Chợ Giáo trình",
+      "Báo cáo bài viết / bình luận",
+      "Góp ý tính năng mới"
+    ],
+    "systemStatus": "Hoạt động ổn định",
+    "topics": [
+      {
+        "id": "topic-verify",
+        "icon": "shield-check",
+        "title": "Xác thực Sinh viên",
+        "description": "Liên kết email @vnu.edu.vn và duyệt thẻ MSSV.",
+        "count": "6 bài hướng dẫn",
+        "href": "/verify"
+      },
+      {
+        "id": "topic-unipoints",
+        "icon": "award",
+        "title": "Ví & Đổi quà UniPoints",
+        "description": "Quy tắc tích điểm từ tài liệu, sự kiện và voucher.",
+        "count": "8 bài hướng dẫn",
+        "href": "/portal/unipoints"
+      },
+      {
+        "id": "topic-market",
+        "icon": "storefront",
+        "title": "Chợ Giáo trình nội bộ",
+        "description": "Quy tắc giao nhận tại cổng trường & báo cáo tin.",
+        "count": "5 bài hướng dẫn",
+        "href": "/portal/market"
+      },
+      {
+        "id": "topic-mentor",
+        "icon": "user-plus",
+        "title": "Ghép nhóm & Mentor",
+        "description": "Cách ứng tuyển nhóm đồ án và đặt lịch cố vấn.",
+        "count": "4 bài hướng dẫn",
+        "href": "/portal/mentor"
+      }
+    ]
+  },
+  "UNIPOINTS": {
+    "balance": "1.240 pts",
+    "history": [
+      {
+        "id": "pts-1",
+        "kind": "earn",
+        "title": "Đóng góp tài liệu Giải tích 2 (được 18 lượt cảm ơn)",
+        "mobileTitle": "Chia sẻ tài liệu Giải tích 2",
+        "meta": "Hôm nay • 09:20",
+        "delta": "+45 pts"
+      },
+      {
+        "id": "pts-2",
+        "kind": "earn",
+        "title": "Viết review xác thực cho Trạm Đọc Coffee",
+        "mobileTitle": "Review Trạm Đọc Coffee",
+        "meta": "Hôm qua • 16:45",
+        "delta": "+25 pts"
+      },
+      {
+        "id": "pts-3",
+        "kind": "spend",
+        "title": "Đổi Voucher in 50 trang A4",
+        "mobileTitle": "Đổi Voucher in 50 trang A4",
+        "meta": "08/12 • 14:10",
+        "delta": "-200 pts"
+      }
+    ],
+    "nextTier": "Cần thêm 260 pts để đạt hạng Học giả (1.500 pts).",
+    "offers": [
+      {
+        "id": "offer-print",
+        "category": "study",
+        "tag": "Dịch vụ học tập",
+        "cost": "200 pts",
+        "title": "Voucher in 50 trang A4 miễn phí",
+        "description": "Áp dụng tại quầy In ấn đối diện cổng E3, có hiệu lực 30 ngày.",
+        "cta": "Đổi 200 pts",
+        "mobileMeta": "200 pts • Cổng E3",
+        "mobileShort": "In 50 trang A4 miễn phí"
+      },
+      {
+        "id": "offer-coffee",
+        "category": "cafe",
+        "tag": "Quán đối tác",
+        "cost": "350 pts",
+        "title": "Giảm 20% đồ uống tại Trạm Đọc Coffee",
+        "description": "Áp dụng tất cả khung giờ học bài từ thứ 2 đến Chủ nhật.",
+        "cta": "Đổi 350 pts",
+        "mobileMeta": "350 pts • Xuân Thủy",
+        "mobileShort": "Giảm 20% Trạm Đọc Coffee"
+      }
+    ],
+    "stats": [
+      {
+        "value": "+310",
+        "label": "Tháng này"
+      },
+      {
+        "value": "Top 12%",
+        "label": "Khóa K67"
+      }
+    ],
+    "tier": "Thành viên Tích cực",
+    "tips": [
+      "Chia sẻ đề thi / slide +40 pts",
+      "Tham gia Workshop CLB +30 pts",
+      "Review địa điểm có ảnh +25 pts"
+    ],
+    "vouchers": [
+      {
+        "id": "voucher-1",
+        "title": "In 50 trang A4 miễn phí",
+        "code": "Mã: UNI-PRINT-8421"
+      }
+    ]
+  },
   "VERIFY_VALUES": {
-    "school": "Trường Đại học Công nghệ",
-    "studentId": "22021456",
+    "email": "22021456@student.edu.vn",
     "program": "K67 — Công nghệ Thông tin",
-    "email": "22021456@student.edu.vn"
+    "school": "Trường Đại học Công nghệ",
+    "studentId": "22021456"
   }
 }

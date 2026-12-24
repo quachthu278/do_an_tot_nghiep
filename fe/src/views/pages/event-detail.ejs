@@ -1,0 +1,69 @@
+<%- include("../partials/portal-top") %>
+<%
+  var contextHtml = include("../partials/context-event-detail", { event: event });
+%>
+<div class="flex flex-col gap-gutter-md">
+  <article class="flex flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+    <img src="<%= event.image %>" alt="<%= event.imageAlt %>" width="1280" height="420" class="h-44 w-full border-b border-outline-variant object-cover lg:h-56">
+
+    <div class="flex flex-col gap-gutter-md p-gutter-md lg:p-gutter-lg">
+      <header class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container"><%= event.club %></span>
+          <span class="font-label text-label-sm tabular-nums text-primary"><%= event.points %></span>
+        </div>
+        <h2 class="text-balance font-headline text-headline-md text-on-surface lg:text-headline-lg"><%= event.title %></h2>
+        <ul class="m-0 flex list-none flex-col gap-1 p-0 font-body text-body-md text-on-surface-variant">
+          <li class="flex items-center gap-1.5"><span class="shrink-0 text-primary"><%- icon("calendar", "h-[18px] w-[18px]") %></span><%= event.date %></li>
+          <li class="flex items-center gap-1.5"><span class="shrink-0 text-primary"><%- icon("map-pin", "h-[18px] w-[18px]") %></span><%= event.location %></li>
+        </ul>
+      </header>
+
+      <section class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+        <h3 class="font-headline text-title-lg text-on-surface"><%= t.eventDetail.agendaTitle %></h3>
+        <ol class="m-0 flex list-none flex-col gap-gutter-md p-0">
+          <% event.agenda.forEach(function (slot) { %>
+            <li class="flex items-start gap-gutter-md">
+              <span class="w-12 shrink-0 font-mono text-mono-sm tabular-nums text-primary"><%= slot.time %></span>
+              <span class="flex min-w-0 flex-col gap-0.5 border-l border-outline-variant pl-gutter-md">
+                <span class="font-label text-label-lg text-on-surface"><%= slot.title %></span>
+                <span class="text-pretty font-body text-body-md text-on-surface-variant"><%= slot.text %></span>
+              </span>
+            </li>
+          <% }); %>
+        </ol>
+      </section>
+
+      <section class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+        <h3 class="font-label text-label-sm text-on-surface-variant"><%= t.eventDetail.speakerLabel %></h3>
+        <div class="flex items-start gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+          <img src="<%= event.speaker.avatar %>" alt="" width="44" height="44" class="h-11 w-11 shrink-0 rounded-full border border-outline-variant object-cover">
+          <div class="min-w-0">
+            <p class="font-label text-label-lg text-on-surface"><%= event.speaker.name %></p>
+            <p class="mt-0.5 font-body text-label-md text-on-surface-variant"><%= event.speaker.role %></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="flex flex-wrap items-center justify-between gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <ul class="m-0 flex list-none items-center gap-gutter-xs p-0">
+            <% event.attendees.forEach(function (person) { %>
+              <li>
+                <% if (person.avatar) { %>
+                  <img src="<%= person.avatar %>" alt="<%= person.name %>" width="32" height="32" class="h-8 w-8 rounded-full border-2 border-surface-container-lowest object-cover">
+                <% } else { %>
+                  <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-surface-container-lowest bg-primary font-headline text-label-sm text-on-primary"><%= person.initials %></span>
+                <% } %>
+              </li>
+            <% }); %>
+          </ul>
+          <p class="font-label text-label-md text-on-surface-variant"><%= event.attendeeCount %></p>
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <div class="lg:hidden"><%- contextHtml %></div>
+</div>
+<%- include("../partials/portal-bottom", { contextHtml: contextHtml }) %>

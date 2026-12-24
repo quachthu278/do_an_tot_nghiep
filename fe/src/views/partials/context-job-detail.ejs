@@ -1,0 +1,23 @@
+<form class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md" method="post" action="/portal/careers/<%= job.jobId %>/apply" data-js-form>
+  <h2 class="font-headline text-title-lg text-on-surface"><%= t.jobDetail.applyTitle %></h2>
+
+  <div class="flex items-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+    <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary text-on-primary"><%- icon("file-text", "h-[18px] w-[18px]") %></span>
+    <div class="min-w-0">
+      <p class="truncate font-label text-label-md text-on-surface"><%= job.cv.name %></p>
+      <p class="truncate font-mono text-mono-sm text-on-surface-variant"><%= job.cv.meta %></p>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <label for="job-cover" class="font-label text-label-sm text-on-surface-variant"><%= t.jobDetail.coverLabel %></label>
+    <textarea id="job-cover" name="cover" rows="4" placeholder="<%= t.jobDetail.coverPlaceholder %>" class="rounded-md border border-outline-variant bg-surface-container px-gutter-sm py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:bg-surface-container-lowest focus:outline-none"></textarea>
+  </div>
+
+  <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2.5 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container"><%= t.jobDetail.submit %></button>
+  <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs text-center font-body text-label-md text-on-surface-variant"></p>
+
+  <p class="flex items-start gap-1.5 border-t border-outline-variant pt-gutter-sm font-body text-label-sm text-on-surface-variant">
+    <span class="shrink-0 text-secondary"><%- icon("verified", "h-4 w-4") %></span><span><%= job.partnerNote %></span>
+  </p>
+</form>

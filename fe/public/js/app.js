@@ -77,7 +77,7 @@
     });
     var visible = 0;
     list.querySelectorAll("[data-filter-item]").forEach(function (item) {
-      var show = value === "all" || item.dataset.category === value;
+      var show = value === "all" || (item.dataset.category || "").split(" ").indexOf(value) !== -1;
       item.hidden = !show;
       if (show) {
         visible += 1;
@@ -543,7 +543,7 @@
         }
       })
       .catch(function () {
-        toast(form.dataset.networkError || "Không thể gửi biểu mẫu.");
+        toast(form.dataset.networkError || doc.documentElement.dataset.networkError || "");
       })
       .finally(function () {
         if (submitBtn) {
@@ -554,7 +554,7 @@
 
   doc.addEventListener("submit", function (event) {
     var form = event.target;
-    if (form && form.matches && form.matches("[data-search-form]")) {
+    if (form && form.matches && form.matches("[data-search-form]:not([data-search-page])")) {
       event.preventDefault();
       toast(form.dataset.unavailable);
     }

@@ -9,7 +9,7 @@
     "css:build": "tailwindcss -i ./src/styles/app.css -o ./public/css/app.css --minify",
     "build": "npm run css:build",
     "start": "node server.js",
-    "check": "node --check server.js"
+    "check": "node --check server.js && node --check src/routes/portal.js && node --check src/routes/public.js && node --check src/lib/http.js && node --check src/lib/navigation.js && node --check src/lib/icons.js && node --check src/data/store.js && node --check public/js/app.js"
   },
   "dependencies": {
     "@fontsource-variable/source-code-pro": "5.3.2",

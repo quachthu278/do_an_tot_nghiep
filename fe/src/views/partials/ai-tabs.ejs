@@ -1,0 +1,13 @@
+<%
+  var aiCurrent = typeof activeAiTab !== "undefined" ? activeAiTab : "";
+  var aiTabItems = [
+    { id: "study", href: "/portal/ai/study", label: t.aiCommon.tabs.study },
+    { id: "speaking", href: "/portal/ai/speaking", label: t.aiCommon.tabs.speaking },
+    { id: "writing", href: "/portal/ai/writing", label: t.aiCommon.tabs.writing }
+  ];
+%>
+<nav aria-label="<%= t.aiCommon.tabsLabel %>" class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+  <% aiTabItems.forEach(function (item) { var active = item.id === aiCurrent; %>
+    <a href="<%= item.href %>" <%- active ? 'aria-current="page"' : '' %> class="shrink-0 rounded-full px-gutter-md py-1.5 font-label text-label-md motion-state-change <%= active ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>"><%= item.label %></a>
+  <% }); %>
+</nav>

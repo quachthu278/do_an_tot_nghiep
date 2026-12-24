@@ -75,7 +75,8 @@
           <% if (isTeam) { %>
             <a href="/portal/mentor/<%= listing.id %>" class="inline-flex items-center justify-center rounded-full bg-primary px-gutter-lg py-2 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container"><%= t.mentor.actions.apply %></a>
           <% } else { %>
-            <button type="button" data-notice="<%= unavailable(t.mentor.actions.invite) %>" class="inline-flex items-center justify-center rounded-full bg-primary px-gutter-lg py-2 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container"><%= t.mentor.actions.invite %></button>
+            <a href="/portal/mentor/booking/nguyen-minh-anh" class="inline-flex items-center justify-center rounded-full bg-primary px-gutter-lg py-2 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container"><%= t.mentor.actions.book %></a>
+            <button type="button" data-notice="<%= unavailable(t.mentor.actions.invite) %>" class="inline-flex items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-lg py-2 font-label text-label-md text-on-surface motion-state-change hover:bg-surface-container"><%= t.mentor.actions.invite %></button>
           <% } %>
         </footer>
       </article>

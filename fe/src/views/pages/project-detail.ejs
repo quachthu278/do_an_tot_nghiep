@@ -1,0 +1,48 @@
+<%- include("../partials/portal-top") %>
+<%
+  var contextHtml = include("../partials/context-project-detail", { project: project });
+  var taskTone = {
+    error: "bg-error-container text-on-error-container",
+    secondary: "bg-secondary-container text-on-secondary-container",
+    success: "bg-secondary-container text-secondary"
+  };
+%>
+<div class="flex flex-col gap-gutter-md">
+  <section class="flex flex-col gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+    <header class="flex flex-col gap-gutter-xs">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="font-mono text-mono-sm text-on-surface-variant"><%= project.course %></span>
+        <span class="rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container"><%= project.status %></span>
+      </div>
+      <h2 class="text-balance font-headline text-headline-md text-on-surface lg:text-headline-lg"><%= project.title %></h2>
+    </header>
+
+    <div class="flex items-center gap-gutter-sm">
+      <div class="h-2.5 flex-1 overflow-hidden rounded-full bg-surface-container">
+        <div class="h-full rounded-full bg-primary" style="width: <%= project.progressValue %>%"></div>
+      </div>
+      <span class="font-mono text-mono-sm tabular-nums text-primary"><%= project.progressLabel %></span>
+    </div>
+
+    <section class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h3 class="font-headline text-title-lg text-on-surface"><%= t.projectDetail.tasksTitle %></h3>
+        <span class="rounded-full bg-surface-container px-2.5 py-0.5 font-label text-label-sm text-on-surface-variant"><%= project.tasksCount %></span>
+      </div>
+      <ul class="m-0 flex list-none flex-col gap-gutter-sm p-0">
+        <% project.tasks.forEach(function (task) { %>
+          <li class="flex flex-wrap items-center justify-between gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+            <div class="min-w-0 flex-1">
+              <p class="font-label text-label-lg text-on-surface"><%= task.title %></p>
+              <p class="mt-0.5 font-body text-label-md text-on-surface-variant"><%= task.meta %></p>
+            </div>
+            <span class="shrink-0 rounded-full px-2.5 py-0.5 font-label text-label-sm <%= taskTone[task.tone] %>"><%= task.status %></span>
+          </li>
+        <% }); %>
+      </ul>
+    </section>
+  </section>
+
+  <div class="lg:hidden"><%- contextHtml %></div>
+</div>
+<%- include("../partials/portal-bottom", { contextHtml: contextHtml }) %>

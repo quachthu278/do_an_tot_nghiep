@@ -1,0 +1,7 @@
+<section class="flex flex-col gap-gutter-sm rounded-lg border border-secondary/40 bg-secondary-container/30 p-gutter-md">
+  <h2 class="flex items-center gap-1.5 font-headline text-title-lg text-on-surface"><span class="text-secondary"><%- icon("award", "h-5 w-5") %></span><%= t.placeDetail.offerTitle %></h2>
+  <p class="text-pretty font-body text-body-md text-on-surface"><%= detail.offer %></p>
+  <a href="/portal/unipoints" class="inline-flex items-center justify-center gap-gutter-sm self-start rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container">
+    <%- icon("award", "h-[18px] w-[18px]") %><%= t.placeDetail.offerAction %>
+  </a>
+</section>

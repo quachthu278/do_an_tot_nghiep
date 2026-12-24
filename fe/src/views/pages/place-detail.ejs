@@ -1,0 +1,53 @@
+<%- include("../partials/portal-top") %>
+<% var contextHtml = include("../partials/context-place-detail", { detail: detail }); %>
+<div class="flex flex-col gap-gutter-md">
+  <article class="flex flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+    <img src="<%= detail.image || place.image %>" alt="<%= detail.imageAlt || place.imageAlt %>" width="1280" height="480" class="h-48 w-full border-b border-outline-variant object-cover lg:h-64">
+
+    <div class="flex flex-col gap-gutter-md p-gutter-md lg:p-gutter-lg">
+      <header class="flex flex-col gap-gutter-xs">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <% if (detail.verified) { %>
+            <span class="inline-flex items-center gap-1 rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container"><%- icon("verified", "h-[13px] w-[13px]") %><%= t.placeDetail.verified %></span>
+          <% } %>
+          <span class="font-label text-label-md tabular-nums text-warning"><%= detail.rating %></span>
+        </div>
+        <h2 class="text-balance font-headline text-headline-md text-on-surface lg:text-headline-lg"><%= detail.title %></h2>
+        <p class="text-pretty font-body text-body-md text-on-surface-variant"><%= detail.meta %></p>
+      </header>
+
+      <ul class="m-0 grid list-none grid-cols-1 gap-gutter-sm p-0 sm:grid-cols-3">
+        <% detail.attributes.forEach(function (attr) { %>
+          <li class="rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+            <p class="font-label text-label-sm text-on-surface-variant"><%= attr.label %></p>
+            <p class="mt-0.5 font-headline text-title-md text-on-surface"><%= attr.value %></p>
+          </li>
+        <% }); %>
+      </ul>
+
+      <section class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+        <h3 class="font-headline text-title-lg text-on-surface"><%= t.placeDetail.reviewsTitle %></h3>
+        <ul class="m-0 flex list-none flex-col gap-gutter-sm p-0">
+          <% detail.reviews.forEach(function (review) { %>
+            <li class="flex items-start gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-headline text-label-sm text-on-primary"><%= review.author.charAt(0) %></span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <p class="font-label text-label-lg text-on-surface"><%= review.author %></p>
+                  <p class="shrink-0 font-mono text-mono-sm text-warning"><%= review.meta %></p>
+                </div>
+                <p class="mt-1 text-pretty font-body text-body-md text-on-surface"><%= review.text %></p>
+              </div>
+            </li>
+          <% }); %>
+        </ul>
+        <button type="button" data-notice="<%= t.placeDetail.reviewUnavailable %>" class="inline-flex w-full items-center justify-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-label text-label-lg text-on-surface motion-state-change hover:bg-surface-container sm:w-auto sm:self-start">
+          <%- icon("edit", "h-[18px] w-[18px]") %><%= t.placeDetail.action %>
+        </button>
+      </section>
+    </div>
+  </article>
+
+  <div class="lg:hidden"><%- contextHtml %></div>
+</div>
+<%- include("../partials/portal-bottom", { contextHtml: contextHtml }) %>

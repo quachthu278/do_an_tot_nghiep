@@ -1,0 +1,123 @@
+<%- include("../partials/portal-top") %>
+<%
+  var contextHtml = include("../partials/context-ai-writing", { writing: writing });
+  var unavailable = function (action) { return t.portal.unavailable.replace("{action}", action); };
+  var vocabMax = Math.max.apply(null, writing.vocab.days.map(function (day) { return day.v; }));
+%>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex items-start justify-between gap-gutter-sm">
+    <div class="flex flex-col gap-gutter-xs">
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="inline-flex items-center gap-1 rounded-full bg-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-on-secondary-container"><%- icon("sparkles", "h-3.5 w-3.5") %><span class="hidden lg:inline"><%= writing.taskLabel %></span><span class="lg:hidden"><%= t.aiWriting.taskBadge %> • <%= t.aiWriting.wordLabel %></span></span>
+        <span class="hidden font-label text-label-md text-on-surface-variant lg:inline"><%= writing.wordCount %></span>
+      </div>
+      <div>
+        <h1 class="font-headline text-headline-md text-on-surface lg:text-headline-lg"><%= t.aiWriting.title %></h1>
+        <p class="mt-1 hidden text-pretty font-body text-body-md text-on-surface-variant lg:block"><%= t.aiWriting.subtitle %></p>
+      </div>
+    </div>
+    <span class="hidden shrink-0 items-center rounded-full bg-secondary-container px-gutter-md py-1.5 font-mono text-mono-sm text-on-secondary-container lg:inline-flex"><%= writing.overallBand %></span>
+    <button type="button" data-notice="<%= t.aiWriting.unavailable %>" class="inline-flex shrink-0 items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container lg:hidden">
+      <%- icon("sparkles", "h-4 w-4") %><%= t.aiWriting.mobileAction %>
+    </button>
+  </header>
+
+  <%- include("../partials/ai-tabs", { activeAiTab: "writing" }) %>
+
+  <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+    <p class="font-label text-label-sm text-on-surface-variant"><%= t.aiWriting.topicLabel %></p>
+    <p class="mt-1 font-label text-label-md text-secondary"><%= writing.topicLabel %></p>
+    <p class="mt-gutter-xs text-balance font-headline text-title-md text-on-surface lg:text-title-lg"><%= writing.prompt %></p>
+  </section>
+
+  <div class="grid grid-cols-1 gap-gutter-md xl:grid-cols-2">
+    <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 class="flex items-center gap-1.5 font-headline text-title-lg text-on-surface">
+          <span class="text-primary"><%- icon("book-open", "h-[18px] w-[18px]") %></span><span class="hidden lg:inline"><%= writing.vocab.title %></span><span class="lg:hidden"><%= t.aiWriting.mobileProgressTitle %></span>
+        </h2>
+        <div class="text-right">
+          <p class="font-mono text-mono-sm tabular-nums text-on-surface"><%= writing.vocab.count %></p>
+          <p class="font-mono text-mono-sm text-secondary"><%= writing.vocab.delta %></p>
+        </div>
+      </div>
+      <div class="mt-gutter-md flex items-end justify-between gap-gutter-sm">
+        <% writing.vocab.days.forEach(function (day) { var height = Math.round((day.v / vocabMax) * 64) + 12; %>
+          <div class="flex min-w-0 flex-1 flex-col items-center gap-1">
+            <div class="w-full max-w-8 rounded-t-md bg-secondary/70" style="height: <%= height %>px"></div>
+            <span class="font-mono text-mono-sm tabular-nums text-on-surface-variant"><%= day.v %></span>
+            <span class="font-label text-label-sm text-on-surface-variant"><%= day.d %></span>
+          </div>
+        <% }); %>
+      </div>
+      <p class="mt-gutter-sm font-mono text-mono-sm text-on-surface-variant lg:hidden"><%= t.aiWriting.mobileProgressMeta %></p>
+    </section>
+
+    <section class="hidden rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:block lg:p-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 class="font-headline text-title-lg text-on-surface"><%= writing.band.title %></h2>
+        <span class="font-mono text-mono-sm text-on-surface-variant"><%= writing.band.sub %></span>
+      </div>
+      <div class="mt-gutter-md flex items-end justify-between gap-gutter-sm">
+        <% writing.band.points.forEach(function (point, index) { var prev = index === 0 ? point.v : writing.band.points[index - 1].v; var height = Math.round((point.v - 5.5) * 56) + 12; %>
+          <div class="flex min-w-0 flex-1 flex-col items-center gap-1">
+            <div class="w-full max-w-8 rounded-t-md <%= point.v >= prev ? 'bg-primary' : 'bg-surface-container-highest' %>" style="height: <%= height %>px"></div>
+            <span class="font-mono text-mono-sm tabular-nums text-on-surface-variant"><%= point.v.toFixed(1) %></span>
+            <span class="font-label text-label-sm text-on-surface-variant"><%= point.d %></span>
+          </div>
+        <% }); %>
+      </div>
+      <p class="mt-gutter-sm flex items-center gap-1.5 font-label text-label-md text-secondary"><%- icon("trending-up", "h-4 w-4") %><%= writing.band.current %></p>
+    </section>
+  </div>
+
+  <section class="flex flex-col gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+    <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-on-surface"><span class="hidden lg:inline"><%= writing.essayTitle %></span><span class="lg:hidden"><%= t.aiWriting.mobileAnalysisTitle %></span></h2>
+      <span class="hidden rounded-full bg-error-container px-2.5 py-0.5 font-label text-label-sm text-on-error-container lg:inline"><%= writing.essayNote %></span>
+    </header>
+
+    <p class="hidden text-pretty font-body text-body-lg leading-relaxed text-on-surface lg:block">
+      <%= writing.essayLead %>
+      <mark class="rounded-sm bg-error-container px-0.5 text-on-error-container"><strong><%= writing.essayBody %></strong></mark>
+      <mark class="rounded-sm bg-secondary-container px-0.5 text-on-secondary-container"><strong><%= writing.essayHighlight %></strong></mark>
+      <%= writing.essayTail %>
+    </p>
+    <p class="text-pretty font-body text-body-md italic text-on-surface lg:hidden"><%= writing.mobileEssay %></p>
+
+    <ul class="m-0 hidden list-none flex-col gap-gutter-sm p-0 lg:flex">
+      <% writing.errors.forEach(function (error) { %>
+        <li class="flex items-start gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+          <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-container text-primary"><%- icon(error.icon, "h-4 w-4") %></span>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-on-surface"><%= error.kind %></p>
+            <p class="mt-0.5 font-body text-body-md text-on-surface-variant"><span class="font-mono text-mono-sm text-error"><%= error.from %></span> → <%= error.to %></p>
+          </div>
+        </li>
+      <% }); %>
+    </ul>
+
+    <ul class="m-0 flex list-none flex-col gap-1 p-0 font-body text-body-md text-on-surface-variant lg:hidden">
+      <li>• <%= t.aiWriting.mobileErrorsLabel %>: <%= writing.errors[0].mobileText %></li>
+      <li>• <%= t.aiWriting.mobileVocabLabel %>: <%= writing.errors[1].mobileText %></li>
+    </ul>
+
+    <footer class="flex flex-wrap items-center justify-between gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <span class="flex items-center gap-1.5 font-label text-label-md text-success"><%- icon("check-circle", "h-4 w-4") %><%= t.aiWriting.progressLabel %></span>
+        <span class="font-mono text-mono-sm text-on-surface-variant"><%= t.aiWriting.wordLabel %></span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" data-notice="<%= unavailable(t.aiWriting.edit) %>" class="inline-flex items-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-lg text-on-surface motion-state-change hover:bg-surface-container">
+          <%- icon("edit", "h-[18px] w-[18px]") %><span class="hidden lg:inline"><%= t.aiWriting.edit %></span><span class="lg:hidden"><%= t.aiWriting.mobileEdit %></span>
+        </button>
+        <button type="button" data-notice="<%= t.aiWriting.unavailable %>" class="inline-flex items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container lg:px-gutter-lg">
+          <%- icon("sparkles", "h-[18px] w-[18px]") %><span class="hidden lg:inline"><%= t.aiWriting.regrade %></span><span class="lg:hidden"><%= t.aiWriting.mobileRegrade %></span>
+        </button>
+      </div>
+    </footer>
+  </section>
+
+  <div class="lg:hidden"><%- contextHtml %></div>
+</div>
+<%- include("../partials/portal-bottom", { contextHtml: contextHtml }) %>

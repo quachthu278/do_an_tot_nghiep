@@ -1,0 +1,83 @@
+<%- include("../partials/portal-top") %>
+<%
+  var contextHtml = include("../partials/context-ai-study", { study: study, documents: study.documents, sessions: study.sessions });
+  var unavailable = function (action) { return t.portal.unavailable.replace("{action}", action); };
+  var modes = [
+    { id: "qa", label: t.aiStudy.modes.qa, mobileLabel: t.aiStudy.mobileModes.qa },
+    { id: "quiz", label: t.aiStudy.modes.quiz, mobileLabel: t.aiStudy.mobileModes.quiz },
+    { id: "summary", label: t.aiStudy.modes.summary, mobileLabel: t.aiStudy.mobileModes.summary }
+  ];
+%>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex flex-col gap-gutter-xs">
+    <h1 class="font-headline text-headline-md text-on-surface lg:text-headline-lg"><%= t.aiStudy.title %></h1>
+    <p class="hidden font-body text-body-md text-on-surface-variant lg:block"><%= t.aiStudy.subtitle %></p>
+    <p class="flex items-center gap-1 font-mono text-mono-sm text-on-surface-variant lg:hidden">
+      <span class="text-primary"><%- icon("file-text", "h-3.5 w-3.5") %></span><%= study.mobileSource %>
+    </p>
+  </header>
+
+  <%- include("../partials/ai-tabs", { activeAiTab: "study" }) %>
+
+  <div role="group" aria-label="<%= t.aiStudy.modesLabel %>" class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+    <% modes.forEach(function (mode, index) { var active = mode.id === "qa"; %>
+      <button type="button" aria-pressed="<%= active ? 'true' : 'false' %>" data-notice="<%= active ? '' : unavailable(mode.label) %>" class="shrink-0 rounded-full px-gutter-md py-1.5 font-label text-label-md motion-state-change <%= active ? 'bg-secondary-container text-on-secondary-container' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>">
+        <span class="hidden lg:inline"><%= mode.label %></span><span class="lg:hidden"><%= mode.mobileLabel %></span>
+      </button>
+    <% }); %>
+    <span class="ml-auto shrink-0 rounded-full bg-surface-container px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant"><%= study.course %></span>
+    <button type="button" data-notice="<%= t.aiStudy.uploaded %>" class="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md text-on-surface motion-state-change hover:bg-surface-container lg:hidden">
+      <%- icon("cloud-upload", "h-4 w-4") %><%= t.aiStudy.mobileUpload %>
+    </button>
+  </div>
+
+  <section class="flex flex-col gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+    <div class="flex justify-end">
+      <p class="max-w-[92%] rounded-lg rounded-br-sm bg-primary px-gutter-md py-gutter-sm font-body text-body-md text-on-primary lg:max-w-[70%]"><%= study.question %></p>
+    </div>
+
+    <article class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <p class="flex items-center gap-1.5 font-label text-label-lg text-on-surface">
+          <span class="text-primary"><%- icon("sparkles", "h-[18px] w-[18px]") %></span><%= t.aiStudy.assistantName %>
+        </p>
+        <span class="rounded-full bg-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-on-secondary-container"><%= study.source %></span>
+      </header>
+
+      <p class="text-pretty font-body text-body-md text-on-surface"><%= study.answerIntro %></p>
+      <ol class="m-0 flex list-decimal flex-col gap-gutter-xs pl-5 font-body text-body-md text-on-surface">
+        <% study.conditions.forEach(function (item) { %>
+          <li><strong class="font-label text-on-surface"><%= item.term %>:</strong> <%= item.rest %></li>
+        <% }); %>
+      </ol>
+      <p class="text-pretty font-body text-body-md text-on-surface-variant"><%= study.remedy %></p>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <button type="button" data-notice="<%= unavailable(t.aiStudy.answerActions.quiz) %>" class="inline-flex items-center gap-gutter-sm rounded-full bg-secondary-container px-gutter-md py-2 font-label text-label-md text-on-secondary-container motion-state-change hover:opacity-90">
+          <%- icon("sparkles", "h-4 w-4") %><span class="hidden lg:inline"><%= t.aiStudy.answerActions.quiz %></span><span class="lg:hidden"><%= t.aiStudy.mobileModes.quiz %></span>
+        </button>
+        <button type="button" data-notice="<%= unavailable(t.aiStudy.answerActions.save) %>" class="inline-flex items-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-on-surface motion-state-change hover:bg-surface-container">
+          <%- icon("bookmark", "h-4 w-4") %><span class="hidden lg:inline"><%= t.aiStudy.answerActions.save %></span><span class="lg:hidden"><%= t.aiStudy.answerActions.save.split(" ").slice(0, 2).join(" ") %></span>
+        </button>
+      </div>
+    </article>
+
+    <div role="group" aria-label="<%= t.aiStudy.suggestionsLabel %>" class="flex flex-wrap items-center gap-1.5">
+      <% study.suggestions.forEach(function (suggestion) { %>
+        <button type="button" data-notice="<%= t.aiStudy.unavailable %>" class="rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md text-on-surface-variant motion-state-change hover:bg-surface-container"><%= suggestion %></button>
+      <% }); %>
+    </div>
+
+    <form class="flex items-center gap-gutter-sm border-t border-outline-variant pt-gutter-md" method="post" action="/portal/ai/study" data-js-form>
+      <label for="ai-study-question" class="sr-only"><%= t.aiStudy.composerLabel %></label>
+      <input id="ai-study-question" name="question" type="text" required autocomplete="off" placeholder="<%= t.aiStudy.composerPlaceholder %>" class="min-w-0 flex-1 rounded-full border border-outline-variant bg-surface-container px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:bg-surface-container-lowest focus:outline-none focus:ring-1 focus:ring-primary">
+      <button type="submit" class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-primary px-gutter-md py-2.5 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container lg:px-gutter-lg">
+        <%- icon("send", "h-[18px] w-[18px]") %><span class="hidden lg:inline"><%= t.aiStudy.send %></span>
+      </button>
+      <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-md text-on-surface-variant"></p>
+    </form>
+  </section>
+
+  <div class="lg:hidden"><%- contextHtml %></div>
+</div>
+<%- include("../partials/portal-bottom", { contextHtml: contextHtml }) %>

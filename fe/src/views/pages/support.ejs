@@ -1,0 +1,102 @@
+<%- include("../partials/portal-top") %>
+<%
+  var topicFilters = [
+    { id: "all", label: t.support.topicsFilters[0] },
+    { id: "verify", label: t.support.topicsFilters[1] },
+    { id: "unipoints", label: t.support.topicsFilters[2] },
+    { id: "market", label: t.support.topicsFilters[3] }
+  ];
+%>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex flex-col gap-gutter-sm">
+    <div class="flex flex-wrap items-center gap-gutter-sm">
+      <% support.badges.forEach(function (badge, index) { %>
+        <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-label text-label-sm <%= index === 0 ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container text-on-surface-variant' %>"><%- icon(index === 0 ? "chat" : "clock", "h-[13px] w-[13px]") %><%= badge %></span>
+      <% }); %>
+    </div>
+    <div>
+      <h1 class="font-headline text-headline-md text-on-surface lg:text-headline-lg"><span class="hidden lg:inline"><%= t.support.title %></span><span class="lg:hidden"><%= t.support.mobileTitle %></span></h1>
+      <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.support.subtitle %></p>
+    </div>
+  </header>
+
+  <div role="group" aria-label="<%= t.support.topicsLabel %>" class="hidden items-center gap-gutter-sm overflow-x-auto pb-1 lg:flex" data-filter-group="support">
+    <% topicFilters.forEach(function (filter, index) { %>
+      <button type="button" aria-pressed="<%= index === 0 ? 'true' : 'false' %>" data-filter-value="<%= filter.id %>" class="shrink-0 rounded-full px-gutter-md py-1.5 font-label text-label-md motion-state-change <%= index === 0 ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>"><%= filter.label %></button>
+    <% }); %>
+  </div>
+
+  <div class="hidden gap-gutter-md lg:grid lg:grid-cols-2" data-filter-list="support">
+    <% support.topics.forEach(function (topic) { %>
+      <a href="<%= topic.href %>" data-filter-item data-category="<%= topic.id.replace('topic-', '') %>" class="flex items-start gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md motion-state-change hover:border-primary">
+        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-secondary-container text-secondary"><%- icon(topic.icon, "h-5 w-5") %></span>
+        <span class="min-w-0">
+          <span class="block font-headline text-title-md text-on-surface"><%= topic.title %></span>
+          <span class="mt-0.5 block font-body text-body-md text-on-surface-variant"><%= topic.description %></span>
+          <span class="mt-1 block font-label text-label-sm text-primary"><%= topic.count %></span>
+        </span>
+      </a>
+    <% }); %>
+    <p data-filter-empty="support" hidden class="rounded-lg border border-dashed border-outline-variant bg-surface-container-lowest p-gutter-lg text-center font-body text-body-md text-on-surface-variant lg:col-span-2"><%= t.places.empty %></p>
+  </div>
+
+  <div class="grid grid-cols-2 gap-gutter-sm lg:hidden">
+    <% support.topics.forEach(function (topic) { %>
+      <a href="<%= topic.href %>" class="flex flex-col gap-1 rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-sm">
+        <span class="text-primary"><%- icon(topic.icon, "h-5 w-5") %></span>
+        <span class="font-label text-label-md text-on-surface"><%= topic.title.split(" ").slice(0, 3).join(" ") %></span>
+        <span class="font-body text-label-sm text-on-surface-variant"><%= topic.count %></span>
+      </a>
+    <% }); %>
+  </div>
+
+  <section class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.support.faqTitle %></h2>
+    <div class="flex flex-col gap-gutter-sm">
+      <% support.faqs.forEach(function (faq) { %>
+        <details class="group rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-gutter-sm font-label text-label-lg text-on-surface">
+            <span><span class="hidden lg:inline"><%= faq.question %></span><span class="lg:hidden"><%= faq.mobileQuestion || faq.question %></span></span>
+            <span class="shrink-0 text-on-surface-variant transition-transform group-open:rotate-180"><%- icon("chevron-down", "h-5 w-5") %></span>
+          </summary>
+          <p class="mt-gutter-xs text-pretty border-t border-outline-variant pt-gutter-xs font-body text-body-md text-on-surface-variant"><span class="hidden lg:inline"><%= faq.answer %></span><span class="lg:hidden"><%= faq.mobileAnswer || faq.answer %></span></p>
+        </details>
+      <% }); %>
+    </div>
+  </section>
+
+  <div class="grid grid-cols-1 gap-gutter-md lg:grid-cols-[minmax(0,1fr)_320px]">
+    <form class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg" method="post" action="/portal/support" data-js-form>
+      <h2 class="flex items-center gap-1.5 font-headline text-title-lg text-on-surface"><span class="text-primary"><%- icon("file-text", "h-5 w-5") %></span><%= t.support.formTitle %></h2>
+      <div class="flex flex-col gap-1">
+        <label for="support-topic" class="font-label text-label-sm text-on-surface-variant"><%= t.support.formTopicLabel %></label>
+        <select id="support-topic" name="topic" class="rounded-md border border-outline-variant bg-surface-container px-2.5 py-2 font-body text-body-md text-on-surface">
+          <% support.formTopics.forEach(function (topic) { %><option><%= topic %></option><% }); %>
+        </select>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="support-detail" class="font-label text-label-sm text-on-surface-variant"><%= t.support.formDetailLabel %></label>
+        <textarea id="support-detail" name="detail" rows="4" required placeholder="<%= t.support.formPlaceholder %>" class="rounded-md border border-outline-variant bg-surface-container px-gutter-sm py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:bg-surface-container-lowest focus:outline-none"></textarea>
+      </div>
+      <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm self-start rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container">
+        <span class="hidden lg:inline"><%= t.support.formSubmit %></span><span class="lg:hidden"><%= t.support.mobileSubmit %></span>
+      </button>
+      <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs text-center font-body text-label-md text-on-surface-variant"></p>
+    </form>
+
+    <aside class="flex flex-col gap-gutter-md">
+      <section class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+        <h2 class="font-headline text-title-lg text-on-surface"><%= t.support.statusTitle %></h2>
+        <p class="flex items-center gap-1.5 font-label text-label-md text-success"><span class="inline-block h-2.5 w-2.5 rounded-full bg-success"></span><%= support.systemStatus %></p>
+        <a href="/portal/states" class="inline-flex items-center gap-gutter-sm font-label text-label-md text-primary hover:underline"><%= t.states.loadingDemoTitle %><%- icon("arrow-forward", "h-4 w-4") %></a>
+        <p class="border-t border-outline-variant pt-gutter-sm font-body text-label-sm text-on-surface-variant"><%= support.contact %></p>
+      </section>
+      <section class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.support.mobileContact %></h2>
+        <p class="font-body text-body-md text-on-surface-variant"><%= t.support.mobileResponse %></p>
+        <a href="mailto:hotro@uninexus.edu.vn" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-primary motion-state-change hover:bg-surface-container"><%- icon("mail", "h-4 w-4") %>hotro@uninexus.edu.vn</a>
+      </section>
+    </aside>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

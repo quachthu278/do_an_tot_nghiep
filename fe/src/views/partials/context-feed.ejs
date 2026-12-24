@@ -15,6 +15,7 @@
         </li>
       <% }); %>
     </ul>
+    <a href="/portal/schedule" class="mt-gutter-sm inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline"><%- icon("calendar", "h-4 w-4") %><%= t.feed.context.viewSchedule %></a>
   </section>
 
   <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
@@ -27,12 +28,13 @@
         <li class="rounded-full bg-surface-container px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant"><%= course %></li>
       <% }); %>
     </ul>
+    <a href="/portal/library" class="mt-gutter-sm inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline"><%- icon("bookmark", "h-4 w-4") %><%= t.feed.context.viewLibrary %></a>
   </section>
 
   <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md">
     <div class="flex items-center justify-between gap-gutter-sm">
       <h2 class="font-headline text-title-lg text-on-surface"><%= t.feed.context.clubsTitle %></h2>
-      <span class="font-label text-label-md text-primary"><%= t.feed.context.explore %></span>
+      <a href="/portal/events" class="font-label text-label-md text-primary hover:underline"><%= t.feed.context.explore %></a>
     </div>
     <ul class="m-0 mt-gutter-sm flex list-none flex-col gap-gutter-sm p-0">
       <% clubs.forEach(function (item) { %>
