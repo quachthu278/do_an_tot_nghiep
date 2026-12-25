@@ -1,4 +1,5 @@
 <%- include("../partials/portal-top") %>
+<%- include("../partials/hub-links", { groupId: "feed" }) %>
 <%
   var contextHtml = include("../partials/context-feed", {
     deadlines: deadlines,
@@ -30,7 +31,7 @@
     </span>
   </header>
 
-  <a href="/portal/schedule" aria-label="<%= t.feed.deadlineLabel %>" class="flex items-center justify-between gap-gutter-sm rounded-md border border-primary bg-surface-container-lowest p-gutter-sm lg:hidden">
+  <div class="flex items-center justify-between gap-gutter-sm rounded-md border border-primary bg-surface-container-lowest p-gutter-sm lg:hidden">
     <div class="flex min-w-0 items-center gap-gutter-sm">
       <span class="shrink-0 text-warning"><%- icon("clock", "h-5 w-5") %></span>
       <div class="min-w-0">
@@ -38,8 +39,7 @@
         <p class="font-mono text-mono-sm tabular-nums text-warning"><%= deadlines[0].time %></p>
       </div>
     </div>
-    <span class="shrink-0 font-label text-label-md text-primary"><%= t.feed.deadlineAction %></span>
-  </a>
+  </div>
 
   <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
     <div role="group" aria-label="<%= t.feed.filters.label %>" class="flex flex-1 items-center gap-gutter-sm overflow-x-auto pb-1" data-filter-group="feed">

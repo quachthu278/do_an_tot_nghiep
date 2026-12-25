@@ -1,0 +1,40 @@
+<%- include("../partials/console-top") %>
+<%- include("../partials/hub-links", { groupId: "admin" }) %>
+<%
+  var maxTraffic = Math.max.apply(null, overview.traffic.map(function (point) { return point.value; }));
+%>
+<div class="flex flex-col gap-gutter-lg">
+  <section class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 xl:grid-cols-4">
+    <% overview.metrics.forEach(function (metric) { %>
+      <article class="flex flex-col gap-gutter-xs rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <span class="font-label text-label-md text-on-surface-variant"><%= metric.label %></span>
+        <span class="font-headline text-display-md-mobile tabular-nums lg:text-display-md <%= metric.tone === 'error' ? 'text-error' : 'text-primary' %>"><%= metric.value %></span>
+        <span class="font-mono text-mono-sm text-on-surface-variant"><%= metric.note %></span>
+      </article>
+    <% }); %>
+  </section>
+  <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+    <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-7">
+      <div><h2 class="font-headline text-title-md text-on-surface"><%= t.adminOverview.chartTitle %></h2><p class="font-mono text-mono-sm text-on-surface-variant"><%= t.adminOverview.chartNote %></p></div>
+      <div class="flex h-48 items-end justify-between gap-gutter-sm">
+        <% overview.traffic.forEach(function (point) { %>
+          <div class="flex flex-1 flex-col items-center gap-gutter-xs">
+            <span class="font-mono text-mono-sm tabular-nums text-primary"><%= point.value %>k</span>
+            <div class="w-full rounded-t-md bg-primary" style="height: <%= Math.round((point.value / maxTraffic) * 140) %>px"></div>
+            <span class="font-mono text-mono-sm text-on-surface-variant"><%= point.day %></span>
+          </div>
+        <% }); %>
+      </div>
+    </section>
+    <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-5">
+      <h2 class="font-headline text-title-md text-on-surface"><%= t.adminOverview.allocationTitle %></h2>
+      <% overview.allocation.forEach(function (item) { %>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm"><span class="font-label text-label-md text-on-surface"><%= item.name %></span><span class="font-mono text-mono-sm text-primary"><%= item.percent %>%</span></div>
+          <div class="h-2 overflow-hidden rounded-full bg-surface-container"><div class="h-full rounded-full bg-primary" style="width: <%= item.percent %>%"></div></div>
+        </div>
+      <% }); %>
+    </section>
+  </div>
+</div>
+<%- include("../partials/console-bottom") %>

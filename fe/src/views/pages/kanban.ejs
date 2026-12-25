@@ -1,0 +1,29 @@
+<%- include("../partials/portal-top") %>
+<%
+  var columnTone = { done: "bg-secondary-container text-on-secondary-container", doing: "bg-primary/10 text-primary", todo: "bg-surface-container text-on-surface-variant" };
+%>
+<div class="flex flex-col gap-gutter-md">
+  <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.kanban.subtitle %></p>
+  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= kanban.project %></h2>
+    <button type="button" data-notice="<%= t.kanban.addUnavailable %>" class="inline-flex items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%- icon("plus", "h-4 w-4") %><%= t.kanban.addTask %></button>
+  </div>
+  <div class="grid grid-cols-1 gap-gutter-md lg:grid-cols-3">
+    <% kanban.columns.forEach(function (column) { %>
+      <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-title-md text-on-surface"><%= column.title %></h2>
+          <span class="inline-flex h-6 min-w-6 items-center justify-center rounded-full px-2 font-label text-label-sm tabular-nums <%= columnTone[column.id] || columnTone.todo %>"><%= column.items.length %></span>
+        </header>
+        <% column.items.forEach(function (item) { %>
+          <article class="flex flex-col gap-1 rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm">
+            <p class="font-label text-label-lg text-on-surface"><%= item.title %></p>
+            <p class="font-body text-label-md text-on-surface-variant"><%= item.meta %></p>
+            <span class="mt-1 font-mono text-mono-sm text-primary"><%= item.due %></span>
+          </article>
+        <% }); %>
+      </section>
+    <% }); %>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

@@ -1,0 +1,21 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-md">
+  <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.roomBooking.subtitle %></p>
+  <h2 class="font-headline text-title-lg text-on-surface"><%= t.roomBooking.roomsTitle %></h2>
+  <div class="grid grid-cols-1 gap-gutter-md lg:grid-cols-2">
+    <% booking.rooms.forEach(function (room) { %>
+      <article class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm"><h3 class="font-headline text-title-md text-on-surface"><%= room.name %></h3><span class="rounded-full bg-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-on-secondary-container"><%= room.capacity %></span></div>
+        <p class="font-body text-label-md text-on-surface-variant"><%= room.meta %></p>
+        <span class="font-label text-label-md text-on-surface"><%= t.roomBooking.slotsLabel %></span>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <% room.slots.forEach(function (slot) { %>
+            <button type="button" data-notice="<%= t.roomBooking.bookUnavailable %>" class="rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-1.5 font-mono text-mono-sm text-on-surface hover:bg-surface-container"><%= slot %></button>
+          <% }); %>
+        </div>
+        <button type="button" data-notice="<%= t.roomBooking.bookUnavailable %>" class="mt-auto inline-flex w-fit items-center rounded-full bg-primary px-gutter-lg py-2 font-label text-label-md text-on-primary"><%= t.roomBooking.book %></button>
+      </article>
+    <% }); %>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

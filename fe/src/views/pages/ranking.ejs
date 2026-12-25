@@ -1,0 +1,71 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex flex-col gap-gutter-xs">
+    <span class="font-mono text-mono-sm text-primary"><%= ranking.semester %></span>
+    <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.ranking.subtitle %></p>
+    <div role="group" aria-label="<%= t.ranking.tabsLabel %>" class="flex flex-wrap items-center gap-gutter-xs">
+      <% ranking.tabs.forEach(function (tab, index) { %>
+        <button type="button" aria-pressed="<%= index === 0 ? 'true' : 'false' %>" data-notice="<%= t.ranking.tabUnavailable %>" class="rounded-full px-gutter-md py-1.5 font-label text-label-md motion-state-change <%= index === 0 ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>"><%= tab.label %></button>
+      <% }); %>
+    </div>
+  </header>
+
+  <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+    <div class="flex flex-col gap-gutter-lg lg:col-span-7">
+      <section aria-label="<%= t.ranking.podiumLabel %>" class="grid grid-cols-1 gap-gutter-md sm:grid-cols-3">
+        <% ranking.podium.forEach(function (item, index) { %>
+          <article class="flex h-full flex-col items-center gap-gutter-xs rounded-xl p-gutter-md text-center <%= index === 0 ? 'border-2 border-primary' : 'border border-outline-variant' %> bg-surface-container-lowest">
+            <span class="rounded-full px-2.5 py-0.5 font-mono text-mono-sm tabular-nums <%= index === 0 ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container text-on-surface-variant' %>"><%= t.ranking.rankLabel.replace("{rank}", item.rank) %></span>
+            <img src="<%= item.avatar %>" alt="" width="56" height="56" class="mt-1 h-14 w-14 rounded-full border object-cover <%= index === 0 ? 'border-primary' : 'border-outline-variant' %>">
+            <h2 class="font-headline text-title-md text-on-surface"><%= item.name %></h2>
+            <span class="font-body text-body-md text-on-surface-variant"><%= item.meta %></span>
+            <span class="mt-auto font-mono text-mono-sm tabular-nums <%= index === 0 ? 'text-primary' : 'text-on-surface' %>"><%= item.points %></span>
+          </article>
+        <% }); %>
+      </section>
+
+      <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-title-md text-on-surface"><%= t.ranking.listTitle %></h2>
+          <span class="font-label text-label-sm text-on-surface-variant"><%= ranking.updated %></span>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <% ranking.list.forEach(function (item) { %>
+            <div class="flex items-center justify-between gap-gutter-sm rounded-lg border border-outline-variant p-gutter-sm <%= item.isMe ? 'bg-surface-container-low' : 'bg-surface-container-lowest' %>">
+              <div class="flex min-w-0 items-center gap-gutter-sm">
+                <span class="w-7 shrink-0 text-center font-mono text-mono-sm tabular-nums text-on-surface-variant">#<%= item.rank %></span>
+                <img src="<%= item.avatar %>" alt="" width="36" height="36" class="h-9 w-9 shrink-0 rounded-full object-cover">
+                <div class="flex min-w-0 flex-col">
+                  <span class="truncate font-label text-label-lg text-on-surface"><%= item.name %><% if (item.isMe) { %> (<%= t.ranking.you %>)<% } %></span>
+                  <span class="truncate font-body text-label-md text-on-surface-variant"><%= item.meta %></span>
+                </div>
+              </div>
+              <span class="shrink-0 font-mono text-mono-sm tabular-nums <%= item.isMe ? 'text-primary' : 'text-on-surface' %>"><%= item.points %></span>
+            </div>
+          <% }); %>
+        </div>
+      </section>
+    </div>
+
+    <aside class="lg:col-span-5">
+      <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-title-md text-on-surface"><%= t.ranking.badgesTitle.replace("{earned}", String(ranking.badges.earned)).replace("{total}", String(ranking.badges.total)) %></h2>
+          <span class="font-mono text-mono-sm tabular-nums text-secondary"><%= t.ranking.badgesProgress.replace("{percent}", String(ranking.badges.percent)) %></span>
+        </div>
+        <div class="grid grid-cols-1 gap-gutter-sm sm:grid-cols-2">
+          <% ranking.badges.items.forEach(function (badge) { %>
+            <article class="flex items-start gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm <%= badge.unlocked ? '' : 'opacity-60' %>">
+              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full <%= badge.unlocked ? 'bg-secondary-container text-secondary' : 'bg-surface-container text-on-surface-variant' %>"><%- icon(badge.icon, "h-[18px] w-[18px]") %></span>
+              <div class="min-w-0">
+                <p class="font-label text-label-lg text-on-surface"><%= badge.title %></p>
+                <p class="mt-0.5 font-body text-label-md text-on-surface-variant"><%= badge.detail %></p>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

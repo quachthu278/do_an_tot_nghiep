@@ -1,0 +1,26 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-md">
+  <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.savedJobs.subtitle %></p>
+  <div class="flex flex-col gap-gutter-md">
+    <% savedJobs.jobs.forEach(function (job) { %>
+      <article class="flex flex-wrap items-start justify-between gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <div class="min-w-0 flex-1">
+          <span class="font-mono text-mono-sm text-primary"><%= job.company %></span>
+          <h2 class="mt-0.5 font-headline text-title-lg text-on-surface"><%= job.title %></h2>
+          <p class="mt-1 font-body text-body-md text-on-surface-variant"><%= job.meta %></p>
+          <p class="mt-1 font-mono text-mono-sm text-on-surface-variant"><%= job.deadline %></p>
+          <div class="mt-gutter-sm flex flex-wrap gap-gutter-xs"><% job.tags.split(" ").forEach(function (tag) { %><span class="rounded-full bg-surface-container px-2.5 py-0.5 font-mono text-mono-sm text-on-surface-variant"><%= tag %></span><% }); %></div>
+        </div>
+        <div class="flex shrink-0 flex-wrap items-center gap-gutter-sm">
+          <% if (job.href) { %>
+            <a href="<%= job.href %>" class="rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%= t.savedJobs.detail %></a>
+          <% } else { %>
+            <button type="button" data-notice="<%= t.savedJobs.openUnavailable %>" class="rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%= t.savedJobs.detail %></button>
+          <% } %>
+          <button type="button" data-toggle-pressed aria-pressed="true" aria-label="<%= t.savedJobs.removeLabel %>" data-active-class="text-primary" data-idle-class="text-on-surface-variant" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-primary"><%- icon("bookmark", "h-[18px] w-[18px]") %></button>
+        </div>
+      </article>
+    <% }); %>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

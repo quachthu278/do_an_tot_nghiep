@@ -2,6 +2,8 @@ const path = require("node:path");
 const express = require("express");
 const { icon } = require("./src/lib/icons");
 const { buildNavigation } = require("./src/lib/navigation");
+const { buildRelatedLinks } = require("./src/lib/related-links");
+const { stateGuard } = require("./src/lib/state-guards");
 const messages = require("./src/locales/vi.json");
 const mock = require("./src/data/mock.json");
 const publicRoutes = require("./src/routes/public");
@@ -31,10 +33,13 @@ app.use((req, res, next) => {
   res.locals.notice =
     typeof req.query.notice === "string" ? req.query.notice : "";
   res.locals.nav = nav;
+  res.locals.relatedLinks = buildRelatedLinks(messages);
+  res.locals.quickSearch = mock.QUICK_SEARCH;
   next();
 });
 
 app.use(publicRoutes);
+app.use("/portal", stateGuard);
 app.use("/portal", portalRoutes);
 
 app.use((req, res) => {

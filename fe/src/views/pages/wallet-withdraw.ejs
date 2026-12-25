@@ -1,0 +1,54 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-lg">
+  <section class="grid grid-cols-1 gap-gutter-md sm:grid-cols-3">
+    <% withdraw.balances.forEach(function (item, index) { %>
+      <article class="rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <p class="font-label text-label-md text-on-surface-variant"><%= t.walletWithdraw.balanceLabels[item.labelKey] %></p>
+        <p class="mt-1 font-headline text-display-md-mobile tabular-nums lg:text-headline-lg <%= index === 0 ? 'text-primary' : index === 1 ? 'text-secondary' : 'text-on-surface' %>"><%= item.value %></p>
+      </article>
+    <% }); %>
+  </section>
+
+  <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+    <form class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-7" method="post" action="/portal/wallet/withdraw" data-js-form>
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.walletWithdraw.formTitle %></h2>
+      <div class="flex flex-col gap-1">
+        <label for="withdraw-amount" class="font-label text-label-md text-on-surface"><%= t.walletWithdraw.amountLabel %></label>
+        <input id="withdraw-amount" name="amount" inputmode="numeric" required placeholder="<%= t.walletWithdraw.amountPlaceholder %>" class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface">
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="font-label text-label-sm text-on-surface-variant"><%= t.walletWithdraw.quickLabel %></span>
+        <% withdraw.amounts.forEach(function (amount) { %>
+          <button type="button" data-notice="<%= t.walletWithdraw.amountNotice %>" class="rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-1.5 font-mono text-mono-sm text-on-surface hover:bg-surface-container"><%= amount %></button>
+        <% }); %>
+      </div>
+
+      <fieldset class="flex flex-col gap-gutter-sm border-0 p-0">
+        <legend class="mb-gutter-xs font-label text-label-md text-on-surface"><%= t.walletWithdraw.accountTitle %></legend>
+        <% withdraw.accounts.forEach(function (account, index) { %>
+          <label class="flex cursor-pointer items-start gap-gutter-sm rounded-lg border p-gutter-sm <%= account.isDefault ? 'border-primary bg-primary/5' : 'border-outline-variant bg-surface-container-low' %>">
+            <input type="radio" name="account" value="<%= index %>" <%= account.isDefault ? 'checked' : '' %> class="mt-1 accent-primary">
+            <span class="min-w-0 flex-1"><span class="block font-label text-label-lg text-on-surface"><%= account.bank %></span><span class="block font-body text-label-sm text-on-surface-variant"><%= account.holder %> • <%= account.note %></span></span>
+            <% if (account.isDefault) { %><span class="shrink-0 rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container"><%= t.walletWithdraw.defaultBadge %></span><% } %>
+          </label>
+        <% }); %>
+      </fieldset>
+      <button type="button" data-notice="<%= t.walletWithdraw.addAccountUnavailable %>" class="inline-flex w-fit items-center gap-1.5 font-label text-label-md text-primary hover:underline"><%- icon("plus", "h-4 w-4") %><%= t.walletWithdraw.addAccount %></button>
+
+      <p class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm font-body text-label-sm text-on-surface-variant"><%= t.walletWithdraw.otpNote %></p>
+      <button type="submit" class="inline-flex w-fit items-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary"><%- icon("shield-check", "h-4 w-4") %><%= t.walletWithdraw.confirm %></button>
+      <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-md text-on-surface-variant"></p>
+    </form>
+
+    <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-5">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.walletWithdraw.historyTitle %></h2>
+      <% withdraw.history.forEach(function (item) { %>
+        <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm last:border-0">
+          <div class="min-w-0"><p class="truncate font-label text-label-md text-on-surface"><%= item.method %></p><p class="font-mono text-mono-sm text-on-surface-variant"><%= item.date %></p></div>
+          <span class="shrink-0 font-mono text-mono-sm tabular-nums <%= item.amount.startsWith('+') ? 'text-success' : 'text-on-surface-variant' %>"><%= item.amount %></span>
+        </div>
+      <% }); %>
+    </section>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

@@ -1,0 +1,54 @@
+<%- include("../partials/portal-top") %>
+<%
+  var topicTone = {
+    primary: "text-primary",
+    secondary: "text-secondary",
+    muted: "text-on-surface-variant"
+  };
+%>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex flex-col gap-gutter-xs">
+    <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-secondary-container px-gutter-md py-1 font-label text-label-md text-on-secondary-container">
+      <%- icon("check-circle", "h-4 w-4") %><%= t.exams.correctCount.replace("{correct}", exams.correct).replace("{total}", exams.total) %>
+    </span>
+    <p class="text-pretty font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.exams.meta.replace("{time}", exams.time).replace("{rank}", exams.rank).replace("{course}", exams.course) %></p>
+  </header>
+
+  <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+    <aside class="order-first flex flex-col gap-gutter-md lg:order-none lg:col-span-4 lg:col-start-9 lg:row-start-1">
+      <section class="flex flex-col gap-gutter-xs rounded-xl border-2 border-primary bg-surface-container-lowest p-gutter-lg">
+        <span class="font-label text-label-md text-on-surface-variant"><%= t.exams.scoreLabel %></span>
+        <span class="font-headline text-display-md tabular-nums text-primary"><%= t.exams.scoreValue.replace("{score}", exams.score).replace("{maxScore}", exams.maxScore) %></span>
+        <span class="font-mono text-mono-sm text-secondary"><%= t.exams.pointsEarned.replace("{points}", exams.points) %></span>
+      </section>
+
+      <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.exams.topicTitle %></h2>
+        <% exams.topics.forEach(function (topic) { %>
+          <div class="flex items-center justify-between gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm">
+            <span class="font-label text-label-md text-on-surface"><%= topic.name %></span>
+            <span class="font-mono text-mono-sm tabular-nums <%= topicTone[topic.tone] || topicTone.muted %>"><%= topic.percent %>%</span>
+          </div>
+        <% }); %>
+      </section>
+    </aside>
+
+    <section class="flex flex-col gap-gutter-md lg:col-span-8 lg:col-start-1 lg:row-start-1">
+      <h2 class="font-headline text-title-md text-on-surface"><%= t.exams.reviewTitle %></h2>
+      <% exams.review.forEach(function (item) { %>
+        <article class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="rounded-full bg-error-container px-2.5 py-0.5 font-mono text-mono-sm text-on-error-container"><%= t.exams.questionLabel.replace("{number}", item.number) %></span>
+            <span class="font-mono text-mono-sm text-on-surface-variant"><%= item.topic %></span>
+          </div>
+          <h3 class="text-balance font-headline text-title-lg text-on-surface"><%= item.question %></h3>
+          <div class="flex flex-col gap-gutter-xs rounded-xl border border-outline-variant bg-surface-container-low p-gutter-md">
+            <span class="font-label text-label-md text-primary"><%= t.exams.explanationTitle.replace("{answer}", item.answer) %></span>
+            <p class="text-pretty font-body text-body-md text-on-surface"><%= item.explanation %></p>
+          </div>
+        </article>
+      <% }); %>
+    </section>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

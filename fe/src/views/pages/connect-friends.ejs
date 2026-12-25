@@ -1,0 +1,38 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-lg">
+  <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.connectFriends.requestsTitle.replace("{count}", String(connect.requests.length)) %></h2>
+    <div class="grid grid-cols-1 gap-gutter-md lg:grid-cols-3">
+      <% connect.requests.forEach(function (person) { %>
+        <article class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md">
+          <div>
+            <div class="flex items-center gap-1.5"><span class="font-label text-label-lg text-on-surface"><%= person.name %></span><% if (person.verified) { %><span class="text-secondary"><%- icon("verified", "h-4 w-4") %></span><% } %></div>
+            <p class="mt-1 font-body text-label-sm text-on-surface-variant"><%= person.meta %></p>
+          </div>
+          <div class="mt-auto flex gap-gutter-sm border-t border-outline-variant pt-gutter-sm">
+            <button type="button" data-notice="<%= t.connectFriends.unavailable %>" class="flex-1 rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%= t.connectFriends.accept %></button>
+            <button type="button" data-notice="<%= t.connectFriends.unavailable %>" class="rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-on-surface"><%= t.connectFriends.skip %></button>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.connectFriends.suggestionsTitle %></h2>
+    <div class="grid grid-cols-1 gap-gutter-md lg:grid-cols-3">
+      <% connect.suggestions.forEach(function (person) { %>
+        <article class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md">
+          <div><p class="font-label text-label-lg text-on-surface"><%= person.name %></p><p class="mt-1 font-body text-label-sm text-primary"><%= person.meta %></p></div>
+          <p class="font-body text-label-md text-on-surface-variant"><%= person.goal %></p>
+          <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0"><% person.tags.forEach(function (tag) { %><li class="rounded-full bg-surface-container-lowest px-2.5 py-1 font-label text-label-sm text-on-surface-variant"><%= tag %></li><% }); %></ul>
+          <div class="mt-auto flex gap-gutter-sm border-t border-outline-variant pt-gutter-sm">
+            <button type="button" data-notice="<%= t.connectFriends.unavailable %>" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%- icon("user-plus", "h-4 w-4") %><%= t.connectFriends.addFriend %></button>
+            <a href="/portal/profile" class="rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-on-surface"><%= t.connectFriends.profile %></a>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </section>
+</div>
+<%- include("../partials/portal-bottom") %>

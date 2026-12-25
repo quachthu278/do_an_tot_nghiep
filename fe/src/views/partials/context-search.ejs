@@ -25,7 +25,7 @@
     <ul class="m-0 mt-gutter-sm flex list-none flex-col gap-gutter-xs p-0">
       <% recent.forEach(function (term) { %>
         <li>
-          <a href="/portal/search?q=<%= encodeURIComponent(term) %>" class="flex items-center gap-gutter-sm rounded-md px-gutter-xs py-1.5 font-body text-body-md text-on-surface-variant motion-state-change hover:bg-surface-container hover:text-on-surface">
+          <a href="/portal/feed" class="flex items-center gap-gutter-sm rounded-md px-gutter-xs py-1.5 font-body text-body-md text-on-surface-variant motion-state-change hover:bg-surface-container hover:text-on-surface">
             <%- icon("clock", "h-4 w-4 shrink-0") %><span class="truncate"><%= term %></span>
           </a>
         </li>
@@ -38,7 +38,7 @@
     <ul class="m-0 mt-gutter-sm flex list-none flex-col gap-gutter-sm p-0">
       <% trending.forEach(function (item) { %>
         <li class="flex items-center justify-between gap-gutter-sm">
-          <a href="/portal/search?q=<%= encodeURIComponent(item.label) %>" class="truncate font-label text-label-md text-on-surface motion-state-change hover:text-primary"><%= item.label %></a>
+          <a href="/portal/feed" class="truncate font-label text-label-md text-on-surface motion-state-change hover:text-primary"><%= item.label %></a>
           <span class="shrink-0 font-mono text-mono-sm text-on-surface-variant"><%= item.value %></span>
         </li>
       <% }); %>

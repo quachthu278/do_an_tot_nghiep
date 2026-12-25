@@ -1,0 +1,19 @@
+<%- include("../partials/console-top") %>
+<div class="mx-auto w-full max-w-[860px]">
+  <form class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg" method="post" action="/portal/recruiter/jobs/new" data-js-form>
+    <div class="flex flex-col gap-1"><label for="job-title" class="font-label text-label-md text-on-surface"><%= t.recruiterJobNew.titleLabel %></label><input id="job-title" name="title" type="text" required class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface"></div>
+    <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+      <div class="flex flex-col gap-1"><label for="job-type" class="font-label text-label-md text-on-surface"><%= t.recruiterJobNew.typeLabel %></label><select id="job-type" name="type" class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface"><% t.recruiterJobNew.types.forEach(function (type) { %><option><%= type %></option><% }); %></select></div>
+      <div class="flex flex-col gap-1"><label for="job-salary" class="font-label text-label-md text-on-surface"><%= t.recruiterJobNew.salaryLabel %></label><input id="job-salary" name="salary" type="text" class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface"></div>
+    </div>
+    <div class="flex flex-col gap-1"><label for="job-deadline" class="font-label text-label-md text-on-surface"><%= t.recruiterJobNew.deadlineLabel %></label><input id="job-deadline" name="deadline" type="date" class="w-fit rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface"></div>
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-md text-on-surface"><%= t.recruiterJobNew.skillsLabel %></span>
+      <div class="flex flex-wrap gap-gutter-xs"><% job.techs.forEach(function (tech, index) { %><label class="inline-flex cursor-pointer items-center gap-1 rounded-full border border-outline-variant bg-surface-container-low px-2.5 py-1 font-label text-label-md text-on-surface"><input type="checkbox" name="skills" value="<%= tech %>" <%= index < 3 ? 'checked' : '' %> class="accent-primary"><%= tech %></label><% }); %></div>
+    </div>
+    <div class="flex flex-col gap-1"><label for="job-desc" class="font-label text-label-md text-on-surface"><%= t.recruiterJobNew.descLabel %></label><textarea id="job-desc" name="description" rows="5" placeholder="<%= t.recruiterJobNew.descPlaceholder %>" class="rounded-md border border-outline-variant bg-surface-container px-gutter-sm py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant"><%= job.sampleDesc %></textarea></div>
+    <button type="submit" class="inline-flex w-fit items-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary"><%- icon("plus", "h-[18px] w-[18px]") %><%= t.recruiterJobNew.submit %></button>
+    <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-md text-on-surface-variant"></p>
+  </form>
+</div>
+<%- include("../partials/console-bottom") %>

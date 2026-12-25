@@ -1,0 +1,34 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-md">
+  <div><h1 class="font-headline text-headline-md text-on-surface"><%= stats.club %></h1><p class="mt-1 font-body text-label-md text-on-surface-variant"><%= t.clubStats.subtitle %></p></div>
+  <section class="grid grid-cols-1 gap-gutter-md sm:grid-cols-3">
+    <% stats.metrics.forEach(function (metric) { %>
+      <article class="flex flex-col gap-gutter-xs rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <span class="font-label text-label-md text-on-surface-variant"><%= metric.label %></span>
+        <span class="font-headline text-title-lg tabular-nums text-primary lg:text-display-md"><%= metric.value %></span>
+        <span class="font-mono text-mono-sm text-on-surface-variant"><%= metric.note %></span>
+      </article>
+    <% }); %>
+  </section>
+  <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+    <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-7">
+      <h2 class="font-headline text-title-md text-on-surface"><%= t.clubStats.budgetTitle %></h2>
+      <% stats.budget.forEach(function (item) { %>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm"><span class="font-label text-label-md text-on-surface"><%= item.label %></span><span class="font-mono text-mono-sm text-on-surface-variant"><%= item.value %></span></div>
+          <div class="h-2.5 overflow-hidden rounded-full bg-surface-container"><div class="h-full rounded-full bg-primary" style="width: <%= item.percent %>%"></div></div>
+        </div>
+      <% }); %>
+    </section>
+    <aside class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-5">
+      <h2 class="font-headline text-title-md text-on-surface"><%= t.clubStats.transactionsTitle %></h2>
+      <% stats.transactions.forEach(function (item) { %>
+        <div class="flex items-center justify-between gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm">
+          <div class="min-w-0"><p class="truncate font-label text-label-md text-on-surface"><%= item.title %></p><p class="font-mono text-mono-sm text-on-surface-variant"><%= item.date %></p></div>
+          <span class="shrink-0 font-mono text-mono-sm <%= item.amount.startsWith('+') ? 'text-success' : 'text-error' %>"><%= item.amount %></span>
+        </div>
+      <% }); %>
+    </aside>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

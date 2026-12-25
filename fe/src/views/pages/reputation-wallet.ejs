@@ -1,0 +1,40 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-lg">
+  <section class="flex flex-wrap items-start justify-between gap-gutter-md rounded-xl border-2 border-primary bg-surface-container-lowest p-gutter-lg">
+    <div class="min-w-0">
+      <p class="font-label text-label-sm text-on-surface-variant"><%= t.reputationWallet.ratingLabel %></p>
+      <h2 class="font-headline text-title-lg text-on-surface"><%= wallet.name %></h2>
+      <p class="mt-1 font-label text-label-md tabular-nums text-primary"><%= wallet.rating %></p>
+    </div>
+    <div class="flex flex-col gap-gutter-xs rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md">
+      <p class="font-label text-label-md text-on-surface-variant"><%= t.reputationWallet.balanceTitle %></p>
+      <p class="font-headline text-headline-md tabular-nums text-primary"><%= wallet.balance %></p>
+      <p class="font-body text-label-sm text-on-surface-variant"><%= t.reputationWallet.accountTitle %>: <%= wallet.account %></p>
+      <a href="/portal/wallet/withdraw" class="mt-gutter-xs inline-flex w-fit items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%- icon("payments", "h-4 w-4") %><%= t.reputationWallet.withdraw.replace("{balance}", wallet.balance) %></a>
+      <p class="font-body text-label-sm text-on-surface-variant"><%= t.reputationWallet.withdrawNote %></p>
+    </div>
+  </section>
+
+  <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+    <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-7">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.reputationWallet.reviewsTitle.replace("{count}", String(wallet.reviews.length)) %></h2>
+      <% wallet.reviews.forEach(function (review) { %>
+        <article class="flex flex-col gap-gutter-xs rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm"><span class="font-label text-label-md text-on-surface"><%= review.name %> <span class="font-body text-label-sm text-on-surface-variant">• <%= review.meta %></span></span><span class="font-label text-label-md tabular-nums text-warning"><%= review.rating %></span></div>
+          <p class="font-body text-body-md text-on-surface"><%= review.text %></p>
+        </article>
+      <% }); %>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-5">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.reputationWallet.historyTitle %></h2>
+      <% wallet.history.forEach(function (item) { %>
+        <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm last:border-0">
+          <div class="min-w-0"><p class="truncate font-label text-label-md text-on-surface"><%= item.label %></p><p class="font-mono text-mono-sm text-on-surface-variant"><%= item.date %></p></div>
+          <span class="shrink-0 font-mono text-mono-sm tabular-nums <%= item.tone === 'success' ? 'text-success' : 'text-on-surface-variant' %>"><%= item.amount %></span>
+        </div>
+      <% }); %>
+    </section>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

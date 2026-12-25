@@ -1,0 +1,38 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-md">
+  <div class="flex flex-wrap items-center gap-gutter-sm">
+    <span class="rounded-full bg-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-on-secondary-container"><%= interview.company %></span>
+    <span class="font-label text-label-md text-on-surface"><%= interview.role %></span>
+  </div>
+  <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+    <section class="flex flex-col gap-gutter-md lg:col-span-8">
+      <article class="flex flex-col gap-gutter-xs rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <span class="font-label text-label-sm text-on-surface-variant"><%= t.aiInterview.questionTitle %></span>
+        <h2 class="text-balance font-headline text-title-lg text-on-surface"><%= interview.question %></h2>
+      </article>
+      <form class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg" method="post" action="/portal/ai/interview" data-js-form>
+        <label for="interview-answer" class="font-label text-label-md text-on-surface"><%= t.aiInterview.answerLabel %></label>
+        <textarea id="interview-answer" name="answer" rows="6" required placeholder="<%= t.aiInterview.answerPlaceholder %>" class="rounded-md border border-outline-variant bg-surface-container px-gutter-sm py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none"></textarea>
+        <button type="submit" class="inline-flex w-fit items-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary"><%- icon("send", "h-[18px] w-[18px]") %><%= t.aiInterview.submit %></button>
+        <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-md text-on-surface-variant"></p>
+      </form>
+    </section>
+    <aside class="flex flex-col gap-gutter-md lg:col-span-4">
+      <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.aiInterview.tipsTitle %></h2>
+        <ul class="m-0 flex list-none flex-col gap-gutter-sm p-0">
+          <% interview.tips.forEach(function (tip) { %>
+            <li class="flex items-start gap-gutter-sm font-body text-body-md text-on-surface"><span class="mt-0.5 shrink-0 text-secondary"><%- icon("sparkles", "h-4 w-4") %></span><%= tip %></li>
+          <% }); %>
+        </ul>
+      </section>
+      <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.aiInterview.scoreTitle %></h2>
+        <% interview.scores.forEach(function (score) { %>
+          <div class="flex items-center justify-between gap-gutter-sm font-label text-label-md text-on-surface"><span><%= score.label %></span><span class="font-mono text-primary"><%= score.value %></span></div>
+        <% }); %>
+      </section>
+    </aside>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

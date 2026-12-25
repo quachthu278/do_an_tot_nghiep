@@ -1,0 +1,31 @@
+<%- include("../partials/console-top") %>
+<div class="flex flex-col gap-gutter-lg">
+  <form class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg" method="post" action="/portal/recruiter/company" data-js-form>
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.recruiterCompany.companyTitle %></h2>
+    <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+      <div class="flex flex-col gap-1"><label for="company-name" class="font-label text-label-md text-on-surface"><%= t.recruiterCompany.fields.name %></label><input id="company-name" name="name" required value="<%= company.company.name %>" class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface"></div>
+      <div class="flex flex-col gap-1"><label for="company-location" class="font-label text-label-md text-on-surface"><%= t.recruiterCompany.fields.location %></label><input id="company-location" name="location" value="<%= company.company.location %>" class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface"></div>
+    </div>
+    <div class="flex flex-col gap-1"><label for="company-about" class="font-label text-label-md text-on-surface"><%= t.recruiterCompany.fields.about %></label><textarea id="company-about" name="about" rows="3" class="rounded-md border border-outline-variant bg-surface-container px-gutter-sm py-2 font-body text-body-md text-on-surface"><%= company.company.about %></textarea></div>
+    <button type="submit" class="inline-flex w-fit items-center rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary"><%= t.recruiterCompany.save %></button>
+    <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-md text-on-surface-variant"></p>
+  </form>
+
+  <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.recruiterCompany.jobsTitle.replace("{count}", String(company.jobs.length)) %></h2>
+      <a href="/portal/recruiter/jobs/new" class="inline-flex items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%- icon("plus", "h-4 w-4") %><%= t.recruiterCompany.newJob %></a>
+    </div>
+    <% company.jobs.forEach(function (job) { %>
+      <article class="flex flex-wrap items-center justify-between gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md">
+        <div class="min-w-0">
+          <h3 class="font-headline text-title-md text-on-surface"><%= job.title %></h3>
+          <p class="mt-1 font-body text-label-md text-on-surface-variant"><%= job.meta %></p>
+          <span class="mt-1 inline-block rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container"><%= job.status %></span>
+        </div>
+        <button type="button" data-notice="<%= t.recruiterCompany.actionUnavailable %>" class="shrink-0 rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-on-surface"><%= t.recruiterCompany.actions[job.action] %></button>
+      </article>
+    <% }); %>
+  </section>
+</div>
+<%- include("../partials/console-bottom") %>

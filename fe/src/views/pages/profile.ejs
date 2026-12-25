@@ -1,4 +1,5 @@
 <%- include("../partials/portal-top") %>
+<%- include("../partials/hub-links", { groupId: "profile" }) %>
 <%
   var contextHtml = include("../partials/context-profile", { privacy: privacy });
   var tabList = [
@@ -105,10 +106,55 @@
     </div>
   </section>
 
+  <section id="settings" class="flex flex-col gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md lg:p-gutter-lg">
+    <header class="flex flex-col gap-gutter-xs">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.accountSettings.title %></h2>
+      <p class="font-body text-label-md text-on-surface-variant"><%= t.accountSettings.mobileTitle %></p>
+    </header>
+
+    <div class="flex flex-col gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+      <span class="font-label text-label-sm text-on-surface-variant"><%= t.accountSettings.identity.emailMeta.replace("{email}", email) %></span>
+      <span class="font-mono text-mono-sm text-on-surface"><%= email %></span>
+    </div>
+
+    <div class="flex flex-col gap-gutter-sm">
+      <h3 class="font-headline text-title-md text-on-surface"><%= t.accountSettings.privacy.title %></h3>
+      <% privacyItems.forEach(function (item) { %>
+        <div class="flex items-center justify-between gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-on-surface"><%= item.title %></p>
+            <p class="font-body text-label-sm text-on-surface-variant"><%= item.description %></p>
+          </div>
+          <span class="shrink-0 rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container"><%= item.value %></span>
+        </div>
+      <% }); %>
+    </div>
+
+    <div class="flex flex-col gap-gutter-sm">
+      <h3 class="font-headline text-title-md text-on-surface"><%= t.accountSettings.notifications.title %></h3>
+      <% notificationItems.forEach(function (item) { %>
+        <div class="flex items-center justify-between gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-on-surface"><%= item.title %></p>
+            <p class="font-body text-label-sm text-on-surface-variant"><%= item.description %></p>
+          </div>
+          <span class="shrink-0 rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container"><%= item.value %></span>
+        </div>
+      <% }); %>
+    </div>
+
+    <div class="flex items-center justify-between gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm">
+      <div class="min-w-0">
+        <p class="font-label text-label-md text-on-surface"><%= t.accountSettings.session.title %></p>
+        <p class="font-mono text-mono-sm text-on-surface-variant"><%= session %></p>
+      </div>
+      <button type="button" data-notice="<%= t.accountSettings.logoutUnavailable %>" class="shrink-0 rounded-full bg-error px-gutter-md py-2 font-label text-label-md text-on-error"><%= t.accountSettings.logout.action %></button>
+    </div>
+  </section>
+
   <div class="flex flex-col gap-gutter-sm lg:hidden">
     <button type="button" data-notice="<%= unavailable(t.profile.privacy.downloadMobile) %>" class="inline-flex items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-label text-label-lg text-on-surface"><%= t.profile.privacy.downloadMobile %></button>
     <button type="button" data-notice="<%= unavailable(t.profile.privacy.deleteMobile) %>" class="inline-flex items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-label text-label-lg text-error"><%= t.profile.privacy.deleteMobile %></button>
-    <a href="/portal/settings" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-label text-label-lg text-primary"><%- icon("lock", "h-[18px] w-[18px]") %><%= t.profile.settingsLink %></a>
   </div>
 
   <div class="lg:hidden"><%- contextHtml %></div>

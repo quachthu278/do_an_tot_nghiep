@@ -1,0 +1,53 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex flex-col gap-gutter-xs">
+    <h1 class="font-headline text-headline-md text-on-surface lg:text-headline-lg"><%= t.deliveryMap.title %></h1>
+    <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.deliveryMap.subtitle %></p>
+  </header>
+
+  <div role="group" aria-label="<%= t.deliveryMap.filtersLabel %>" class="flex items-center gap-gutter-sm overflow-x-auto pb-1" data-filter-group="delivery-map">
+    <% [["all", map.points.length], ["pickup", null], ["housing", null]].forEach(function (pair, index) { var key = pair[0]; %>
+      <button type="button" aria-pressed="<%= index === 0 ? 'true' : 'false' %>" data-filter-value="<%= key %>" class="shrink-0 rounded-full px-gutter-md py-1.5 font-label text-label-md motion-state-change <%= index === 0 ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>"><%= t.deliveryMap.filters[key] %></button>
+    <% }); %>
+  </div>
+
+  <div class="grid grid-cols-1 gap-gutter-md lg:grid-cols-12">
+    <section aria-label="<%= t.deliveryMap.mapTitle %>" class="flex min-h-64 flex-col justify-between gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-low p-gutter-lg lg:col-span-5">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.deliveryMap.mapTitle %></h2>
+        <span class="text-primary"><%- icon("map-pin", "h-5 w-5") %></span>
+      </div>
+      <div class="relative grid flex-1 grid-cols-3 grid-rows-3 gap-2 rounded-lg border border-dashed border-outline-variant bg-surface-container-lowest p-gutter-sm">
+        <% map.points.slice(0, 6).forEach(function (point, index) { var pos = ["col-start-1 row-start-1", "col-start-3 row-start-1", "col-start-2 row-start-2", "col-start-1 row-start-3", "col-start-3 row-start-2", "col-start-3 row-start-3"][index]; %>
+          <span class="inline-flex h-8 w-8 items-center justify-center self-center justify-self-center rounded-full border border-primary bg-primary/10 text-primary <%= pos %>" title="<%= point.name %>"><%- icon(point.type === "housing" ? "home" : "map-pin", "h-4 w-4") %></span>
+        <% }); %>
+      </div>
+      <p class="font-body text-label-sm text-on-surface-variant"><%= t.deliveryMap.mapNote %></p>
+    </section>
+
+    <div class="flex flex-col gap-gutter-md lg:col-span-7">
+      <div class="grid grid-cols-1 gap-gutter-md md:grid-cols-2" data-filter-list="delivery-map">
+        <% map.points.forEach(function (point) { %>
+          <article data-filter-item data-category="<%= point.type %>" class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+            <span class="inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-0.5 font-label text-label-sm <%= point.type === 'housing' ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container text-primary' %>"><%- icon(point.type === "housing" ? "home" : "map-pin", "h-3.5 w-3.5") %><%= point.badge %></span>
+            <h3 class="font-headline text-title-md text-on-surface"><%= point.name %></h3>
+            <p class="font-body text-label-md text-on-surface-variant"><%= point.meta %></p>
+            <button type="button" data-notice="<%= t.deliveryMap.selectedNotice.replace('{name}', point.name) %>" class="mt-auto inline-flex w-fit items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%= t.deliveryMap.selectPoint %></button>
+          </article>
+        <% }); %>
+        <p data-filter-empty="delivery-map" hidden class="rounded-lg border border-dashed border-outline-variant p-gutter-lg text-center font-body text-body-md text-on-surface-variant md:col-span-2"><%= t.deliveryMap.filtersLabel %></p>
+      </div>
+
+      <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.deliveryMap.highlightsTitle %></h2>
+        <% map.highlights.forEach(function (item) { %>
+          <div class="flex items-start gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm">
+            <span class="mt-0.5 text-primary"><%- icon("star", "h-4 w-4") %></span>
+            <div><p class="font-label text-label-md text-on-surface"><%= item.title %></p><p class="font-body text-label-sm text-on-surface-variant"><%= item.meta %></p></div>
+          </div>
+        <% }); %>
+      </section>
+    </div>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

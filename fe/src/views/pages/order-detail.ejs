@@ -1,0 +1,51 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-lg">
+  <header class="flex flex-col gap-gutter-xs">
+    <span class="font-mono text-mono-sm text-primary"><%= t.orderDetail.orderLabel.replace("{id}", order.id) %></span>
+    <h2 class="font-headline text-title-lg text-on-surface lg:text-headline-md"><%= t.orderDetail.progressTitle %></h2>
+  </header>
+
+  <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+    <ol class="m-0 flex list-none flex-col gap-gutter-sm p-0 sm:flex-row sm:items-center">
+      <% order.steps.forEach(function (step, index) { %>
+        <li class="flex min-w-0 flex-1 items-center gap-gutter-sm">
+          <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-mono text-mono-sm <%= step.done ? 'bg-secondary text-on-secondary' : step.current ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant' %>"><% if (step.done) { %><%- icon("check", "h-4 w-4") %><% } else { %><%= index + 1 %><% } %></span>
+          <span class="font-label text-label-md <%= step.done || step.current ? 'text-on-surface' : 'text-on-surface-variant' %>"><%= step.label %></span>
+          <% if (index < order.steps.length - 1) { %><span class="hidden h-px flex-1 bg-outline-variant sm:block"></span><% } %>
+        </li>
+      <% }); %>
+    </ol>
+  </section>
+
+  <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+    <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-7">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.orderDetail.productTitle %></h2>
+      <div class="flex flex-wrap gap-gutter-md">
+        <img src="<%= order.product.image %>" alt="<%= order.product.title %>" width="640" height="320" class="h-28 w-40 rounded-lg border border-outline-variant object-cover">
+        <div class="min-w-0 flex-1">
+          <h3 class="font-headline text-title-md text-on-surface"><%= order.product.title %></h3>
+          <p class="mt-1 font-body text-label-md text-on-surface-variant"><%= order.product.meta %></p>
+          <p class="mt-gutter-xs font-label text-label-md text-secondary"><%= t.orderDetail.sellerLabel %>: <%= order.seller.name %> • <%= order.seller.meta %></p>
+        </div>
+      </div>
+      <dl class="m-0 grid grid-cols-1 gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md sm:grid-cols-2">
+        <div><dt class="font-label text-label-sm text-on-surface-variant"><%= t.orderDetail.timeLabel %></dt><dd class="m-0 mt-1 font-label text-label-md text-on-surface"><%= order.meetup.time %></dd></div>
+        <div><dt class="font-label text-label-sm text-on-surface-variant"><%= t.orderDetail.placeLabel %></dt><dd class="m-0 mt-1 font-label text-label-md text-on-surface"><%= order.meetup.place %></dd></div>
+      </dl>
+    </section>
+
+    <aside class="flex flex-col gap-gutter-sm rounded-xl border-2 border-primary bg-surface-container-lowest p-gutter-lg lg:col-span-5">
+      <h2 class="flex items-center gap-1.5 font-headline text-title-lg text-on-surface"><span class="text-primary"><%- icon("shield-check", "h-5 w-5") %></span><%= t.orderDetail.escrowTitle %></h2>
+      <dl class="m-0 flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm"><dt class="font-body text-label-md text-on-surface-variant"><%= t.orderDetail.priceLabel %></dt><dd class="m-0 font-mono text-mono-sm text-on-surface"><%= order.price %></dd></div>
+        <div class="flex items-center justify-between gap-gutter-sm"><dt class="font-body text-label-md text-on-surface-variant"><%= t.orderDetail.feeLabel %></dt><dd class="m-0 font-mono text-mono-sm text-on-surface"><%= order.fee %></dd></div>
+        <div class="flex items-center justify-between gap-gutter-sm border-t border-outline-variant pt-gutter-xs"><dt class="font-label text-label-md text-on-surface"><%= t.orderDetail.heldLabel %></dt><dd class="m-0 font-headline text-title-md tabular-nums text-primary"><%= order.held %></dd></div>
+      </dl>
+      <p class="rounded-lg border border-secondary/40 bg-secondary-container/30 p-gutter-sm font-body text-label-md text-on-surface"><%= t.orderDetail.escrowNote.replace("{seller}", order.seller.name) %></p>
+      <button type="button" data-notice="<%= t.orderDetail.confirmUnavailable %>" class="inline-flex w-fit items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%- icon("check-circle", "h-4 w-4") %><%= t.orderDetail.confirm %></button>
+      <a href="/portal/disputes" class="inline-flex w-fit items-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-2 font-label text-label-md text-on-surface"><%- icon("flag", "h-4 w-4") %><%= t.orderDetail.dispute %></a>
+      <button type="button" data-notice="<%= t.orderDetail.cancelUnavailable %>" class="inline-flex w-fit items-center gap-gutter-sm rounded-full px-gutter-md py-2 font-label text-label-md text-error"><%= t.orderDetail.cancel %></button>
+    </aside>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

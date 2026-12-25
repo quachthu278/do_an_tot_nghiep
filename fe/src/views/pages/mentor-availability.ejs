@@ -1,0 +1,30 @@
+<%- include("../partials/portal-top") %>
+<div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+  <form class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-6" method="post" action="/portal/mentor/availability" data-js-form>
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.mentorAvailability.slotsTitle %></h2>
+    <p class="font-body text-label-md text-on-surface-variant"><%= t.mentorAvailability.slotsNote %></p>
+    <div class="flex flex-col gap-gutter-sm">
+      <% availability.slots.forEach(function (slot) { %>
+        <label class="flex cursor-pointer items-center justify-between gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low px-gutter-sm py-2 font-label text-label-md text-on-surface">
+          <span><%= slot.day %> • <%= slot.time %></span>
+          <input type="checkbox" name="slot" value="<%= slot.day %>" <%= slot.active ? 'checked' : '' %> class="accent-primary">
+        </label>
+      <% }); %>
+    </div>
+    <button type="submit" class="inline-flex w-fit items-center rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary"><%= t.mentorAvailability.saveSlots %></button>
+    <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-md text-on-surface-variant"></p>
+  </form>
+
+  <form class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-6" method="post" action="/portal/mentor/availability" data-js-form>
+    <div>
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.mentorAvailability.noteTitle.replace("{name}", availability.mentee.name) %></h2>
+      <p class="mt-1 font-body text-label-md text-on-surface-variant"><%= availability.mentee.topic %></p>
+    </div>
+    <label for="consult-note" class="font-label text-label-md text-on-surface"><%= t.mentorAvailability.noteLabel %></label>
+    <textarea id="consult-note" name="note" rows="6" class="rounded-md border border-outline-variant bg-surface-container px-gutter-sm py-2 font-body text-body-md text-on-surface"><%= availability.note %></textarea>
+    <label class="flex cursor-pointer items-center gap-gutter-sm font-body text-label-md text-on-surface"><input type="checkbox" name="share" checked class="accent-primary"><%= t.mentorAvailability.shareLabel %></label>
+    <button type="submit" class="inline-flex w-fit items-center rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary"><%= t.mentorAvailability.saveNote %></button>
+    <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-md text-on-surface-variant"></p>
+  </form>
+</div>
+<%- include("../partials/portal-bottom") %>

@@ -1,0 +1,28 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-md">
+  <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.marketPayment.subtitle %></p>
+  <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+    <section class="flex flex-col gap-gutter-md lg:col-span-8">
+      <div class="flex flex-col gap-gutter-md rounded-xl border-2 border-primary bg-surface-container-lowest p-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm"><h2 class="font-headline text-title-md text-on-surface"><%= t.marketPayment.orderTitle %></h2><span class="font-mono text-mono-sm text-primary"><%= payment.order.id %></span></div>
+        <div><p class="font-label text-label-lg text-on-surface"><%= payment.order.title %></p><p class="mt-1 font-body text-label-md text-on-surface-variant"><%= payment.order.seller %></p></div>
+        <div class="grid grid-cols-1 gap-gutter-sm sm:grid-cols-2">
+          <div class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm"><span class="block font-label text-label-sm text-on-surface-variant"><%= t.marketPayment.depositLabel %></span><span class="mt-0.5 block font-headline text-title-lg tabular-nums text-primary"><%= payment.order.deposit %></span></div>
+          <div class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm"><span class="block font-label text-label-sm text-on-surface-variant"><%= t.marketPayment.methodLabel %></span><span class="mt-0.5 block font-label text-label-md text-on-surface"><%= payment.order.method %></span></div>
+        </div>
+        <p class="font-body text-label-md text-on-surface-variant"><%= t.marketPayment.noteTitle %>: <%= t.marketPayment.noteText %></p>
+        <form method="post" action="/portal/market/payment" data-js-form>
+          <button type="submit" class="inline-flex items-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary"><%- icon("payments", "h-[18px] w-[18px]") %><%= t.marketPayment.pay %></button>
+          <p data-form-message role="status" hidden class="mt-gutter-sm rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-md text-on-surface-variant"></p>
+        </form>
+      </div>
+    </section>
+    <aside class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-4">
+      <h2 class="font-headline text-title-md text-on-surface"><%= t.marketPayment.stepsTitle %></h2>
+      <% payment.steps.forEach(function (step, index) { %>
+        <div class="flex items-start gap-gutter-sm"><span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary-container font-mono text-mono-sm text-on-secondary-container"><%= index + 1 %></span><span class="font-body text-body-md text-on-surface"><%= step %></span></div>
+      <% }); %>
+    </aside>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

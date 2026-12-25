@@ -1,0 +1,74 @@
+<%- include("../partials/portal-top") %>
+<%
+  var valueTone = {
+    primary: "text-primary",
+    secondary: "text-secondary",
+    default: "text-on-surface"
+  };
+  var noteTone = {
+    secondary: "text-secondary",
+    primary: "text-on-surface-variant",
+    default: "text-on-surface-variant"
+  };
+  var courseNoteTone = {
+    primary: "text-primary",
+    secondary: "text-secondary",
+    warning: "text-on-surface-variant"
+  };
+  var courseBarTone = {
+    primary: "bg-primary",
+    secondary: "bg-secondary",
+    warning: "bg-primary-container"
+  };
+%>
+<div class="mx-auto flex w-full max-w-[1200px] flex-col gap-gutter-lg">
+  <header class="flex flex-col gap-gutter-xs">
+    <span class="font-mono text-mono-sm text-primary"><%= stats.semester %></span>
+    <p class="text-pretty font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.stats.subtitle %></p>
+  </header>
+
+  <section class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-4">
+    <% stats.metrics.forEach(function (metric) { %>
+      <article class="flex flex-col gap-gutter-xs rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <span class="font-label text-label-md text-on-surface-variant"><%= metric.label %></span>
+        <span class="font-headline text-display-md-mobile tabular-nums lg:text-display-md <%= valueTone[metric.tone] || valueTone.default %>"><%= metric.value %></span>
+        <span class="font-mono text-mono-sm <%= noteTone[metric.tone] || noteTone.default %>"><%= metric.note %></span>
+      </article>
+    <% }); %>
+  </section>
+
+  <section class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+    <div class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-7">
+      <h2 class="font-headline text-title-md text-on-surface"><%= t.stats.coursesTitle %></h2>
+      <div class="flex flex-col gap-gutter-md">
+        <% stats.courses.forEach(function (course) { %>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-on-surface"><%= course.name %></span>
+              <span class="font-mono text-mono-sm tabular-nums <%= courseNoteTone[course.tone] || courseNoteTone.warning %>"><%= course.note %></span>
+            </div>
+            <div class="h-2.5 overflow-hidden rounded-full bg-surface-container">
+              <div class="h-full rounded-full <%= courseBarTone[course.tone] || courseBarTone.primary %>" style="width: <%= course.percent %>%"></div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+
+    <aside class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-5">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="text-primary"><%- icon("chart", "h-5 w-5") %></span>
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.stats.insightTitle %></h2>
+      </div>
+      <p class="text-pretty font-body text-body-md text-on-surface-variant"><%= stats.insight %></p>
+      <a href="/portal/ai/study" class="flex items-center justify-between gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-low p-gutter-md motion-state-change hover:border-primary">
+        <span class="flex min-w-0 flex-col">
+          <span class="font-label text-label-md text-on-surface"><%= stats.nextTitle %></span>
+          <span class="font-mono text-mono-sm text-primary"><%= stats.nextMeta %></span>
+        </span>
+        <span class="shrink-0 text-primary"><%- icon("arrow-forward", "h-5 w-5") %></span>
+      </a>
+    </aside>
+  </section>
+</div>
+<%- include("../partials/portal-bottom") %>

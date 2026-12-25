@@ -1,0 +1,56 @@
+<%- include("../partials/portal-top") %>
+<%
+  var currentNumber = parseInt(quiz.current, 10);
+%>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex flex-col gap-gutter-sm">
+    <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-secondary-container px-gutter-md py-1 font-mono text-mono-sm text-on-secondary-container">
+      <%- icon("clock", "h-4 w-4") %><%= t.aiQuiz.remaining.replace("{time}", quiz.remaining) %>
+    </span>
+    <p class="text-pretty font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.aiQuiz.subtitle.replace("{count}", String(quiz.questionCount)) %></p>
+  </header>
+
+  <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+    <section class="lg:col-span-8">
+      <article class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span class="font-mono text-mono-sm tabular-nums text-primary"><%= t.aiQuiz.questionLabel.replace("{current}", quiz.current).replace("{total}", String(quiz.questionCount)) %></span>
+          <button type="button" data-toggle-pressed aria-pressed="false" data-label-on="<%= t.aiQuiz.flagged %>" data-label-off="<%= t.aiQuiz.flag %>" class="inline-flex items-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md text-on-surface motion-state-change hover:bg-surface-container">
+            <%- icon("flag", "h-4 w-4") %><span data-toggle-label><%= t.aiQuiz.flag %></span>
+          </button>
+        </div>
+
+        <h1 class="text-balance font-headline text-title-lg text-on-surface lg:text-headline-md"><%= quiz.question %></h1>
+
+        <fieldset class="m-0 flex flex-col gap-gutter-sm border-0 p-0">
+          <legend class="sr-only"><%= t.aiQuiz.optionsLabel %></legend>
+          <% quiz.options.forEach(function (option) { %>
+            <label class="flex cursor-pointer items-center gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md transition-colors has-[:checked]:border-primary has-[:checked]:bg-secondary-container/40 hover:bg-surface-container">
+              <input type="radio" name="answer" value="<%= option.id %>" class="sr-only">
+              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest font-mono text-mono-sm text-on-surface"><%= option.id %></span>
+              <span class="text-pretty font-body text-body-md text-on-surface lg:text-body-lg"><%= option.text %></span>
+            </label>
+          <% }); %>
+        </fieldset>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+          <button type="button" data-notice="<%= t.aiQuiz.navUnavailable %>" class="rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-2 font-label text-label-md text-on-surface motion-state-change hover:bg-surface-container"><%= t.aiQuiz.prev %></button>
+          <button type="button" data-notice="<%= t.aiQuiz.navUnavailable %>" class="rounded-full bg-primary px-gutter-lg py-2 font-label text-label-md text-on-primary motion-state-change hover:bg-primary-container"><%= t.aiQuiz.next %></button>
+        </div>
+      </article>
+    </section>
+
+    <aside class="flex flex-col gap-gutter-md self-start rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-4">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.aiQuiz.navigatorTitle %></h2>
+        <span class="font-mono text-mono-sm tabular-nums text-primary"><%= t.aiQuiz.doneCount.replace("{done}", String(quiz.doneCount)).replace("{total}", String(quiz.questionCount)) %></span>
+      </div>
+      <div class="grid grid-cols-5 gap-gutter-xs">
+        <% quiz.numbers.forEach(function (number, index) { var value = index + 1; var state = value < currentNumber ? 'done' : value === currentNumber ? 'current' : 'todo'; %>
+          <button type="button" data-notice="<%= t.aiQuiz.navUnavailable %>" aria-label="<%= t.aiQuiz.questionAria.replace("{number}", number) %>" class="h-10 rounded-md font-mono text-mono-sm tabular-nums <%= state === 'done' ? 'bg-secondary-container text-on-secondary-container' : state === 'current' ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-low text-on-surface' %>"><%= number %></button>
+        <% }); %>
+      </div>
+    </aside>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

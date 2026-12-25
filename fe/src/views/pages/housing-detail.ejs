@@ -1,0 +1,53 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-lg">
+  <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+    <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+      <div class="min-w-0">
+        <h2 class="font-headline text-title-lg text-on-surface lg:text-headline-md"><%= listing.title %></h2>
+        <p class="mt-1 font-body text-label-md text-on-surface-variant"><%= listing.address %> • <%= listing.area %></p>
+      </div>
+      <p class="shrink-0 font-headline text-title-lg tabular-nums text-primary"><%= listing.price %></p>
+    </div>
+    <p class="font-body text-body-md text-on-surface-variant"><%= listing.description %></p>
+    <div class="flex flex-wrap gap-gutter-sm">
+      <a href="/portal/housing/schedule" class="inline-flex items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%- icon("calendar", "h-4 w-4") %><%= t.housingDetail.scheduleAction %></a>
+      <button type="button" data-notice="<%= t.housingDetail.contactNotice %>" class="inline-flex items-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-2 font-label text-label-md text-on-surface"><%- icon("chat", "h-4 w-4") %><%= t.housingDetail.contactAction %></button>
+    </div>
+  </section>
+
+  <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+    <div class="flex flex-col gap-gutter-lg lg:col-span-7">
+      <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.housingDetail.amenitiesTitle %></h2>
+        <div class="flex flex-wrap gap-gutter-xs"><% listing.amenities.forEach(function (item) { %><span class="rounded-full border border-outline-variant bg-surface-container-low px-2.5 py-1 font-label text-label-md text-on-surface"><%= item %></span><% }); %></div>
+        <p class="font-body text-label-md text-on-surface-variant"><%= listing.deposit %></p>
+      </section>
+      <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.housingDetail.ownerTitle %></h2>
+        <p class="font-label text-label-lg text-on-surface"><%= listing.owner.name %></p>
+        <p class="font-body text-label-sm text-on-surface-variant"><%= listing.owner.meta %></p>
+        <h3 class="mt-gutter-sm font-headline text-title-md text-on-surface"><%= t.housingDetail.roommatesTitle %></h3>
+        <% listing.roommates.forEach(function (person) { %><p class="font-label text-label-md text-on-surface"><%= person.name %> <span class="font-body text-label-sm text-on-surface-variant">• <%= person.meta %></span></p><% }); %>
+      </section>
+    </div>
+
+    <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-5">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.housingDetail.chatTitle %></h2>
+      <div class="flex flex-col gap-gutter-sm">
+        <% listing.chat.forEach(function (msg) { %>
+          <div class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm"><span class="font-label text-label-sm text-primary"><%= msg.from %></span><span class="font-mono text-mono-sm text-on-surface-variant"><%= msg.time %></span></div>
+            <p class="mt-1 font-body text-label-md text-on-surface"><%= msg.text %></p>
+          </div>
+        <% }); %>
+      </div>
+      <form class="mt-auto flex gap-gutter-sm" method="post" action="/portal/housing/detail" data-js-form>
+        <label for="housing-chat" class="sr-only"><%= t.housingDetail.chatTitle %></label>
+        <input id="housing-chat" name="message" required placeholder="<%= t.housingDetail.chatPlaceholder %>" class="min-w-0 flex-1 rounded-full border border-outline-variant bg-surface-container px-gutter-sm py-2 font-body text-label-md text-on-surface">
+        <button type="submit" class="rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%= t.housingDetail.send %></button>
+      </form>
+      <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-sm text-on-surface-variant"></p>
+    </section>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

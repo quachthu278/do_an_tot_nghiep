@@ -1,0 +1,43 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-lg">
+  <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.housingSchedule.invitesTitle %></h2>
+    <div class="grid grid-cols-1 gap-gutter-md lg:grid-cols-2">
+      <% schedule.invites.forEach(function (invite) { %>
+        <article class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md">
+          <div><p class="font-label text-label-lg text-on-surface"><%= invite.name %></p><p class="mt-1 font-body text-label-md text-on-surface-variant"><%= invite.meta %></p></div>
+          <span class="w-fit rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container"><%= invite.status %></span>
+          <div class="mt-auto flex flex-wrap gap-gutter-sm border-t border-outline-variant pt-gutter-sm">
+            <button type="button" data-notice="<%= t.housingSchedule.confirmUnavailable %>" class="rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%= t.housingSchedule.confirm %></button>
+            <button type="button" data-notice="<%= t.housingSchedule.chatUnavailable %>" class="rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-on-surface"><%= t.housingSchedule.chat %></button>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </section>
+
+  <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+    <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-5">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.housingSchedule.appointmentsTitle %></h2>
+      <% schedule.appointments.forEach(function (appt) { %>
+        <article class="flex flex-col gap-gutter-xs rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md">
+          <p class="font-label text-label-lg text-on-surface"><%= appt.title %></p>
+          <p class="font-mono text-mono-sm text-primary"><%= appt.time %></p>
+          <p class="font-body text-label-md text-on-surface-variant"><%= appt.place %> • <%= appt.with %></p>
+        </article>
+      <% }); %>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-7">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.housingSchedule.newTitle %></h2>
+      <form class="flex flex-col gap-gutter-sm" method="post" action="/portal/housing/schedule" data-js-form>
+        <div class="flex flex-col gap-1"><label for="schedule-date" class="font-label text-label-md text-on-surface"><%= t.housingSchedule.dateLabel %></label><input id="schedule-date" name="date" type="date" required class="w-fit rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface"></div>
+        <div class="flex flex-col gap-1"><label for="schedule-slot" class="font-label text-label-md text-on-surface"><%= t.housingSchedule.slotLabel %></label><select id="schedule-slot" name="slot" class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface"><% schedule.slots.forEach(function (slot) { %><option><%= slot %></option><% }); %></select></div>
+        <div class="flex flex-col gap-1"><label for="schedule-note" class="font-label text-label-md text-on-surface"><%= t.housingSchedule.noteLabel %></label><textarea id="schedule-note" name="note" rows="3" placeholder="<%= t.housingSchedule.notePlaceholder %>" class="rounded-md border border-outline-variant bg-surface-container px-gutter-sm py-2 font-body text-body-md text-on-surface"></textarea></div>
+        <button type="submit" class="inline-flex w-fit items-center rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary"><%= t.housingSchedule.submit %></button>
+        <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-md text-on-surface-variant"></p>
+      </form>
+    </section>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

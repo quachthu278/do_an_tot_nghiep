@@ -1,0 +1,40 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-lg">
+  <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.blockReport.blockedTitle.replace("{count}", String(safety.blocked.length)) %></h2>
+    <% safety.blocked.forEach(function (person) { %>
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md">
+        <div class="min-w-0"><p class="font-label text-label-lg text-on-surface"><%= person.name %></p><p class="mt-1 font-body text-label-sm text-on-surface-variant"><%= person.meta %></p></div>
+        <button type="button" data-notice="<%= t.blockReport.unblockUnavailable %>" class="shrink-0 rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-on-surface"><%= t.blockReport.unblock %></button>
+      </div>
+    <% }); %>
+  </section>
+
+  <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.blockReport.reportsTitle %></h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead>
+          <tr class="border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+            <th class="py-2 pr-gutter-sm"><%= t.blockReport.columns.target %></th>
+            <th class="py-2 pr-gutter-sm"><%= t.blockReport.columns.reason %></th>
+            <th class="py-2 pr-gutter-sm"><%= t.blockReport.columns.status %></th>
+            <th class="py-2"><%= t.blockReport.columns.date %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% safety.reports.forEach(function (report) { %>
+            <tr class="border-b border-outline-variant/60 font-body text-label-md text-on-surface">
+              <td class="py-3 pr-gutter-sm"><%= report.target %></td>
+              <td class="py-3 pr-gutter-sm"><%= report.reason %></td>
+              <td class="py-3 pr-gutter-sm"><span class="rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container"><%= report.status %></span></td>
+              <td class="py-3 font-mono text-mono-sm"><%= report.date %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+    <% if (safety.reports.length === 0) { %><p class="font-body text-label-md text-on-surface-variant"><%= t.blockReport.empty %></p><% } %>
+  </section>
+</div>
+<%- include("../partials/portal-bottom") %>

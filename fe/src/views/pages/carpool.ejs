@@ -1,0 +1,49 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex flex-wrap items-start justify-between gap-gutter-md">
+    <div class="flex flex-col gap-gutter-xs">
+      <h1 class="font-headline text-headline-md text-on-surface lg:text-headline-lg"><%= t.carpool.title %></h1>
+      <p class="max-w-3xl font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.carpool.subtitle %></p>
+    </div>
+    <a href="/portal/post-listing" class="inline-flex shrink-0 items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%- icon("plus", "h-4 w-4") %><%= t.carpool.createAction %></a>
+  </header>
+
+  <div role="group" aria-label="<%= t.carpool.filtersLabel %>" class="flex items-center gap-gutter-sm overflow-x-auto pb-1" data-filter-group="carpool">
+    <% ["all", "commute", "home", "share", "delivery"].forEach(function (key, index) { %>
+      <button type="button" aria-pressed="<%= index === 0 ? 'true' : 'false' %>" data-filter-value="<%= key %>" class="shrink-0 rounded-full px-gutter-md py-1.5 font-label text-label-md motion-state-change <%= index === 0 ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>"><%= t.carpool.filters[key] %></button>
+    <% }); %>
+  </div>
+
+  <div class="grid grid-cols-1 gap-gutter-md xl:grid-cols-2" data-filter-list="carpool">
+    <% carpool.trips.forEach(function (trip) { %>
+      <article data-filter-item data-category="<%= trip.category %>" class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div><p class="font-label text-label-lg text-on-surface"><%= trip.driver %></p><p class="font-body text-label-sm text-on-surface-variant"><%= trip.meta %></p></div>
+          <span class="font-mono text-mono-sm text-primary"><%= trip.time %></span>
+        </div>
+        <h2 class="font-headline text-title-lg text-on-surface"><%= trip.route %></h2>
+        <p class="font-body text-label-md text-on-surface-variant"><%= trip.seats %></p>
+        <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0"><% trip.tags.forEach(function (tag) { %><li class="rounded-full bg-surface-container px-2.5 py-1 font-label text-label-sm text-on-surface-variant"><%= tag %></li><% }); %></ul>
+        <footer class="mt-auto flex flex-wrap items-center justify-between gap-gutter-sm border-t border-outline-variant pt-gutter-sm">
+          <button type="button" data-notice="<%= t.carpool.actionUnavailable %>" class="rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%= t.carpool.actions[trip.action] %></button>
+          <a href="/portal/rentals/detail" class="font-label text-label-md text-primary hover:underline"><%= t.carpool.detailLink %></a>
+        </footer>
+      </article>
+    <% }); %>
+    <p data-filter-empty="carpool" hidden class="rounded-lg border border-dashed border-outline-variant p-gutter-lg text-center font-body text-body-md text-on-surface-variant xl:col-span-2"><%= t.carpool.filtersLabel %></p>
+  </div>
+
+  <div class="grid grid-cols-1 gap-gutter-md lg:grid-cols-2">
+    <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+      <h2 class="font-headline text-title-md text-on-surface"><%= t.carpool.myTripsTitle %></h2>
+      <% carpool.myTrips.forEach(function (trip) { %>
+        <div class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm"><p class="font-label text-label-md text-on-surface"><%= trip.route %></p><p class="font-mono text-mono-sm text-primary"><%= trip.time %></p><p class="font-body text-label-sm text-on-surface-variant"><%= trip.companions %></p></div>
+      <% }); %>
+    </section>
+    <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+      <h2 class="font-headline text-title-md text-on-surface"><%= t.carpool.safetyTitle %></h2>
+      <ul class="m-0 flex list-none flex-col gap-gutter-xs p-0"><% t.carpool.safetyItems.forEach(function (item) { %><li class="flex items-start gap-1.5 font-body text-label-md text-on-surface-variant"><span class="mt-0.5 shrink-0 text-secondary"><%- icon("shield-check", "h-4 w-4") %></span><%= item %></li><% }); %></ul>
+    </section>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

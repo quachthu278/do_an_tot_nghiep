@@ -1,0 +1,37 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-md">
+  <p class="text-pretty font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.campusMap.subtitle %></p>
+  <div role="group" aria-label="<%= t.campusMap.filtersLabel %>" class="flex flex-wrap gap-gutter-xs" data-filter-group="campus">
+    <button type="button" aria-pressed="true" data-filter-value="all" class="rounded-full bg-primary px-gutter-md py-1.5 font-label text-label-md text-on-primary"><%= t.campusMap.all %></button>
+    <button type="button" aria-pressed="false" data-filter-value="study" class="rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-1.5 font-label text-label-md text-on-surface"><%= t.campusMap.study %></button>
+    <button type="button" aria-pressed="false" data-filter-value="safe" class="rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-1.5 font-label text-label-md text-on-surface"><%= t.campusMap.safe %></button>
+  </div>
+  <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+    <section class="flex flex-col gap-gutter-md lg:col-span-7" data-filter-list="campus">
+      <% campus.places.forEach(function (place) { %>
+        <article data-filter-item data-category="<%= place.category %>" class="flex flex-col gap-gutter-xs rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container"><%= place.status %></span>
+            <span class="font-mono text-mono-sm tabular-nums text-primary"><%= place.distance %></span>
+          </div>
+          <h2 class="font-headline text-title-lg text-on-surface"><%= place.name %></h2>
+          <p class="font-body text-body-md text-on-surface-variant"><%= place.meta %></p>
+        </article>
+      <% }); %>
+      <p data-filter-empty="campus" hidden class="rounded-xl border border-dashed border-outline-variant p-gutter-lg text-center font-body text-body-md text-on-surface-variant"><%= t.campusMap.empty %></p>
+    </section>
+    <aside class="flex flex-col gap-gutter-md lg:col-span-5">
+      <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.campusMap.mapTitle %></h2>
+        <div class="flex h-44 items-center justify-center rounded-xl border border-dashed border-outline-variant bg-surface-container-low text-on-surface-variant"><%- icon("map-pin", "h-8 w-8") %></div>
+        <span class="font-mono text-mono-sm text-on-surface-variant"><%= campus.coords %></span>
+        <div class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm">
+          <p class="font-label text-label-md text-on-surface"><%= campus.selected.name %></p>
+          <p class="mt-0.5 font-body text-label-md text-on-surface-variant"><%= campus.selected.note %></p>
+        </div>
+        <button type="button" data-notice="<%= t.campusMap.directionsUnavailable %>" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container"><%- icon("map-pin", "h-[18px] w-[18px]") %><%= t.campusMap.directions %></button>
+      </section>
+    </aside>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

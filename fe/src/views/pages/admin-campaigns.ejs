@@ -1,0 +1,27 @@
+<%- include("../partials/console-top") %>
+<div class="grid grid-cols-1 items-start gap-gutter-lg lg:grid-cols-12">
+  <section class="lg:col-span-7">
+    <form class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg" method="post" action="/portal/admin/campaigns" data-js-form>
+      <h2 class="font-headline text-title-md text-on-surface"><%= t.adminCampaigns.formTitle %></h2>
+      <div class="flex flex-col gap-1">
+        <label for="campaign-audience" class="font-label text-label-md text-on-surface"><%= t.adminCampaigns.audienceLabel %></label>
+        <select id="campaign-audience" name="audience" class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface"><% campaigns.audiences.forEach(function (item) { %><option><%= item %></option><% }); %></select>
+      </div>
+      <div class="flex flex-col gap-1"><label for="campaign-title" class="font-label text-label-md text-on-surface"><%= t.adminCampaigns.msgTitleLabel %></label><input id="campaign-title" name="title" type="text" required class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface"></div>
+      <div class="flex flex-col gap-1"><label for="campaign-body" class="font-label text-label-md text-on-surface"><%= t.adminCampaigns.msgBodyLabel %></label><textarea id="campaign-body" name="body" rows="4" class="rounded-md border border-outline-variant bg-surface-container px-gutter-sm py-2 font-body text-body-md text-on-surface"><%= campaigns.sampleBody %></textarea></div>
+      <button type="submit" class="inline-flex w-fit items-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary"><%- icon("megaphone", "h-[18px] w-[18px]") %><%= t.adminCampaigns.send %></button>
+      <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-md text-on-surface-variant"></p>
+    </form>
+  </section>
+  <aside class="flex flex-col gap-gutter-md lg:col-span-5">
+    <h2 class="font-headline text-title-md text-on-surface"><%= t.adminCampaigns.voucherTitle %></h2>
+    <% campaigns.vouchers.forEach(function (voucher) { %>
+      <article class="flex flex-col gap-gutter-xs rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm"><span class="font-mono text-mono-sm text-primary"><%= voucher.partner %></span><span class="rounded-full px-2.5 py-0.5 font-label text-label-sm <%= voucher.tone === 'warning' ? 'bg-error-container text-on-error-container' : 'bg-secondary-container text-on-secondary-container' %>"><%= voucher.status %></span></div>
+        <h3 class="font-headline text-title-md text-on-surface"><%= voucher.title %></h3>
+        <p class="font-mono text-mono-sm text-on-surface-variant"><%= voucher.cost %> • <%= voucher.stock %></p>
+      </article>
+    <% }); %>
+  </aside>
+</div>
+<%- include("../partials/console-bottom") %>

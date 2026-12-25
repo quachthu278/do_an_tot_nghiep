@@ -1,0 +1,85 @@
+<%- include("head", { title: title, description: description }) %>
+<%
+  var role = typeof consoleRole !== "undefined" ? consoleRole : "admin";
+  var activeId = typeof activeConsoleNav !== "undefined" ? activeConsoleNav : "";
+  var navMeta = {
+    overview: { href: "/portal/admin/overview", icon: "admin-panel", label: t.console.nav.overview },
+    users: { href: "/portal/admin/users", icon: "user", label: t.console.nav.users },
+    moderation: { href: "/portal/admin/moderation", icon: "fact-check", label: t.console.nav.moderation },
+    disputes: { href: "/portal/admin/disputes", icon: "flag", label: t.console.nav.disputes },
+    audit: { href: "/portal/admin/audit", icon: "shield-check", label: t.console.nav.audit },
+    campaigns: { href: "/portal/admin/campaigns", icon: "megaphone", label: t.console.nav.campaigns },
+    support: { href: "/portal/admin/support", icon: "chat", label: t.console.nav.support },
+    recruiterPortal: { href: "/portal/recruiter", icon: "storefront", label: t.console.nav.recruiterPortal },
+    company: { href: "/portal/recruiter/company", icon: "file-text", label: t.console.nav.company },
+    candidates: { href: "/portal/recruiter/candidates", icon: "groups", label: t.console.nav.candidates },
+    jobNew: { href: "/portal/recruiter/jobs/new", icon: "plus", label: t.console.nav.jobNew },
+    interviews: { href: "/portal/recruiter/interviews", icon: "calendar", label: t.console.nav.interviews }
+  };
+  var roleNav = {
+    admin: ["overview", "users", "support", "moderation", "disputes", "audit", "campaigns"],
+    recruiter: ["recruiterPortal", "company", "candidates", "jobNew", "interviews"]
+  };
+  var items = (roleNav[role] || roleNav.admin).map(function (id) {
+    return Object.assign({ id: id }, navMeta[id]);
+  });
+  var roleLabel = t.console.roles[role] || t.console.roles.admin;
+  var action = typeof consoleAction !== "undefined" ? consoleAction : null;
+  var homeHref = navMeta[(roleNav[role] || roleNav.admin)[0]].href;
+%>
+<div class="min-h-screen bg-surface text-on-surface">
+  <div class="flex min-h-screen">
+    <aside class="sticky top-0 hidden h-screen w-60 shrink-0 flex-col justify-between border-r border-outline-variant bg-surface-container-lowest lg:flex">
+      <div class="flex flex-col gap-gutter-md p-gutter-md">
+        <a href="<%= homeHref %>" class="flex items-center gap-gutter-sm rounded-md px-gutter-xs py-gutter-xs">
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-on-surface text-surface"><%- icon("admin-panel", "h-5 w-5") %></span>
+          <span class="flex flex-col">
+            <span class="font-headline text-title-lg leading-none text-on-surface"><%= t.brand.name %></span>
+            <span class="font-label text-label-sm text-on-surface-variant"><%= roleLabel %></span>
+          </span>
+        </a>
+        <nav aria-label="<%= t.console.navLabel %>" class="flex flex-col gap-gutter-xs">
+          <% items.forEach(function (item) { var active = item.id === activeId; %>
+            <% if (active) { %>
+              <span aria-current="page" class="flex items-center gap-gutter-sm rounded-md bg-primary px-gutter-sm py-2.5 font-label text-label-lg text-on-primary">
+                <%- icon(item.icon, "h-5 w-5 shrink-0") %><span class="truncate"><%= item.label %></span>
+              </span>
+            <% } else { %>
+              <a href="<%= item.href %>" class="flex items-center gap-gutter-sm rounded-md px-gutter-sm py-2.5 font-label text-label-lg text-on-surface-variant motion-state-change hover:bg-surface-container hover:text-on-surface">
+                <%- icon(item.icon, "h-5 w-5 shrink-0") %><span class="truncate"><%= item.label %></span>
+              </a>
+            <% } %>
+          <% }); %>
+        </nav>
+      </div>
+      <div class="border-t border-outline-variant p-gutter-md">
+        <a href="/portal/feed" class="flex items-center gap-gutter-sm rounded-md px-gutter-sm py-2 font-label text-label-md text-primary motion-state-change hover:bg-surface-container">
+          <%- icon("arrow-left", "h-4 w-4") %><%= t.console.backToPortal %>
+        </a>
+      </div>
+    </aside>
+    <div class="flex min-w-0 flex-1 flex-col">
+      <header class="sticky top-0 z-20 flex items-center justify-between gap-gutter-sm border-b border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm lg:hidden">
+        <a href="<%= homeHref %>" class="flex items-center gap-gutter-sm">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-md bg-on-surface text-surface"><%- icon("admin-panel", "h-[18px] w-[18px]") %></span>
+          <span class="font-headline text-title-lg text-on-surface"><%= t.brand.name %></span>
+        </a>
+        <div class="flex items-center gap-gutter-xs">
+          <a href="/portal/feed" aria-label="<%= t.console.backToPortal %>" class="inline-flex h-10 w-10 items-center justify-center rounded-md text-on-surface-variant"><%- icon("arrow-left", "h-5 w-5") %></a>
+          <%- include("theme-toggle") %>
+        </div>
+      </header>
+      <main class="flex-1 px-gutter-md pb-gutter-xl pt-gutter-md lg:px-page-margin lg:pt-gutter-xl">
+        <header class="mb-gutter-lg flex flex-wrap items-start justify-between gap-gutter-md">
+          <div class="min-w-0">
+            <h1 class="font-headline text-headline-md text-on-surface lg:text-headline-lg"><%= consoleHeading %></h1>
+            <p class="mt-1 text-pretty font-body text-label-md text-on-surface-variant lg:text-body-md"><%= consoleSubtitle %></p>
+          </div>
+          <% if (action) { %>
+            <% if (action.href) { %>
+              <a href="<%= action.href %>" class="inline-flex shrink-0 items-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container"><%- icon(action.icon || "plus", "h-[18px] w-[18px]") %><%= action.label %></a>
+            <% } else { %>
+              <button type="button" data-notice="<%= action.notice %>" class="inline-flex shrink-0 items-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary motion-state-change hover:bg-primary-container"><%- icon(action.icon || "plus", "h-[18px] w-[18px]") %><%= action.label %></button>
+            <% } %>
+          <% } %>
+        </header>

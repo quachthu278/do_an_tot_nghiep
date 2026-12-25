@@ -1,0 +1,39 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-md">
+  <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.studyRooms.subtitle %></p>
+  <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+    <section class="flex flex-col gap-gutter-md lg:col-span-8">
+      <div class="flex flex-col gap-gutter-md rounded-xl border-2 border-primary bg-surface-container-lowest p-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center gap-1 rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container"><span class="h-2 w-2 rounded-full bg-secondary"></span><%= rooms.room.status %></span>
+          <span class="font-mono text-mono-sm text-on-surface-variant"><%= rooms.room.participants %></span>
+        </div>
+        <h2 class="font-headline text-title-lg text-on-surface"><%= rooms.room.title %></h2>
+        <p class="font-body text-label-md text-on-surface-variant"><%= rooms.room.host %></p>
+        <div class="flex flex-wrap items-center gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm">
+          <span class="text-primary"><%- icon("link", "h-4 w-4") %></span>
+          <span class="min-w-0 flex-1 truncate font-mono text-mono-sm text-on-surface"><%= rooms.room.link %></span>
+          <button type="button" data-notice="<%= t.studyRooms.copyUnavailable %>" class="font-label text-label-md text-primary hover:underline"><%= t.studyRooms.copyLink %></button>
+        </div>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" data-notice="<%= t.studyRooms.joinUnavailable %>" class="inline-flex items-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary"><%- icon("monitor", "h-[18px] w-[18px]") %><%= t.studyRooms.join %></button>
+        </div>
+      </div>
+    </section>
+    <aside class="flex flex-col gap-gutter-md lg:col-span-4">
+      <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.studyRooms.participantsTitle %></h2>
+        <% rooms.members.forEach(function (member) { %>
+          <div class="flex items-center gap-gutter-sm"><img src="<%= member.avatar %>" alt="" width="32" height="32" class="h-8 w-8 rounded-full object-cover"><span class="font-label text-label-md text-on-surface"><%= member.name %></span></div>
+        <% }); %>
+      </section>
+      <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.studyRooms.resourcesTitle %></h2>
+        <% rooms.resources.forEach(function (item) { %>
+          <div class="flex items-center gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm"><span class="text-primary"><%- icon("file-text", "h-5 w-5") %></span><div class="min-w-0"><p class="truncate font-label text-label-md text-on-surface"><%= item.name %></p><p class="font-mono text-mono-sm text-on-surface-variant"><%= item.meta %></p></div></div>
+        <% }); %>
+      </section>
+    </aside>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

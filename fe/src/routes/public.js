@@ -59,4 +59,49 @@ router.post("/verify", (req, res) => {
   });
 });
 
+router.get("/onboarding", (req, res) => {
+  res.render("pages/onboarding", {
+    title: messages.onboarding.metadataTitle,
+    description: messages.onboarding.metadataDescription,
+    onboarding: mock.ONBOARDING,
+  });
+});
+
+router.post("/onboarding", (req, res) => {
+  sendResult(req, res, {
+    message: messages.onboarding.confirmUnavailable,
+    redirectTo: "/onboarding",
+  });
+});
+
+router.get("/pricing", (req, res) => {
+  res.render("pages/pricing", {
+    title: messages.pricing.metadataTitle,
+    description: messages.pricing.metadataDescription,
+    pricing: mock.PRICING,
+  });
+});
+
+router.post("/pricing", (req, res) => {
+  sendResult(req, res, {
+    message: messages.pricing.submitUnavailable,
+    redirectTo: "/pricing",
+  });
+});
+
+router.get("/login/reset-password", (req, res) => {
+  res.render("pages/reset-password", {
+    title: messages.resetPassword.metadataTitle,
+    description: messages.resetPassword.metadataDescription,
+    reset: mock.RESET_PASSWORD,
+  });
+});
+
+router.post("/login/reset-password", (req, res) => {
+  sendResult(req, res, {
+    message: messages.resetPassword.unavailable,
+    redirectTo: "/login/reset-password",
+  });
+});
+
 module.exports = router;

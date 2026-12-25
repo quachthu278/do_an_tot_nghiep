@@ -1,0 +1,32 @@
+<%- include("../partials/console-top") %>
+<div class="grid grid-cols-1 items-start gap-gutter-lg lg:grid-cols-12">
+  <section class="flex flex-col gap-gutter-md lg:col-span-8">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-title-md text-on-surface"><%= t.adminDisputes.pendingTitle.replace("{count}", String(disputes.pendingCount)) %></h2>
+      <span class="rounded-full bg-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-on-secondary-container"><%= t.adminDisputes.escrowLabel %>: <%= disputes.escrowTotal %></span>
+    </div>
+    <% disputes.disputes.forEach(function (item) { %>
+      <article class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm"><div class="flex items-center gap-gutter-sm"><span class="font-mono text-mono-sm text-primary"><%= item.id %></span><span class="font-body text-label-sm text-on-surface-variant"><%= item.meta %></span></div><span class="font-headline text-title-lg tabular-nums text-on-surface"><%= item.amount %></span></div>
+        <h3 class="font-headline text-title-md text-on-surface"><%= item.title %></h3>
+        <p class="text-pretty font-body text-body-md text-on-surface-variant"><%= item.detail %></p>
+        <div class="flex flex-wrap gap-gutter-sm border-t border-outline-variant pt-gutter-sm">
+          <% if (item.action === 'open') { %>
+            <button type="button" data-notice="<%= t.adminDisputes.actionUnavailable %>" class="rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-2 font-label text-label-md text-on-surface"><%= t.adminDisputes.openChat %></button>
+            <button type="button" data-notice="<%= t.adminDisputes.actionUnavailable %>" class="rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-2 font-label text-label-md text-on-surface"><%= t.adminDisputes.refundBuyer %></button>
+            <button type="button" data-notice="<%= t.adminDisputes.actionUnavailable %>" class="rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%= t.adminDisputes.releaseSeller %></button>
+          <% } else { %>
+            <button type="button" data-notice="<%= t.adminDisputes.actionUnavailable %>" class="rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%= t.adminDisputes.confirmSplit %></button>
+          <% } %>
+        </div>
+      </article>
+    <% }); %>
+  </section>
+  <aside class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-4">
+    <h2 class="font-headline text-title-md text-on-surface"><%= t.adminDisputes.configTitle %></h2>
+    <% disputes.config.forEach(function (item) { %>
+      <div class="flex items-center justify-between gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm"><span class="font-label text-label-md text-on-surface"><%= item.label %></span><span class="font-mono text-mono-sm text-primary"><%= item.value %></span></div>
+    <% }); %>
+  </aside>
+</div>
+<%- include("../partials/console-bottom") %>

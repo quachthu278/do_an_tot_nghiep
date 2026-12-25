@@ -1,0 +1,30 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-md">
+  <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.projectNew.subtitle %></p>
+  <form class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12" method="post" action="/portal/projects/new" data-js-form>
+    <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-8">
+      <div class="flex flex-col gap-1"><label for="project-name" class="font-label text-label-md text-on-surface"><%= t.projectNew.nameLabel %></label><input id="project-name" name="name" type="text" required class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface"></div>
+      <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+        <div class="flex flex-col gap-1"><label for="project-type" class="font-label text-label-md text-on-surface"><%= t.projectNew.typeLabel %></label><select id="project-type" name="type" class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface"><% project.types.forEach(function (type) { %><option><%= type %></option><% }); %></select></div>
+        <div class="flex flex-col gap-1"><label for="project-duration" class="font-label text-label-md text-on-surface"><%= t.projectNew.durationLabel %></label><input id="project-duration" name="duration" type="text" class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface"></div>
+      </div>
+      <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface"><%= t.projectNew.techLabel %></span><div class="flex flex-wrap gap-gutter-xs"><% project.techs.forEach(function (tech, index) { %><label class="inline-flex cursor-pointer items-center gap-1 rounded-full border border-outline-variant bg-surface-container-low px-2.5 py-1 font-label text-label-md text-on-surface"><input type="checkbox" name="tech" value="<%= tech %>" <%= index < 3 ? 'checked' : '' %> class="accent-primary"><%= tech %></label><% }); %></div></div>
+      <div class="flex flex-col gap-1"><label for="project-roles" class="font-label text-label-md text-on-surface"><%= t.projectNew.rolesLabel %></label><input id="project-roles" name="roles" type="text" class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface"></div>
+      <div class="flex flex-col gap-1"><label for="project-desc" class="font-label text-label-md text-on-surface"><%= t.projectNew.descLabel %></label><textarea id="project-desc" name="description" rows="3" placeholder="<%= t.projectNew.descPlaceholder %>" class="rounded-md border border-outline-variant bg-surface-container px-gutter-sm py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant"></textarea></div>
+      <button type="submit" class="inline-flex w-fit items-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary"><%- icon("plus", "h-[18px] w-[18px]") %><%= t.projectNew.submit %></button>
+      <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-md text-on-surface-variant"></p>
+    </section>
+    <aside class="lg:col-span-4">
+      <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.projectNew.previewTitle %></h2>
+        <div class="flex flex-col gap-gutter-xs rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm"><span class="font-mono text-mono-sm text-primary"><%= project.preview.code %> • <%= project.preview.status %></span><span class="font-mono text-mono-sm text-on-surface-variant"><%= project.preview.duration %></span></div>
+          <p class="font-label text-label-lg text-on-surface"><%= project.preview.title %></p>
+          <p class="font-body text-label-md text-on-surface-variant"><%= project.preview.desc %></p>
+          <span class="font-mono text-mono-sm text-primary"><%= project.preview.techs %></span>
+        </div>
+      </section>
+    </aside>
+  </form>
+</div>
+<%- include("../partials/portal-bottom") %>

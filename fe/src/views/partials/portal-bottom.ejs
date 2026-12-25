@@ -15,9 +15,9 @@
         <span class="font-label text-label-sm"><%= item.label %></span>
       </a>
     <% }); %>
-    <button type="button" data-open="create-sheet" aria-label="<%= t.portal.createSheetTitle %>" aria-expanded="false" class="flex items-center justify-center">
+    <a href="/portal/create" aria-label="<%= t.portal.createSheetTitle %>" class="flex items-center justify-center">
       <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary text-on-primary"><%- icon("plus", "h-6 w-6") %></span>
-    </button>
+    </a>
     <% [nav.mobileNav[2], nav.mobileNav[3]].forEach(function (item) { %>
       <a href="<%= item.href %>" <%- activeNav === item.id ? 'aria-current="page"' : '' %> class="flex flex-col items-center justify-center gap-0.5 py-1 <%= activeNav === item.id ? 'text-primary' : 'text-on-surface-variant' %>">
         <%- icon(item.icon, "h-[22px] w-[22px]") %>
@@ -25,25 +25,9 @@
       </a>
     <% }); %>
   </nav>
-
-  <div data-dialog="create-sheet" hidden role="dialog" aria-modal="true" aria-label="<%= t.portal.createSheetTitle %>" class="fixed inset-0 z-50 flex flex-col justify-end bg-on-surface/40 lg:hidden">
-    <button type="button" data-close aria-label="<%= t.portal.createSheetClose %>" class="absolute inset-0 h-full w-full cursor-default"></button>
-    <div class="motion-surface-enter relative rounded-t-2xl border-t border-outline-variant bg-surface-container-lowest p-gutter-lg">
-      <div class="mb-gutter-xs flex items-center justify-between">
-        <h2 class="font-headline text-title-lg text-on-surface"><%= t.portal.createSheetTitle %></h2>
-        <button type="button" data-close aria-label="<%= t.portal.createSheetClose %>" class="inline-flex h-9 w-9 items-center justify-center rounded-md text-on-surface-variant">
-          <%- icon("close", "h-5 w-5") %>
-        </button>
-      </div>
-      <ul class="m-0 flex list-none flex-col gap-gutter-sm p-0">
-        <li><a href="/portal/create" class="flex items-center gap-gutter-sm rounded-md bg-surface-container-low p-gutter-sm font-label text-label-lg text-on-surface"><%- icon("cloud-upload", "h-5 w-5 shrink-0 text-primary") %><span><%= t.portal.createSheetDoc %></span></a></li>
-        <li><a href="/portal/create" class="flex items-center gap-gutter-sm rounded-md bg-surface-container-low p-gutter-sm font-label text-label-lg text-on-surface"><%- icon("message-circle", "h-5 w-5 shrink-0 text-primary") %><span><%= t.portal.createSheetQa %></span></a></li>
-        <li><a href="/portal/create" class="flex items-center gap-gutter-sm rounded-md bg-surface-container-low p-gutter-sm font-label text-label-lg text-on-surface"><%- icon("user-plus", "h-5 w-5 shrink-0 text-primary") %><span><%= t.portal.createSheetGroup %></span></a></li>
-      </ul>
-    </div>
-  </div>
   <% } %>
 
+  <%- include("quick-search") %>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="/js/app.js" defer></script>
 </div>

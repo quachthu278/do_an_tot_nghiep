@@ -1,0 +1,32 @@
+<%- include("../partials/console-top") %>
+<div class="flex flex-col gap-gutter-lg">
+  <section class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 xl:grid-cols-4">
+    <% users.stats.forEach(function (stat) { %>
+      <article class="flex flex-col gap-gutter-xs rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg"><span class="font-label text-label-md text-on-surface-variant"><%= stat.label %></span><span class="font-headline text-title-lg tabular-nums text-primary lg:text-display-md"><%= stat.value %></span></article>
+    <% }); %>
+  </section>
+  <div role="group" aria-label="<%= t.adminUsers.filterLabel %>" class="flex flex-wrap gap-gutter-xs">
+    <% users.filters.forEach(function (filter, index) { %>
+      <button type="button" data-notice="<%= t.adminUsers.actionUnavailable %>" class="rounded-full px-gutter-md py-1.5 font-label text-label-md <%= index === 0 ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant' %>"><%= filter %></button>
+    <% }); %>
+  </div>
+  <section class="overflow-x-auto rounded-xl border border-outline-variant bg-surface-container-lowest">
+    <table class="w-full min-w-[720px] border-collapse text-left">
+      <thead class="border-b border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant">
+        <tr><th class="px-gutter-md py-gutter-sm"><%= t.adminUsers.colUser %></th><th class="px-gutter-md py-gutter-sm"><%= t.adminUsers.colId %></th><th class="px-gutter-md py-gutter-sm"><%= t.adminUsers.colRole %></th><th class="px-gutter-md py-gutter-sm"><%= t.adminUsers.colStatus %></th><th class="px-gutter-md py-gutter-sm"><%= t.adminUsers.colActions %></th></tr>
+      </thead>
+      <tbody>
+        <% users.users.forEach(function (user) { %>
+          <tr class="border-b border-outline-variant last:border-0">
+            <td class="px-gutter-md py-gutter-sm"><p class="font-label text-label-md text-on-surface"><%= user.name %></p><p class="font-body text-label-sm text-on-surface-variant"><%= user.email %></p></td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant"><%= user.id %></td>
+            <td class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface"><%= user.role %></td>
+            <td class="px-gutter-md py-gutter-sm"><span class="rounded-full px-2.5 py-0.5 font-label text-label-sm <%= user.tone === 'warning' ? 'bg-error-container text-on-error-container' : 'bg-secondary-container text-on-secondary-container' %>"><%= user.status %></span></td>
+            <td class="px-gutter-md py-gutter-sm"><% if (user.action === 'approve') { %><button type="button" data-notice="<%= t.adminUsers.actionUnavailable %>" class="rounded-full bg-primary px-gutter-sm py-1.5 font-label text-label-sm text-on-primary"><%= t.adminUsers.approve %></button> <button type="button" data-notice="<%= t.adminUsers.actionUnavailable %>" class="rounded-full border border-outline-variant px-gutter-sm py-1.5 font-label text-label-sm text-on-surface"><%= t.adminUsers.reject %></button><% } else { %><button type="button" data-notice="<%= t.adminUsers.actionUnavailable %>" class="rounded-full border border-outline-variant px-gutter-sm py-1.5 font-label text-label-sm text-on-surface"><%= t.adminUsers.detail %></button><% } %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </section>
+</div>
+<%- include("../partials/console-bottom") %>

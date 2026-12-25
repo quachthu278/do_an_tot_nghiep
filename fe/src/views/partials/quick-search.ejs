@@ -1,0 +1,41 @@
+<%
+  var quickItems = typeof quickSearch !== "undefined" && quickSearch ? quickSearch.items : [];
+%>
+<div data-dialog="quick-search" hidden role="dialog" aria-modal="true" aria-label="<%= t.quickSearch.title %>" class="fixed inset-0 z-50 flex items-start justify-center bg-on-surface/40 p-gutter-md pt-[10vh]">
+  <button type="button" data-close aria-label="<%= t.quickSearch.close %>" class="absolute inset-0 h-full w-full cursor-default"></button>
+  <div class="motion-surface-enter relative flex w-full max-w-2xl flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-md shadow-xl">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.quickSearch.title %></h2>
+      <button type="button" data-close aria-label="<%= t.quickSearch.close %>" class="inline-flex h-9 w-9 items-center justify-center rounded-md text-on-surface-variant hover:bg-surface-container"><%- icon("close", "h-5 w-5") %></button>
+    </div>
+
+    <form role="search" method="get" action="/portal/feed" data-search-page class="flex items-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-low px-3 py-2 focus-within:border-primary">
+      <%- icon("search", "h-5 w-5 shrink-0 text-on-surface-variant") %>
+      <label for="quick-search-input" class="sr-only"><%= t.quickSearch.placeholder %></label>
+      <input id="quick-search-input" type="search" name="q" placeholder="<%= t.quickSearch.placeholder %>" class="min-w-0 flex-1 border-0 bg-transparent p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none">
+      <kbd class="shrink-0 rounded-sm border border-outline-variant px-1.5 font-mono text-mono-sm text-on-surface-variant">⌘K</kbd>
+    </form>
+
+    <div role="group" aria-label="<%= t.quickSearch.filtersLabel %>" class="flex items-center gap-gutter-xs overflow-x-auto pb-1" data-filter-group="quick-search">
+      <% ["all", "courses", "docs", "market", "actions"].forEach(function (key, index) { %>
+        <button type="button" aria-pressed="<%= index === 0 ? 'true' : 'false' %>" data-filter-value="<%= key %>" class="shrink-0 rounded-full px-gutter-sm py-1 font-label text-label-sm motion-state-change <%= index === 0 ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container' %>"><%= t.quickSearch.filters[key] %></button>
+      <% }); %>
+    </div>
+
+    <div data-filter-list="quick-search" class="flex max-h-80 flex-col gap-gutter-xs overflow-y-auto">
+      <% quickItems.forEach(function (item) { %>
+        <a href="<%= item.href %>" data-filter-item data-category="<%= item.category %>" class="flex items-center gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low px-gutter-sm py-2 motion-state-change hover:border-primary hover:bg-surface-container">
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-surface-container-lowest text-primary"><%- icon(item.icon, "h-[18px] w-[18px]") %></span>
+          <span class="min-w-0 flex-1"><span class="block truncate font-label text-label-md text-on-surface"><%= item.title %></span><span class="block truncate font-body text-label-sm text-on-surface-variant"><%= item.meta %></span></span>
+          <span class="hidden shrink-0 font-mono text-mono-sm text-on-surface-variant sm:inline"><%= item.kbd %></span>
+        </a>
+      <% }); %>
+      <p data-filter-empty="quick-search" hidden class="rounded-lg border border-dashed border-outline-variant p-gutter-md text-center font-body text-label-md text-on-surface-variant"><%= t.quickSearch.empty %></p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-xs border-t border-outline-variant pt-gutter-sm">
+      <span class="font-label text-label-sm text-on-surface-variant"><%= t.quickSearch.hintsTitle %>:</span>
+      <% t.quickSearch.hints.forEach(function (hint) { %><span class="font-body text-label-sm text-on-surface-variant"><kbd class="rounded-sm border border-outline-variant px-1 font-mono text-mono-sm"><%= hint.keys %></kbd> <%= hint.label %></span><% }); %>
+    </div>
+  </div>
+</div>

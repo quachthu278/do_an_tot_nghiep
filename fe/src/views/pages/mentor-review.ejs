@@ -1,0 +1,38 @@
+<%- include("../partials/portal-top") %>
+<div class="mx-auto flex w-full max-w-[820px] flex-col gap-gutter-md">
+  <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.mentorReview.subtitle %></p>
+  <section class="flex flex-wrap items-center gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+    <img src="<%= review.mentor.avatar %>" alt="" width="56" height="56" class="h-14 w-14 rounded-full object-cover">
+    <div class="min-w-0">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= review.mentor.name %></h2>
+      <p class="font-body text-label-md text-on-surface-variant"><%= review.mentor.role %></p>
+      <p class="font-mono text-mono-sm text-primary"><%= review.mentor.session %></p>
+    </div>
+  </section>
+  <form class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg" method="post" action="/portal/mentor/review" data-js-form>
+    <div class="flex flex-col gap-gutter-sm">
+      <label for="mentor-rating" class="font-label text-label-md text-on-surface"><%= t.mentorReview.ratingLabel %></label>
+      <select id="mentor-rating" name="rating" class="w-fit rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface">
+        <% [5,4,3,2,1].forEach(function (value) { %><option value="<%= value %>"><%= value %> / 5</option><% }); %>
+      </select>
+    </div>
+    <div class="flex flex-col gap-gutter-sm">
+      <span class="font-label text-label-md text-on-surface"><%= t.mentorReview.criteriaLabel %></span>
+      <% review.criteria.forEach(function (item) { %>
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm">
+          <span class="font-label text-label-md text-on-surface"><%= item.label %></span>
+          <div class="flex items-center gap-gutter-xs">
+            <% [1,2,3,4,5].forEach(function (value) { %><label class="inline-flex cursor-pointer items-center gap-1 font-mono text-mono-sm text-on-surface-variant"><input type="radio" name="<%= item.id %>" value="<%= value %>" <%= value === 5 ? 'checked' : '' %> class="accent-primary"><%= value %></label><% }); %>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+    <div class="flex flex-col gap-1">
+      <label for="mentor-comment" class="font-label text-label-md text-on-surface"><%= t.mentorReview.commentLabel %></label>
+      <textarea id="mentor-comment" name="comment" rows="4" placeholder="<%= t.mentorReview.commentPlaceholder %>" class="rounded-md border border-outline-variant bg-surface-container px-gutter-sm py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant"></textarea>
+    </div>
+    <button type="submit" class="inline-flex w-fit items-center rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary"><%= t.mentorReview.submit %></button>
+    <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-md text-on-surface-variant"></p>
+  </form>
+</div>
+<%- include("../partials/portal-bottom") %>

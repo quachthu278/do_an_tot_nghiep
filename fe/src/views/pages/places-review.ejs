@@ -1,0 +1,26 @@
+<%- include("../partials/portal-top") %>
+<div class="mx-auto flex w-full max-w-[820px] flex-col gap-gutter-md">
+  <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.placeReview.subtitle %></p>
+  <form class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg" method="post" action="/portal/places/review" data-js-form>
+    <div class="flex flex-col gap-1">
+      <label for="review-place" class="font-label text-label-md text-on-surface"><%= t.placeReview.placeLabel %></label>
+      <select id="review-place" name="place" class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface"><% review.places.forEach(function (place) { %><option><%= place %></option><% }); %></select>
+    </div>
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-md text-on-surface"><%= t.placeReview.aspectsLabel %></span>
+      <div class="flex flex-wrap gap-gutter-sm">
+        <% review.aspects.forEach(function (aspect) { %>
+          <label class="flex cursor-pointer items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface-container-low px-3 py-1.5 font-label text-label-md text-on-surface"><input type="checkbox" name="aspect" value="<%= aspect %>" class="accent-primary"><%= aspect %></label>
+        <% }); %>
+      </div>
+    </div>
+    <div class="flex flex-col gap-1">
+      <label for="review-content" class="font-label text-label-md text-on-surface"><%= t.placeReview.contentLabel %></label>
+      <textarea id="review-content" name="content" rows="4" required placeholder="<%= t.placeReview.contentPlaceholder %>" class="rounded-md border border-outline-variant bg-surface-container px-gutter-sm py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant"></textarea>
+    </div>
+    <p class="rounded-lg border border-secondary/40 bg-secondary-container/30 p-gutter-sm font-body text-label-md text-on-surface"><%= t.placeReview.tips %></p>
+    <button type="submit" class="inline-flex w-fit items-center rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary"><%= t.placeReview.submit %></button>
+    <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-md text-on-surface-variant"></p>
+  </form>
+</div>
+<%- include("../partials/portal-bottom") %>

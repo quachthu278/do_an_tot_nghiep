@@ -1,0 +1,19 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-md">
+  <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.accountActivity.subtitle %></p>
+  <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+    <% accountActivity.events.forEach(function (event) { %>
+      <article class="flex items-start gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md">
+        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary-container text-secondary"><%- icon(event.icon, "h-[18px] w-[18px]") %></span>
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-label text-label-lg text-on-surface"><%= event.title %></h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant"><%= event.time %></span>
+          </div>
+          <p class="mt-0.5 font-body text-label-md text-on-surface-variant"><%= event.detail %></p>
+        </div>
+      </article>
+    <% }); %>
+  </section>
+</div>
+<%- include("../partials/portal-bottom") %>

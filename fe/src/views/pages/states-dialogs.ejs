@@ -1,0 +1,43 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-md">
+  <div class="grid grid-cols-1 gap-gutter-md xl:grid-cols-2">
+    <article class="flex items-start gap-gutter-sm rounded-xl border border-secondary/40 bg-secondary-container/30 p-gutter-lg">
+      <span class="shrink-0 text-secondary"><%- icon("check-circle", "h-5 w-5") %></span>
+      <div><h2 class="font-headline text-title-md text-on-surface"><%= t.statesDialogs.successTitle %></h2><p class="mt-1 font-body text-label-md text-on-surface-variant"><%= t.statesDialogs.successDesc %></p></div>
+    </article>
+    <article class="flex items-start gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+      <span class="mt-0.5 h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-primary border-t-transparent" aria-hidden="true"></span>
+      <div><h2 class="font-headline text-title-md text-on-surface"><%= t.statesDialogs.loadingTitle %></h2><p class="mt-1 font-body text-label-md text-on-surface-variant"><%= t.statesDialogs.loadingDesc %></p></div>
+    </article>
+    <article class="flex items-start gap-gutter-sm rounded-xl border border-error/40 bg-error-container/30 p-gutter-lg">
+      <span class="shrink-0 text-error"><%- icon("cloud-off", "h-5 w-5") %></span>
+      <div><h2 class="font-headline text-title-md text-on-surface"><%= t.statesDialogs.errorTitle %></h2><p class="mt-1 font-body text-label-md text-on-surface-variant"><%= t.statesDialogs.errorDesc %></p></div>
+    </article>
+    <article class="flex flex-col items-start gap-gutter-sm rounded-xl border border-dashed border-outline-variant bg-surface-container-lowest p-gutter-lg">
+      <span class="text-on-surface-variant"><%- icon("search-off", "h-6 w-6") %></span>
+      <div><h2 class="font-headline text-title-md text-on-surface"><%= t.statesDialogs.emptyTitle %></h2><p class="mt-1 font-body text-label-md text-on-surface-variant"><%= t.statesDialogs.emptyDesc %></p></div>
+      <div class="flex flex-wrap gap-gutter-sm">
+        <button type="button" data-notice="<%= t.statesDialogs.clearNotice %>" class="rounded-full border border-outline-variant px-gutter-md py-2 font-label text-label-md text-on-surface"><%= t.statesDialogs.clearFilter %></button>
+        <a # class="rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%= t.statesDialogs.createRequest %></a>
+      </div>
+    </article>
+  </div>
+
+  <section class="flex flex-col items-start gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+    <h2 class="font-headline text-title-md text-on-surface"><%= t.statesDialogs.dialogOpen %></h2>
+    <button type="button" data-open="confirm-demo" aria-expanded="false" class="rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%= t.statesDialogs.dialogOpen %></button>
+  </section>
+</div>
+
+<div data-dialog="confirm-demo" hidden role="dialog" aria-modal="true" aria-label="<%= t.statesDialogs.dialogTitle.replace('{id}', demo.orderId) %>" class="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 p-gutter-md">
+  <button type="button" data-close aria-label="<%= t.quickSearch.close %>" class="absolute inset-0 h-full w-full cursor-default"></button>
+  <div class="motion-surface-enter relative flex w-full max-w-md flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg shadow-xl">
+    <h2 class="font-headline text-title-lg text-on-surface"><%= t.statesDialogs.dialogTitle.replace("{id}", demo.orderId) %></h2>
+    <p class="font-body text-body-md text-on-surface-variant"><%= t.statesDialogs.dialogDesc.replace("{amount}", demo.amount) %></p>
+    <div class="mt-gutter-sm flex flex-wrap justify-end gap-gutter-sm">
+      <button type="button" data-close class="rounded-full border border-outline-variant px-gutter-md py-2 font-label text-label-md text-on-surface"><%= t.statesDialogs.keepOrder %></button>
+      <button type="button" data-notice="<%= t.statesDialogs.cancelNotice %>" class="rounded-full bg-error px-gutter-md py-2 font-label text-label-md text-on-error"><%= t.statesDialogs.confirmCancel %></button>
+    </div>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

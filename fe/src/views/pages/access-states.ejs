@@ -1,0 +1,44 @@
+<%- include("../partials/portal-top") %>
+<%
+  var cards = [
+    { id: "forbidden", icon: "lock", tone: "text-error" },
+    { id: "expired", icon: "clock", tone: "text-warning" },
+    { id: "locked", icon: "shield", tone: "text-error" },
+    { id: "maintenance", icon: "cloud-off", tone: "text-primary" }
+  ];
+%>
+<div class="flex flex-col gap-gutter-md">
+  <header class="flex flex-col gap-gutter-xs">
+    <h1 class="font-headline text-headline-md text-on-surface lg:text-headline-lg"><%= t.accessStates.title %></h1>
+    <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.accessStates.subtitle %></p>
+  </header>
+
+  <div class="grid grid-cols-1 gap-gutter-md xl:grid-cols-2">
+    <% cards.forEach(function (item) { var card = t.accessStates.cards[item.id]; %>
+      <article class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-md bg-surface-container <%= item.tone %>"><%- icon(item.icon, "h-5 w-5") %></span>
+        <h2 class="font-headline text-title-lg text-on-surface"><%= card.title %></h2>
+        <p class="font-body text-body-md text-on-surface-variant"><%= card.description %></p>
+        <% if (card.href) { %>
+          <a href="<%= card.href %>" class="mt-auto inline-flex w-fit items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%= card.action %></a>
+        <% } else { %>
+          <button type="button" data-notice="<%= card.notice %>" class="mt-auto inline-flex w-fit items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%- icon("refresh", "h-4 w-4") %><%= card.action %></button>
+        <% } %>
+      </article>
+    <% }); %>
+  </div>
+
+  <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-title-md text-on-surface"><%= t.accessStates.statusTitle %></h2>
+      <span class="font-mono text-mono-sm text-on-surface-variant"><%= t.accessStates.statusNote %></span>
+    </div>
+    <% states.services.forEach(function (service) { %>
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm">
+        <span class="font-label text-label-md text-on-surface"><%= service.name %></span>
+        <span class="rounded-full px-2.5 py-0.5 font-label text-label-sm <%= service.tone === 'warning' ? 'bg-error-container text-on-error-container' : 'bg-secondary-container text-on-secondary-container' %>"><%= service.status %></span>
+      </div>
+    <% }); %>
+  </section>
+</div>
+<%- include("../partials/portal-bottom") %>

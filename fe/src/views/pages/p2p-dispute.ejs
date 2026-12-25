@@ -1,0 +1,38 @@
+<%- include("../partials/portal-top") %>
+<div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+  <form class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-7" method="post" action="/portal/services/disputes" data-js-form>
+    <section class="flex flex-col gap-gutter-xs rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md">
+      <p class="font-mono text-mono-sm text-primary"><%= t.p2pDispute.orderTitle %> <%= dispute.orderId %></p>
+      <p class="font-label text-label-lg text-on-surface"><%= dispute.service %></p>
+      <p class="font-body text-label-md text-on-surface-variant"><%= t.p2pDispute.providerLabel %>: <%= dispute.provider %></p>
+    </section>
+
+    <fieldset class="flex flex-col gap-gutter-xs border-0 p-0">
+      <legend class="mb-gutter-xs font-label text-label-md text-on-surface"><%= t.p2pDispute.reasonLabel %></legend>
+      <% t.p2pDispute.reasons.forEach(function (reason, index) { %>
+        <label class="flex cursor-pointer items-center gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low px-gutter-sm py-2 font-body text-body-md text-on-surface"><input type="radio" name="reason" value="<%= index %>" <%= index === 0 ? 'checked' : '' %> class="accent-primary"><%= reason.replace("{amount}", dispute.amount) %></label>
+      <% }); %>
+    </fieldset>
+
+    <div class="flex flex-col gap-1">
+      <label for="dispute-evidence" class="font-label text-label-md text-on-surface"><%= t.p2pDispute.evidenceLabel %></label>
+      <textarea id="dispute-evidence" name="evidence" rows="4" placeholder="<%= t.p2pDispute.evidencePlaceholder %>" class="rounded-md border border-outline-variant bg-surface-container px-gutter-sm py-2 font-body text-body-md text-on-surface"></textarea>
+    </div>
+    <button type="button" data-notice="<%= t.p2pDispute.addPhotoUnavailable %>" class="inline-flex w-fit items-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-2 font-label text-label-md text-on-surface"><%- icon("camera", "h-4 w-4") %><%= t.p2pDispute.addPhoto %></button>
+    <button type="submit" class="inline-flex w-fit items-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary"><%= t.p2pDispute.submit %></button>
+    <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-md text-on-surface-variant"></p>
+  </form>
+
+  <aside class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-5">
+    <h2 class="flex items-center gap-1.5 font-headline text-title-lg text-on-surface"><span class="text-primary"><%- icon("shield-check", "h-5 w-5") %></span><%= t.p2pDispute.processTitle %></h2>
+    <ol class="m-0 flex list-none flex-col gap-gutter-md p-0">
+      <% t.p2pDispute.processItems.forEach(function (item, index) { %>
+        <li class="flex items-start gap-gutter-sm">
+          <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-secondary-container font-mono text-mono-sm text-on-secondary-container"><%= index + 1 %></span>
+          <div><p class="font-label text-label-md text-on-surface"><%= item.title %></p><p class="mt-1 font-body text-label-md text-on-surface-variant"><%= item.desc.replace("{amount}", dispute.amount) %></p></div>
+        </li>
+      <% }); %>
+    </ol>
+  </aside>
+</div>
+<%- include("../partials/portal-bottom") %>

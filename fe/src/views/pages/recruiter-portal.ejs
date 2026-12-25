@@ -1,0 +1,46 @@
+<%- include("../partials/console-top") %>
+<%- include("../partials/hub-links", { groupId: "recruiter" }) %>
+<div class="flex flex-col gap-gutter-lg">
+  <section class="grid grid-cols-1 gap-gutter-md sm:grid-cols-3">
+    <article class="flex flex-col gap-gutter-xs rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg"><span class="font-label text-label-md text-on-surface-variant"><%= t.recruiterPortal.activeLabel %></span><span class="font-headline text-display-md-mobile tabular-nums text-primary lg:text-display-md"><%= portal.activeJobs %></span></article>
+    <article class="flex flex-col gap-gutter-xs rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg"><span class="font-label text-label-md text-on-surface-variant"><%= t.recruiterPortal.totalProfilesLabel %></span><span class="font-headline text-display-md-mobile tabular-nums text-secondary lg:text-display-md"><%= portal.totalProfiles %></span></article>
+    <article class="flex flex-col gap-gutter-xs rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg"><span class="font-label text-label-md text-on-surface-variant"><%= t.recruiterPortal.openProfilesLabel %></span><span class="font-headline text-display-md-mobile tabular-nums text-on-surface lg:text-display-md"><%= portal.openProfiles %></span></article>
+  </section>
+  <section class="flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-title-md text-on-surface"><%= t.recruiterPortal.jobsTitle.replace("{count}", String(portal.jobs.length)) %></h2>
+    <div class="grid grid-cols-1 gap-gutter-md xl:grid-cols-3">
+      <% portal.jobs.forEach(function (job) { %>
+        <article class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+          <div class="flex items-start justify-between gap-gutter-sm"><h3 class="font-headline text-title-md text-on-surface"><%= job.title %></h3><span class="shrink-0 rounded-full bg-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-on-secondary-container"><%= job.profiles %></span></div>
+          <p class="text-pretty font-body text-label-md text-on-surface-variant"><%= job.meta %></p>
+          <div class="mt-auto flex flex-wrap gap-gutter-sm border-t border-outline-variant pt-gutter-sm">
+            <a href="/portal/recruiter/candidates" class="rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%= t.recruiterPortal.viewCandidates %></a>
+            <button type="button" data-notice="<%= t.recruiterPortal.scheduleUnavailable %>" class="rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-2 font-label text-label-md text-on-surface"><%= t.recruiterPortal.schedule %></button>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </section>
+  <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+    <div class="flex flex-wrap items-end justify-between gap-gutter-sm">
+      <h2 class="font-headline text-title-md text-on-surface"><%= t.recruiterPortal.candidatesTitle.replace("{job}", portal.jobs[0].title) %></h2>
+      <span class="font-mono text-mono-sm text-on-surface-variant"><%= t.recruiterPortal.sortLabel %></span>
+    </div>
+    <% portal.candidates.forEach(function (candidate) { %>
+      <article class="flex flex-wrap items-start justify-between gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md">
+        <div class="flex min-w-0 flex-1 items-start gap-gutter-sm">
+          <img src="<%= candidate.avatar %>" alt="" width="40" height="40" class="h-10 w-10 shrink-0 rounded-full object-cover">
+          <div class="min-w-0">
+            <p class="font-label text-label-lg text-on-surface"><%= candidate.name %></p>
+            <p class="font-body text-label-sm text-on-surface-variant"><%= candidate.school %></p>
+            <p class="mt-1 font-mono text-mono-sm text-primary"><%= candidate.gpa %> • <%= candidate.ai %></p>
+            <p class="mt-1 font-mono text-mono-sm text-on-surface-variant"><%= candidate.skills %></p>
+          </div>
+        </div>
+        <button type="button" data-notice="<%= t.recruiterPortal.viewCvUnavailable %>" class="shrink-0 rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-primary"><%= t.recruiterPortal.viewCv %></button>
+      </article>
+    <% }); %>
+    <p class="font-body text-label-md text-on-surface-variant"><%= t.recruiterPortal.candidatesNote %></p>
+  </section>
+</div>
+<%- include("../partials/console-bottom") %>

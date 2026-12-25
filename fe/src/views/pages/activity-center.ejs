@@ -1,0 +1,29 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-md">
+  <div class="flex flex-wrap items-end justify-between gap-gutter-sm">
+    <p class="text-pretty font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.activityCenter.subtitle %></p>
+    <button type="button" data-notice="<%= t.activityCenter.markAllUnavailable %>" class="inline-flex items-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-on-surface"><%- icon("done-all", "h-4 w-4") %><%= t.activityCenter.markAll %></button>
+  </div>
+  <div role="group" aria-label="<%= t.activityCenter.filtersLabel %>" class="flex flex-wrap gap-gutter-xs" data-filter-group="activity">
+    <button type="button" aria-pressed="true" data-filter-value="all" class="rounded-full bg-primary px-gutter-md py-1.5 font-label text-label-md text-on-primary"><%= t.activityCenter.all %></button>
+    <button type="button" aria-pressed="false" data-filter-value="study" class="rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-1.5 font-label text-label-md text-on-surface"><%= t.activityCenter.filterStudy %></button>
+    <button type="button" aria-pressed="false" data-filter-value="market" class="rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-1.5 font-label text-label-md text-on-surface"><%= t.activityCenter.filterMarket %></button>
+    <button type="button" aria-pressed="false" data-filter-value="room" class="rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-1.5 font-label text-label-md text-on-surface"><%= t.activityCenter.filterRooms %></button>
+  </div>
+  <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg" data-filter-list="activity">
+    <% center.items.forEach(function (item) { %>
+      <article data-filter-item data-category="<%= item.category %>" class="flex flex-wrap items-start justify-between gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md">
+        <div class="flex min-w-0 flex-1 items-start gap-gutter-sm">
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary-container text-secondary"><%- icon(item.icon, "h-[18px] w-[18px]") %></span>
+          <div class="min-w-0">
+            <p class="text-pretty font-body text-body-md text-on-surface"><%= item.title %></p>
+            <span class="mt-1 block font-mono text-mono-sm text-on-surface-variant"><%= item.time %></span>
+          </div>
+        </div>
+        <a href="<%= item.href %>" class="shrink-0 font-label text-label-md text-primary hover:underline"><%= item.action %></a>
+      </article>
+    <% }); %>
+    <p data-filter-empty="activity" hidden class="rounded-lg border border-dashed border-outline-variant p-gutter-lg text-center font-body text-body-md text-on-surface-variant"><%= t.activityCenter.empty %></p>
+  </section>
+</div>
+<%- include("../partials/portal-bottom") %>

@@ -1,0 +1,36 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-md">
+  <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.careerTracker.subtitle %></p>
+  <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+    <section class="flex flex-col gap-gutter-md lg:col-span-8">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.careerTracker.applicationsTitle %></h2>
+      <% tracker.applications.forEach(function (app) { %>
+        <article class="flex flex-wrap items-center justify-between gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+          <div class="min-w-0">
+            <span class="font-mono text-mono-sm text-primary"><%= app.company %></span>
+            <h3 class="font-headline text-title-md text-on-surface"><%= app.role %></h3>
+            <p class="mt-1 font-body text-label-md text-on-surface-variant"><%= app.stage %> • <%= app.date %></p>
+          </div>
+          <div class="flex shrink-0 flex-wrap items-center gap-gutter-sm">
+            <span class="rounded-full px-2.5 py-0.5 font-label text-label-sm <%= app.tone === 'warning' ? 'bg-error-container text-on-error-container' : 'bg-surface-container text-on-surface-variant' %>"><%= app.status %></span>
+            <button type="button" data-notice="<%= t.careerTracker.viewUnavailable %>" class="rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-2 font-label text-label-md text-on-surface"><%= t.careerTracker.viewDetail %></button>
+          </div>
+        </article>
+      <% }); %>
+    </section>
+    <aside class="flex flex-col gap-gutter-md lg:col-span-4">
+      <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.careerTracker.cvTitle %></h2>
+        <div class="flex items-start gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm">
+          <span class="shrink-0 text-primary"><%- icon("file-text", "h-5 w-5") %></span>
+          <div class="min-w-0"><p class="truncate font-label text-label-md text-on-surface"><%= tracker.cv.name %></p><p class="font-mono text-mono-sm text-secondary"><%= tracker.cv.score %></p><p class="font-body text-label-sm text-on-surface-variant"><%= tracker.cv.updated %></p></div>
+        </div>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <a href="/portal/portfolio" class="rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-label text-label-md text-primary"><%= t.careerTracker.viewPortfolio %></a>
+          <button type="button" data-notice="<%= t.careerTracker.updateCvUnavailable %>" class="rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%= t.careerTracker.updateCv %></button>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+<%- include("../partials/portal-bottom") %>

@@ -1,0 +1,54 @@
+<%- include("../partials/portal-top") %>
+<%
+  var reviewCount = service.reviewCount;
+  var selectedPackage = service.packages[0];
+%>
+<div class="flex flex-col gap-gutter-lg">
+  <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+    <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+      <div class="min-w-0">
+        <p class="font-label text-label-sm text-on-surface-variant"><%= t.p2pServiceDetail.providerNote %></p>
+        <div class="mt-1 flex items-center gap-1.5"><span class="font-headline text-title-lg text-on-surface"><%= service.provider.name %></span><% if (service.provider.verified) { %><span class="text-secondary"><%- icon("verified", "h-4 w-4") %></span><% } %></div>
+        <p class="mt-1 font-body text-label-md text-on-surface-variant"><%= service.provider.meta %></p>
+      </div>
+      <button type="button" data-notice="<%= t.p2pServiceDetail.chatNotice %>" class="inline-flex shrink-0 items-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-2 font-label text-label-md text-on-surface"><%- icon("chat", "h-4 w-4") %><%= t.p2pServiceDetail.chatAction %></button>
+    </div>
+    <h2 class="font-headline text-title-lg text-on-surface lg:text-headline-md"><%= service.title %></h2>
+    <p class="font-body text-body-md text-on-surface-variant"><%= service.description %></p>
+    <div class="flex flex-wrap gap-gutter-sm">
+      <span class="font-label text-label-md tabular-nums text-primary"><%= service.rating %></span>
+      <span class="font-body text-label-md text-on-surface-variant"><%= t.p2pServiceDetail.reviewsLabel.replace("{count}", String(reviewCount)) %></span>
+    </div>
+  </section>
+
+  <form class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12" method="post" action="/portal/services/detail" data-js-form>
+    <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:col-span-7">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.p2pServiceDetail.packagesTitle %></h2>
+      <div class="flex flex-col gap-gutter-sm">
+        <% service.packages.forEach(function (pkg, index) { %>
+          <label class="flex cursor-pointer items-start gap-gutter-sm rounded-lg border p-gutter-md <%= index === 0 ? 'border-primary bg-primary/5' : 'border-outline-variant bg-surface-container-low' %>">
+            <input type="radio" name="package" value="<%= pkg.name %>" <%= index === 0 ? 'checked' : '' %> class="mt-1 accent-primary">
+            <span class="min-w-0 flex-1"><span class="block font-label text-label-lg text-on-surface"><%= pkg.name %></span><span class="mt-1 block font-body text-label-md text-on-surface-variant"><%= pkg.meta %></span></span>
+            <span class="shrink-0 font-headline text-title-md tabular-nums text-primary"><%= pkg.price %></span>
+          </label>
+        <% }); %>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="service-note" class="font-label text-label-md text-on-surface"><%= t.p2pServiceDetail.notesLabel %></label>
+        <textarea id="service-note" name="note" rows="4" placeholder="<%= t.p2pServiceDetail.notesPlaceholder %>" class="rounded-md border border-outline-variant bg-surface-container px-gutter-sm py-2 font-body text-body-md text-on-surface"><%= service.defaultNote %></textarea>
+      </div>
+    </section>
+
+    <aside class="flex flex-col gap-gutter-sm rounded-xl border-2 border-primary bg-surface-container-lowest p-gutter-lg lg:col-span-5">
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.p2pServiceDetail.packagesTitle %></h2>
+      <div class="flex items-center justify-between gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm">
+        <span class="font-label text-label-md text-on-surface-variant"><%= selectedPackage.name %></span>
+        <span class="font-headline text-title-md tabular-nums text-primary"><%= selectedPackage.price %></span>
+      </div>
+      <p class="rounded-lg border border-secondary/40 bg-secondary-container/30 p-gutter-sm font-body text-label-md text-on-surface"><%= t.p2pServiceDetail.escrowNote %></p>
+      <button type="submit" class="inline-flex w-fit items-center gap-gutter-sm rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%- icon("shield-check", "h-4 w-4") %><%= t.p2pServiceDetail.submit %></button>
+      <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-md text-on-surface-variant"></p>
+    </aside>
+  </form>
+</div>
+<%- include("../partials/portal-bottom") %>

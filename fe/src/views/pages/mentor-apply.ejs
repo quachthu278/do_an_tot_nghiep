@@ -1,0 +1,44 @@
+<%- include("../partials/portal-top") %>
+<div class="flex flex-col gap-gutter-md">
+  <p class="font-body text-label-md text-on-surface-variant lg:text-body-md"><%= t.mentorApply.subtitle %></p>
+  <form class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12" method="post" action="/portal/mentor/apply" data-js-form>
+    <div class="flex flex-col gap-gutter-md lg:col-span-8">
+      <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.mentorApply.academicTitle %></h2>
+        <div class="flex items-center justify-between gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm">
+          <span class="font-label text-label-md text-on-surface-variant"><%= t.mentorApply.gpaLabel %></span>
+          <span class="font-mono text-mono-sm text-primary"><%= application.user.meta %></span>
+        </div>
+        <span class="font-label text-label-md text-on-surface"><%= t.mentorApply.achievementLabel %></span>
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm">
+          <div class="flex items-center gap-gutter-sm"><span class="text-primary"><%- icon("file-text", "h-5 w-5") %></span><div><p class="font-label text-label-md text-on-surface"><%= application.file.name %></p><p class="font-body text-label-sm text-on-surface-variant"><%= application.file.meta %></p></div></div>
+          <button type="button" data-notice="<%= t.portal.unavailable.replace('{action}', t.mentorApply.changeFile) %>" class="font-label text-label-md text-primary hover:underline"><%= t.mentorApply.changeFile %></button>
+        </div>
+      </section>
+      <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.mentorApply.skillsTitle %></h2>
+        <div class="flex flex-wrap gap-gutter-xs"><% application.subjects.forEach(function (subject) { %><span class="rounded-full border border-outline-variant bg-surface-container-low px-2.5 py-1 font-label text-label-md text-on-surface"><%= subject %></span><% }); %></div>
+      </section>
+      <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.mentorApply.slotsTitle %></h2>
+        <div class="flex flex-wrap gap-gutter-xs"><% application.slots.forEach(function (slot) { %><span class="rounded-full bg-secondary-container px-2.5 py-1 font-mono text-mono-sm text-on-secondary-container"><%= slot %></span><% }); %></div>
+        <span class="mt-gutter-xs font-label text-label-md text-on-surface"><%= t.mentorApply.compensationTitle %></span>
+        <div class="flex flex-col gap-gutter-xs"><% application.compensations.forEach(function (item, index) { %><label class="flex cursor-pointer items-center gap-gutter-sm font-body text-body-md text-on-surface"><input type="radio" name="compensation" value="<%= index %>" <%= index === 0 ? 'checked' : '' %> class="accent-primary"><%= item %></label><% }); %></div>
+        <label for="mentor-style" class="mt-gutter-xs font-label text-label-md text-on-surface"><%= t.mentorApply.styleLabel %></label>
+        <textarea id="mentor-style" name="style" rows="3" class="rounded-md border border-outline-variant bg-surface-container px-gutter-sm py-2 font-body text-body-md text-on-surface"><%= application.style %></textarea>
+        <button type="submit" class="inline-flex w-fit items-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary"><%= t.mentorApply.submit %></button>
+        <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-md text-on-surface-variant"></p>
+      </section>
+    </div>
+    <aside class="lg:col-span-4">
+      <section class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+        <h2 class="font-headline text-title-md text-on-surface"><%= t.mentorApply.previewTitle %></h2>
+        <div class="flex items-center gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md">
+          <img src="<%= application.user.avatar %>" alt="" width="48" height="48" class="h-12 w-12 rounded-full object-cover">
+          <div class="min-w-0"><p class="font-label text-label-lg text-on-surface"><%= application.user.name %></p><p class="font-body text-label-md text-on-surface-variant"><%= application.user.meta %></p></div>
+        </div>
+      </section>
+    </aside>
+  </form>
+</div>
+<%- include("../partials/portal-bottom") %>

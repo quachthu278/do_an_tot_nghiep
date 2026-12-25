@@ -1,0 +1,59 @@
+<%- include("../partials/console-top") %>
+<div class="flex flex-col gap-gutter-lg">
+  <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+    <div>
+      <h2 class="font-headline text-title-lg text-on-surface"><%= t.adminSupport.ticketsTitle.replace("{count}", String(support.ticketCount)) %></h2>
+      <p class="mt-1 font-body text-label-md text-on-surface-variant"><%= t.adminSupport.ticketsNote %></p>
+    </div>
+    <div class="flex flex-col gap-gutter-sm">
+      <% support.tickets.forEach(function (ticket) { %>
+        <article class="flex flex-wrap items-start justify-between gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="rounded-full bg-error-container px-2.5 py-0.5 font-label text-label-sm text-on-error-container"><%= ticket.priority %></span>
+              <span class="rounded-full bg-surface-container px-2.5 py-0.5 font-label text-label-sm text-on-surface-variant"><%= ticket.status %></span>
+            </div>
+            <h3 class="mt-1 font-headline text-title-md text-on-surface"><%= ticket.title %></h3>
+            <p class="mt-1 font-body text-label-sm text-on-surface-variant"><%= ticket.meta %></p>
+          </div>
+          <button type="button" data-notice="<%= ticket.action === 'reply' ? t.adminSupport.replyUnavailable : t.adminSupport.detailUnavailable %>" class="shrink-0 rounded-full bg-primary px-gutter-md py-2 font-label text-label-md text-on-primary"><%= t.adminSupport.actions[ticket.action] %></button>
+        </article>
+      <% }); %>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+    <div class="flex flex-wrap items-end justify-between gap-gutter-sm">
+      <div>
+        <h2 class="font-headline text-title-lg text-on-surface"><%= t.adminSupport.reconcileTitle %></h2>
+        <p class="mt-1 font-body text-label-md text-on-surface-variant"><%= t.adminSupport.reconcileSubtitle %></p>
+      </div>
+      <button type="button" data-notice="<%= t.adminSupport.exportUnavailable %>" class="inline-flex items-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-2 font-label text-label-md text-on-surface"><%- icon("download", "h-4 w-4") %><%= t.adminSupport.exportCsv %></button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead>
+          <tr class="border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+            <th class="py-2 pr-gutter-sm"><%= t.adminSupport.columns.batch %></th>
+            <th class="py-2 pr-gutter-sm"><%= t.adminSupport.columns.source %></th>
+            <th class="py-2 pr-gutter-sm"><%= t.adminSupport.columns.count %></th>
+            <th class="py-2 pr-gutter-sm"><%= t.adminSupport.columns.total %></th>
+            <th class="py-2"><%= t.adminSupport.columns.status %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% support.reconcile.forEach(function (row) { %>
+            <tr class="border-b border-outline-variant/60 font-body text-label-md text-on-surface">
+              <td class="py-3 pr-gutter-sm font-mono text-mono-sm"><%= row.batch %></td>
+              <td class="py-3 pr-gutter-sm"><%= row.source %></td>
+              <td class="py-3 pr-gutter-sm tabular-nums"><%= row.count %></td>
+              <td class="py-3 pr-gutter-sm tabular-nums"><%= row.total %></td>
+              <td class="py-3"><span class="rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container"><%= row.status %></span></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<%- include("../partials/console-bottom") %>

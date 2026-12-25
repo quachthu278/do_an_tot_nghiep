@@ -488,6 +488,24 @@
   doc.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
       closeDialogs();
+      return;
+    }
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      var quickDialog = doc.querySelector('[data-dialog="quick-search"]');
+      if (quickDialog) {
+        event.preventDefault();
+        closeDialogs();
+        quickDialog.hidden = false;
+        doc.querySelectorAll('[data-open="quick-search"]').forEach(function (trigger) {
+          trigger.setAttribute("aria-expanded", "true");
+        });
+        var quickInput = quickDialog.querySelector('input[type="search"]');
+        if (quickInput) {
+          window.setTimeout(function () {
+            quickInput.focus();
+          }, 0);
+        }
+      }
     }
   });
 
@@ -559,6 +577,43 @@
       toast(form.dataset.unavailable);
     }
   });
+
+  /* ---------- Context toggle visibility ---------- */
+  if (!doc.querySelector("[data-context-aside]")) {
+    doc.querySelectorAll("[data-context-toggle]").forEach(function (btn) {
+      btn.hidden = true;
+    });
+  }
+
+  /* ---------- Sidebar collapse toggle ---------- */
+  var sidebar = doc.getElementById("desktop-sidebar");
+  var sidebarBtn = doc.getElementById("toggle-sidebar-btn");
+  if (sidebar && sidebarBtn) {
+    sidebarBtn.addEventListener("click", function () {
+      var expanded = sidebarBtn.getAttribute("aria-expanded") === "true";
+      sidebarBtn.setAttribute("aria-expanded", expanded ? "false" : "true");
+      sidebar.classList.toggle("w-60", !expanded);
+      sidebar.classList.toggle("w-[72px]", expanded);
+      sidebar.querySelectorAll(".sidebar-label").forEach(function (el) {
+        if (expanded) el.setAttribute("hidden", "");
+        else el.removeAttribute("hidden");
+      });
+      sidebar.querySelectorAll(".sidebar-brand").forEach(function (el) {
+        if (expanded) el.setAttribute("hidden", "");
+        else el.removeAttribute("hidden");
+      });
+      var brandRow = doc.getElementById("sidebar-brand-row");
+      if (brandRow) {
+        brandRow.classList.toggle("justify-center", expanded);
+      }
+      var expandedIcon = sidebarBtn.querySelector(".sidebar-icon-expanded");
+      var collapsedIcon = sidebarBtn.querySelector(".sidebar-icon-collapsed");
+      if (expandedIcon && collapsedIcon) {
+        expandedIcon.classList.toggle("hidden", expanded);
+        collapsedIcon.classList.toggle("hidden", !expanded);
+      }
+    });
+  }
 
   /* ---------- Boot ---------- */
   initTheme();

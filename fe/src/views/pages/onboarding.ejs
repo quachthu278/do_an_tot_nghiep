@@ -1,0 +1,47 @@
+<%- include("../partials/head", { title: title, description: description }) %>
+<%
+  var steps = [t.onboarding.step1, t.onboarding.step2, t.onboarding.step3];
+%>
+<div class="flex min-h-screen flex-col bg-surface text-on-surface">
+  <header class="flex items-center justify-between gap-gutter-md border-b border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm lg:px-gutter-xl">
+    <a href="/" class="flex items-center gap-gutter-sm"><span class="inline-flex h-9 w-9 items-center justify-center rounded-md bg-primary text-on-primary"><%- icon("school", "h-5 w-5") %></span><span class="font-headline text-title-lg text-on-surface"><%= t.brand.name %></span></a>
+    <div class="flex items-center gap-gutter-sm"><a href="/login" class="font-label text-label-md text-primary hover:underline"><%= t.onboarding.skip %></a><%- include("../partials/theme-toggle") %></div>
+  </header>
+  <main class="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-gutter-lg px-gutter-md py-gutter-lg lg:py-gutter-xl">
+    <ol class="m-0 flex list-none items-center gap-gutter-sm p-0">
+      <% steps.forEach(function (step, index) { %>
+        <li class="flex items-center gap-gutter-xs font-label text-label-md <%= index === 0 ? 'text-primary' : 'text-on-surface-variant' %>"><span class="inline-flex h-6 w-6 items-center justify-center rounded-full <%= index === 0 ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant' %> font-mono text-mono-sm"><%= index + 1 %></span><%= step %></li>
+      <% }); %>
+    </ol>
+    <section class="flex flex-col gap-gutter-md rounded-xl border-2 border-primary bg-surface-container-lowest p-gutter-lg lg:p-gutter-xl">
+      <div class="flex items-start gap-gutter-sm">
+        <span class="text-primary"><%- icon("mail", "h-7 w-7") %></span>
+        <div><h1 class="font-headline text-title-lg text-on-surface"><%= t.onboarding.otpTitle %></h1><p class="mt-1 font-body text-label-md text-on-surface-variant"><%= t.onboarding.emailSent.replace("{email}", onboarding.email) %></p></div>
+      </div>
+      <form class="flex flex-col gap-gutter-lg" method="post" action="/onboarding" data-js-form>
+        <div class="flex flex-col gap-1">
+          <label for="onboarding-otp" class="font-label text-label-md text-on-surface"><%= t.onboarding.otpLabel %></label>
+          <input id="onboarding-otp" name="otp" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autocomplete="one-time-code" class="max-w-xs rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 text-center font-mono text-title-lg tracking-[0.4em] text-on-surface focus:border-primary focus:outline-none">
+          <span class="font-body text-label-sm text-on-surface-variant"><%= t.onboarding.checkSpam %> • <%= t.onboarding.domainValid %></span>
+        </div>
+        <div class="border-t border-outline-variant pt-gutter-md">
+          <h2 class="font-headline text-title-md text-on-surface"><%= t.onboarding.schoolTitle %></h2>
+          <p class="mt-1 font-body text-label-md text-on-surface-variant"><%= t.onboarding.schoolSubtitle %></p>
+          <span class="mt-gutter-sm inline-flex w-fit rounded-full bg-secondary-container px-2.5 py-1 font-mono text-mono-sm text-on-secondary-container"><%= t.onboarding.schoolRecognized.replace("{school}", onboarding.school) %></span>
+          <div class="mt-gutter-sm grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+            <div class="flex flex-col gap-1"><label for="onboarding-faculty" class="font-label text-label-md text-on-surface"><%= t.onboarding.facultyLabel %></label><select id="onboarding-faculty" name="faculty" class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface"><% onboarding.faculties.forEach(function (faculty) { %><option><%= faculty %></option><% }); %></select></div>
+            <div class="flex flex-col gap-1"><label for="onboarding-year" class="font-label text-label-md text-on-surface"><%= t.onboarding.yearLabel %></label><select id="onboarding-year" name="year" class="rounded-md border border-outline-variant bg-surface-container px-3 py-2.5 font-body text-body-md text-on-surface"><% onboarding.years.forEach(function (year) { %><option><%= year %></option><% }); %></select></div>
+          </div>
+          <p class="mt-gutter-sm font-label text-label-md text-on-surface"><%= t.onboarding.coursesLabel %></p>
+          <div class="mt-gutter-xs flex flex-wrap gap-gutter-xs"><% onboarding.courses.forEach(function (course, index) { %><label class="inline-flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 font-label text-label-sm <%= index < 2 ? 'border-primary bg-primary/10 text-primary' : 'border-outline-variant text-on-surface-variant' %>"><input type="checkbox" name="courses" value="<%= course %>" <%= index < 2 ? 'checked' : '' %> class="accent-primary"><%= course %></label><% }); %></div>
+        </div>
+        <button type="submit" class="inline-flex w-fit items-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary"><%= t.onboarding.confirm %><%- icon("arrow-forward", "h-[18px] w-[18px]") %></button>
+        <p data-form-message role="status" hidden class="rounded-md bg-surface-container px-gutter-sm py-gutter-xs font-body text-label-md text-on-surface-variant"></p>
+      </form>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/js/app.js" defer></script>
+</div>
+</body>
+</html>
